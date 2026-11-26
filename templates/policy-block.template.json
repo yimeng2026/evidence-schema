@@ -1,0 +1,18 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/policy-block.schema.json",
+  "schemaVersion": "1.0.0",
+  "blockId": "PB-example-theorem",
+  "theorem": "example_theorem",
+  "file": "src/Example.lean",
+  "line": 42,
+  "problem": "要证明的具体数学断言。",
+  "strategy": "证明或验证的整体思路。",
+  "lemmas": ["Mathlib 引理名"],
+  "tactics": ["norm_num", "simp"],
+  "confidence": 0.5,
+  "confidenceScale": "0..1",
+  "numericalVerification": "未执行",
+  "knownResults": ["相关文献或既有结果"],
+  "pipelineTarget": "unit-check",
+  "notes": "可选说明；策略块不是证明。"
+}

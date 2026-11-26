@@ -1,0 +1,23 @@
+# 上游登记
+
+本文件登记**影响本规范定义**的上游仓库、固定提交、实际读取范围与采用边界。它不是依赖清单，也不表示本仓库认可上游的科学主张。
+
+| 项目 | 许可证 | 固定提交 | 实际读取 | 采用方式与边界 |
+|---|---|---|---|---|
+| [yimeng2026/garden-ecosystem](https://github.com/yimeng2026/garden-ecosystem) | MIT | 80aa4389c6f9 | README「科学证据的五个级别」；`src/garden_ecosystem/receipts.py` 的 `VerificationLevel` 与 `VerificationReceipt` | 采用五级枚举名、顺序与「不得推断为」语义；不复制代码，不继承其 mock 回执作为真实证据。 |
+| [yimeng2026/frontier-breakthrough](https://github.com/yimeng2026/frontier-breakthrough) | MIT | c1b466efef8e | `contracts/frontier-evidence.schema.json`；`data/projects.json` 的 `evidenceTier`、`evidenceClass`、`status` | 采用其证据分级术语做映射；明确 `evidenceTier` 是来源层级而非证据等级；不复制项目数据与研究报告。 |
+| [yimeng2026/observer-method-gardener](https://github.com/yimeng2026/observer-method-gardener) | MIT | 08c9c83007cb | `README.md`；`EMPIRICAL_CLAIM_AUDIT.md` 第四节「六维分评」 | 采用六维名称与「可肯定之处／主要缺口」结构；不复制审计结论，不把定性分评当成认证。 |
+| [yimeng2026/garden-widgets](https://github.com/yimeng2026/garden-widgets) | MIT | a90b162f9ac3 | `schemas/law-package.schema.json`；`snapshots/law-packages.json`；`snapshots/validation-records.json` | 采用 `payloadSha256`、`sources[].sha256`、`records[].sha256` 快照字段；不复制快照数据，不沿用未声明规范化算法的哈希。 |
+| [yimeng2026/PFE](https://github.com/yimeng2026/PFE) | MIT | eea60642e75a | `docs/qianjie-garden-pattern.md` 1.2「八要素注释格式」；`scripts/internal_strategy_engine.py` 的 `StrategyResult` | 采用八要素字段名与注释块语法；不复制 Lean 证明、策略文本或置信度数值。 |
+
+## 登记规则
+
+1. **固定提交**：写 7–40 位十六进制提交号；不接受 `latest`、`main` 或空值。需要长期引用时使用完整 40 位。
+2. **实际读取**：只写真正打开过的文件或目录，不写「整个仓库」。
+3. **采用方式与边界**：必须说明采用了什么、没有采用什么；至少 10 个字符。
+4. **许可证**：填写 SPDX 标识符或 `未声明`；复合许可用 `；` 分隔。
+5. **机器校验**：`python3 tools/evidence_check.py upstream UPSTREAM.md`。
+
+## 与机器可读登记的关系
+
+本表是给人读的单一事实源；`mappings/formats.json` 保存五套格式的完整提交号、读取范围与逐字段映射。两者由 `evidence_check.py upstream --json-file` 交叉校验。

@@ -1,0 +1,344 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/format-mapping.schema.json",
+  "schemaVersion": "1.0.0",
+  "mappingId": "five-formats",
+  "formats": [
+    {
+      "id": "garden-ecosystem-five-level",
+      "repo": "yimeng2026/garden-ecosystem",
+      "path": "README.md; src/garden_ecosystem/receipts.py",
+      "commit": "80aa4389c6f9ec0cf1eb8ad405dd168481baf7b0",
+      "readScope": "README 的五级量表表；VerificationLevel 枚举与 VerificationReceipt 的 attestation 约束",
+      "nativeTerms": [
+        "generated",
+        "executed",
+        "machine_checked",
+        "numerically_reproduced",
+        "externally_validated"
+      ],
+      "mappings": [
+        {
+          "native": "generated",
+          "target": { "kind": "evidence_level", "value": "generated" },
+          "fidelity": "exact",
+          "note": "枚举名与顺序完全一致，直接采用。"
+        },
+        {
+          "native": "executed",
+          "target": { "kind": "evidence_level", "value": "executed" },
+          "fidelity": "exact",
+          "note": "枚举名与顺序完全一致，直接采用。"
+        },
+        {
+          "native": "machine_checked",
+          "target": { "kind": "evidence_level", "value": "machine_checked" },
+          "fidelity": "exact",
+          "note": "枚举名一致；原实现要求 machine_checked 以上必须有 attestation 或显式 mock，本规范把它写成 schema 门槛。"
+        },
+        {
+          "native": "numerically_reproduced",
+          "target": { "kind": "evidence_level", "value": "numerically_reproduced" },
+          "fidelity": "exact",
+          "note": "枚举名一致；本规范额外要求输入/输出哈希与容差。"
+        },
+        {
+          "native": "externally_validated",
+          "target": { "kind": "evidence_level", "value": "externally_validated" },
+          "fidelity": "exact",
+          "note": "枚举名一致；本规范额外要求独立方、来源与范围说明。"
+        },
+        {
+          "native": "VerificationReceipt.attested / mock",
+          "target": { "kind": "attestation_kind", "value": "external_attestation | self_computed_example" },
+          "fidelity": "approximate",
+          "note": "原实现的布尔 attested 与 mock 合并为 attestation.kind；mock 只能支撑 generated 或 executed。"
+        }
+      ]
+    },
+    {
+      "id": "frontier-breakthrough-evidence-tier",
+      "repo": "yimeng2026/frontier-breakthrough",
+      "path": "data/projects.json; contracts/frontier-evidence.schema.json",
+      "commit": "c1b466efef8ef49abcd832d506606337c9237899",
+      "readScope": "96 个项目的 evidenceTier、adoption、localStatus 字段；证据契约的 evidenceClass 与 status",
+      "nativeTerms": [
+        "official_artifact",
+        "peer_reviewed",
+        "preprint",
+        "watch",
+        "known_answer_reproduction",
+        "cross_database_check",
+        "local_recomputation",
+        "verified"
+      ],
+      "mappings": [
+        {
+          "native": "evidenceTier: official_artifact",
+          "target": { "kind": "source_tier", "value": "official_artifact" },
+          "fidelity": "exact",
+          "note": "来源层级，不是证据等级。不得据此把项目结论提升为 externally_validated。"
+        },
+        {
+          "native": "evidenceTier: peer_reviewed",
+          "target": { "kind": "source_tier", "value": "peer_reviewed" },
+          "fidelity": "exact",
+          "note": "来源层级。同行评议存在不等于结果被独立复现。"
+        },
+        {
+          "native": "evidenceTier: preprint",
+          "target": { "kind": "source_tier", "value": "preprint" },
+          "fidelity": "exact",
+          "note": "来源层级。预印本不是负面标签，也不是验证。"
+        },
+        {
+          "native": "evidenceTier: watch",
+          "target": { "kind": "source_tier", "value": "watch" },
+          "fidelity": "exact",
+          "note": "观察项，只登记来源，不形成证据等级。"
+        },
+        {
+          "native": "evidenceClass: known_answer_reproduction",
+          "target": { "kind": "evidence_level", "value": "numerically_reproduced" },
+          "fidelity": "approximate",
+          "note": "已知答案复现是数值复现的一种，但仍需输入/输出哈希、环境与容差才能在本规范中成立。"
+        },
+        {
+          "native": "evidenceClass: cross_database_check",
+          "target": { "kind": "evidence_level", "value": "numerically_reproduced" },
+          "fidelity": "approximate",
+          "note": "跨数据库对照只有在数据库版本、查询与结果哈希固定后才算数值复现。"
+        },
+        {
+          "native": "evidenceClass: local_recomputation",
+          "target": { "kind": "evidence_level", "value": "executed" },
+          "fidelity": "approximate",
+          "note": "本地重算首先是 executed；只有满足复现字段要求才可升到 numerically_reproduced。"
+        },
+        {
+          "native": "status: verified",
+          "target": { "kind": "attestation_kind", "value": "machine_receipt" },
+          "fidelity": "approximate",
+          "note": "原契约的 verified 只指记录所述的指定复核，不等于整个模型或结论已验证。"
+        },
+        {
+          "native": "snapshotFiles[]",
+          "target": { "kind": "snapshot_field", "value": "sources[].locator" },
+          "fidelity": "partial",
+          "note": "原字段只给文件路径；本规范要求同时登记 sha256。"
+        }
+      ]
+    },
+    {
+      "id": "observer-method-gardener-six-dimension",
+      "repo": "yimeng2026/observer-method-gardener",
+      "path": "README.md; EMPIRICAL_CLAIM_AUDIT.md",
+      "commit": "08c9c83007cb189459a3598a68fa2069de22e803",
+      "readScope": "README 的审计索引；EMPIRICAL_CLAIM_AUDIT 第四节六维分评表",
+      "nativeTerms": [
+        "数学",
+        "物理建模",
+        "数值与实验",
+        "跨学科",
+        "AI 使用",
+        "交流与修订",
+        "可肯定之处",
+        "主要缺口"
+      ],
+      "mappings": [
+        {
+          "native": "维度：数学",
+          "target": { "kind": "dimension", "value": "mathematics" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "维度：物理建模",
+          "target": { "kind": "dimension", "value": "physicalModeling" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "维度：数值与实验",
+          "target": { "kind": "dimension", "value": "numericsAndExperiment" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "维度：跨学科",
+          "target": { "kind": "dimension", "value": "interdisciplinarity" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "维度：AI 使用",
+          "target": { "kind": "dimension", "value": "aiUse" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "维度：交流与修订",
+          "target": { "kind": "dimension", "value": "communicationAndRevision" },
+          "fidelity": "exact",
+          "note": "维度名一一对应。"
+        },
+        {
+          "native": "可肯定之处",
+          "target": { "kind": "dimension", "value": "strengths" },
+          "fidelity": "exact",
+          "note": "表格列名直接对应 strengths 数组。"
+        },
+        {
+          "native": "主要缺口",
+          "target": { "kind": "dimension", "value": "gaps" },
+          "fidelity": "exact",
+          "note": "表格列名直接对应 gaps 数组。"
+        },
+        {
+          "native": "仅定性表格、无 0-4 分数",
+          "target": { "kind": "dimension", "value": "score" },
+          "fidelity": "partial",
+          "note": "本规范补上 0-4 锚定分数；迁移时不得凭空补分，应标 insufficient_evidence。"
+        },
+        {
+          "native": "复现立项",
+          "target": { "kind": "dimension", "value": "nextAction" },
+          "fidelity": "partial",
+          "note": "原文的立项段落可映射为 nextAction，但不等于已执行。"
+        }
+      ]
+    },
+    {
+      "id": "garden-widgets-sha256-snapshot",
+      "repo": "yimeng2026/garden-widgets",
+      "path": "snapshots/law-packages.json; snapshots/validation-records.json; schemas/law-package.schema.json",
+      "commit": "a90b162f9ac351e25f904a693c640f009fd4684f",
+      "readScope": "snapshot 对象、history 快照、validation-records 的 records 结构、law-package 的 sources[].sha256",
+      "nativeTerms": [
+        "snapshot.generatedAt",
+        "snapshot.source",
+        "snapshot.payloadSha256",
+        "snapshot.note",
+        "sources[].sha256",
+        "records[].sha256",
+        "snapshots/history/"
+      ],
+      "mappings": [
+        {
+          "native": "snapshot.generatedAt",
+          "target": { "kind": "snapshot_field", "value": "generatedAt" },
+          "fidelity": "exact",
+          "note": "字段名与语义一致。"
+        },
+        {
+          "native": "snapshot.source",
+          "target": { "kind": "snapshot_field", "value": "source" },
+          "fidelity": "exact",
+          "note": "字段名与语义一致。"
+        },
+        {
+          "native": "snapshot.payloadSha256",
+          "target": { "kind": "snapshot_field", "value": "payloadSha256" },
+          "fidelity": "exact",
+          "note": "本规范明确采用 JCS 规范化后再计算，原实现未声明规范化算法，迁移时必须重算。"
+        },
+        {
+          "native": "snapshot.note",
+          "target": { "kind": "snapshot_field", "value": "note" },
+          "fidelity": "exact",
+          "note": "字段名与语义一致。"
+        },
+        {
+          "native": "sources[].sha256",
+          "target": { "kind": "snapshot_field", "value": "sources[].sha256" },
+          "fidelity": "exact",
+          "note": "来源级哈希，直接对应。"
+        },
+        {
+          "native": "records[].sha256",
+          "target": { "kind": "snapshot_field", "value": "records[].sha256" },
+          "fidelity": "exact",
+          "note": "文件级哈希，直接对应；本规范要求同时记录 bytes 与 mediaType。"
+        },
+        {
+          "native": "snapshots/history/ 不覆盖历史",
+          "target": { "kind": "snapshot_field", "value": "supersedes" },
+          "fidelity": "partial",
+          "note": "原实现靠目录约定保证不可变；本规范要求显式 supersedes 链。"
+        },
+        {
+          "native": "law-package validations[].level（自由字符串）",
+          "target": { "kind": "snapshot_field", "value": "validation.level" },
+          "fidelity": "partial",
+          "note": "原字段不是五级量表；只能作为验证类型标签，不能映射为证据等级。"
+        }
+      ]
+    },
+    {
+      "id": "pfe-eight-element-policy-block",
+      "repo": "yimeng2026/PFE",
+      "path": "docs/qianjie-garden-pattern.md; scripts/internal_strategy_engine.py",
+      "commit": "eea60642e75a030326d67ecb93364b59907a8af5",
+      "readScope": "1.2 八要素注释格式；InternalStrategyEngine 的 StrategyResult 字段",
+      "nativeTerms": [
+        "问题",
+        "策略",
+        "引理需求",
+        "策略需求",
+        "置信度",
+        "数值验证",
+        "已知结果",
+        "PFE PIPELINE"
+      ],
+      "mappings": [
+        {
+          "native": "问题",
+          "target": { "kind": "policy_element", "value": "problem" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        },
+        {
+          "native": "策略",
+          "target": { "kind": "policy_element", "value": "strategy" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        },
+        {
+          "native": "引理需求",
+          "target": { "kind": "policy_element", "value": "lemmas" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        },
+        {
+          "native": "策略需求",
+          "target": { "kind": "policy_element", "value": "tactics" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        },
+        {
+          "native": "置信度（1-10 或 ★/5）",
+          "target": { "kind": "policy_element", "value": "confidence" },
+          "fidelity": "approximate",
+          "note": "本规范统一为 0..1：十分制除以 10，五星制除以 5；原实现的 0-1 浮点直接采用。"
+        },
+        {
+          "native": "数值验证",
+          "target": { "kind": "policy_element", "value": "numericalVerification" },
+          "fidelity": "exact",
+          "note": "字段名一一对应；未执行必须显式写 未执行，不得留空。"
+        },
+        {
+          "native": "已知结果",
+          "target": { "kind": "policy_element", "value": "knownResults" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        },
+        {
+          "native": "PFE PIPELINE",
+          "target": { "kind": "policy_element", "value": "pipelineTarget" },
+          "fidelity": "exact",
+          "note": "字段名一一对应。"
+        }
+      ]
+    }
+  ]
+}

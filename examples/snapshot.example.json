@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-snapshot.schema.json",
+  "schemaVersion": "1.0.0",
+  "snapshotType": "evidence_snapshot",
+  "id": "SNAP-EXAMPLE-001",
+  "source": "examples/01-lean-machine-checked.evidence.json",
+  "generatedAt": "2026-11-27T04:00:00Z",
+  "payloadSha256": "6050c1fca2e60a1b56eb310f0d9729e9c1c8401f9088ccb3135c7e847c9de5eb",
+  "canonicalization": "JCS",
+  "note": "示例快照：payloadSha256 与 records[].sha256 均按本仓库规则计算。",
+  "records": [
+    {
+      "id": "R-1",
+      "path": "01-lean-machine-checked.evidence.json",
+      "sha256": "2462f7aec1d20301f0002a230b47d01994dd399ca153a0194ec11935eaff79c6",
+      "bytes": 3582,
+      "mediaType": "application/json"
+    }
+  ],
+  "payload": {
+    "recordCount": 1,
+    "levels": [
+      "machine_checked"
+    ],
+    "note": "example snapshot; payload hash is real, referenced record hash is real"
+  }
+}

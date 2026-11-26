@@ -1,0 +1,55 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "REPLACE-WITH-UPPERCASE-ID",
+  "title": "一句话说明这条记录是什么",
+  "subject": "这条记录针对的具体对象，不是结论",
+  "level": "generated",
+  "levelClaim": {
+    "permits": ["在该级别允许声称的内容"],
+    "forbids": ["在该级别禁止推断的内容"]
+  },
+  "synthetic": false,
+  "basis": "内容来源、谁生成、是否重跑、哪些没有重跑。至少十个字符。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "一条有边界的可检验主张",
+      "status": "untested",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "学科或工程领域",
+    "validWithin": "结论成立的窄范围",
+    "excluded": ["明确排除的范围"]
+  },
+  "attestation": {
+    "kind": "none",
+    "attester": "记录负责人或工具",
+    "at": "2026-01-01T00:00:00Z",
+    "note": "可选说明"
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "来源标签",
+      "locator": "https://example.org/source",
+      "tier": "preprint"
+    }
+  ],
+  "limitations": [
+    "至少一条真实限制"
+  ],
+  "counterexamples": [],
+  "nextAction": "下一步要做的具体动作",
+  "history": [
+    {
+      "at": "2026-01-01T00:00:00Z",
+      "action": "create",
+      "detail": "创建记录的背景"
+    }
+  ],
+  "links": {},
+  "tags": ["template"]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/upstream-registry.schema.json",
+  "title": "Upstream registry entry set",
+  "description": "Machine-readable companion to UPSTREAM.md. Every upstream project that influenced a normative definition must be pinned to a full commit and state what was actually read and what was not adopted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "registryType", "updatedAt", "entries"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^[^\\s]*upstream-registry\\.schema\\.json$"
+    },
+    "schemaVersion": { "const": "1.0.0" },
+    "registryType": { "const": "upstream" },
+    "updatedAt": { "type": "string", "format": "date" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project", "url", "license", "commit", "readScope", "adoption", "boundary"],
+        "properties": {
+          "project": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "format": "uri" },
+          "license": { "type": "string", "minLength": 1 },
+          "commit": { "$ref": "evidence-level.schema.json#/$defs/commitSha" },
+          "readScope": { "type": "string", "minLength": 3 },
+          "adoption": { "type": "string", "minLength": 5 },
+          "boundary": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

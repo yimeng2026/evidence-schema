@@ -1,0 +1,108 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "EX-0002-ROSZMAN1-WHITENED-COVER",
+  "title": "示例：Roszman1 协方差白化覆盖的撤销记录",
+  "subject": "frontier-breakthrough 第五十八阶段白化覆盖结果是否仍具备保守证明资格",
+  "level": "executed",
+  "levelClaim": {
+    "permits": [
+      "声称该计算曾按记录参数运行并产出结果",
+      "声称该结果已被撤销且不再作为有效基线"
+    ],
+    "forbids": [
+      "声称保守证明资格仍然有效",
+      "把被撤销结果用作后续基线"
+    ]
+  },
+  "synthetic": true,
+  "basis": "示例夹具：内容派生自 frontier-breakthrough 公开勘误文档，但输入/输出哈希仅对本文件内嵌的示例字符串计算；本仓库未重跑该数值实验。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "原白化覆盖计算曾被执行并产出数值",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "该结果仍具备保守证明资格",
+      "status": "refuted",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    }
+  ],
+  "scope": {
+    "domain": "非线性拟合的保守预测界",
+    "validWithin": "文档所述的 Roszman1 数据、折叠与参数版本",
+    "excluded": [
+      "修正后的勘误 01 结果",
+      "其他数据集",
+      "独立实验复现"
+    ]
+  },
+  "attestation": {
+    "kind": "self_computed_example",
+    "attester": "evidence-schema selftest",
+    "at": "2026-11-27T00:00:00Z",
+    "note": "示例用途；派生自公开勘误，但未独立复现。"
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "command": "python scripts/roszman1_whitened_cover.py --stage 58",
+    "environment": "示例环境：Python 3.12；具体依赖版本未在示例中固定",
+    "deterministic": true,
+    "inputSha256": "f4a1a0a10486a698412ea7a2c76d3be07654ce2099ee9ffa0bfe7953a94c5963",
+    "outputSha256": "f6362a5e1e779a869d3fccf0f1ead099706dba233db6aae25129ee3b0ce7c0b7",
+    "tolerance": "示例：保守界需覆盖全部留出点；实际判据以原报告为准",
+    "tool": "python",
+    "version": "3.12"
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "frontier-breakthrough 第五十八阶段勘误 01",
+      "locator": "https://github.com/yimeng2026/frontier-breakthrough/blob/c1b466efef8ef49abcd832d506606337c9237899/docs/ROSZMAN1_WHITENED_COVER_GRID_ERRATUM_2026-11-09.md",
+      "tier": "official_artifact"
+    }
+  ],
+  "limitations": [
+    "示例未重跑数值，输入/输出哈希只覆盖内嵌示例字符串。",
+    "撤销结论来自公开勘误文档，本仓库未独立复核。",
+    "synthetic=true 表示本文件是格式夹具。"
+  ],
+  "counterexamples": [
+    "分母仿射符号错误导致白化覆盖的保守证明资格被撤销，原结果不再作为有效基线。"
+  ],
+  "retraction": {
+    "retracted": true,
+    "reason": "分母仿射符号错误导致白化覆盖的保守证明资格被撤销",
+    "replacedBy": "按勘误 01 修正后的重算结果",
+    "erratum": "https://github.com/yimeng2026/frontier-breakthrough/blob/c1b466efef8ef49abcd832d506606337c9237899/docs/ROSZMAN1_WHITENED_COVER_GRID_ERRATUM_2026-11-09.md",
+    "at": "2026-11-09T00:00:00Z"
+  },
+  "nextAction": "按勘误 01 修正符号后重新执行，并登记为新的非 synthetic 记录。",
+  "history": [
+    {
+      "at": "2026-11-09T00:00:00Z",
+      "action": "execute",
+      "detail": "第五十八阶段白化覆盖计算产出结果。"
+    },
+    {
+      "at": "2026-11-09T12:00:00Z",
+      "action": "retract",
+      "detail": "发现分母仿射符号错误，撤销保守证明资格。"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/frontier-breakthrough"
+  },
+  "tags": [
+    "example",
+    "retraction",
+    "executed"
+  ]
+}

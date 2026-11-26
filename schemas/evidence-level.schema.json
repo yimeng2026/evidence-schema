@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-level.schema.json",
+  "title": "Five-level scientific evidence scale",
+  "description": "Normative machine-readable definition of the five evidence levels used across the yimeng2026 ecosystem. The scale is ordered: each level must satisfy every requirement of the lower levels unless an explicit exception is recorded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "scaleId", "levels"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^[^\\s]*evidence-level\\.schema\\.json$"
+    },
+    "schemaVersion": { "const": "1.0.0" },
+    "scaleId": { "const": "garden-evidence-levels" },
+    "levels": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/levelDescriptor",
+          "properties": { "rank": { "const": 1 }, "name": { "const": "generated" } }
+        },
+        {
+          "$ref": "#/$defs/levelDescriptor",
+          "properties": { "rank": { "const": 2 }, "name": { "const": "executed" } }
+        },
+        {
+          "$ref": "#/$defs/levelDescriptor",
+          "properties": { "rank": { "const": 3 }, "name": { "const": "machine_checked" } }
+        },
+        {
+          "$ref": "#/$defs/levelDescriptor",
+          "properties": { "rank": { "const": 4 }, "name": { "const": "numerically_reproduced" } }
+        },
+        {
+          "$ref": "#/$defs/levelDescriptor",
+          "properties": { "rank": { "const": 5 }, "name": { "const": "externally_validated" } }
+        }
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "level": {
+      "title": "Canonical evidence level",
+      "description": "Lowercase snake_case. Never localized, never abbreviated.",
+      "type": "string",
+      "enum": [
+        "generated",
+        "executed",
+        "machine_checked",
+        "numerically_reproduced",
+        "externally_validated"
+      ]
+    },
+    "levelDescriptor": {
+      "title": "One level of the scale",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "name", "definition", "requires", "permits", "forbids", "downgradeTriggers"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "name": { "$ref": "#/$defs/level" },
+        "definition": { "type": "string", "minLength": 20 },
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "permits": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "forbids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "downgradeTriggers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "sha256": {
+      "title": "Lowercase SHA-256 hex digest",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "commitSha": {
+      "title": "Full 40-character git commit SHA",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sourceTier": {
+      "title": "Provenance tier of a source (orthogonal to evidence level)",
+      "description": "Describes what kind of source is cited, not how strong the evidence is. A peer-reviewed paper is still only a source tier.",
+      "type": "string",
+      "enum": [
+        "official_artifact",
+        "peer_reviewed",
+        "preprint",
+        "watch",
+        "self_reported",
+        "unknown"
+      ]
+    },
+    "fidelity": {
+      "title": "Mapping fidelity between a native term and the canonical model",
+      "type": "string",
+      "enum": ["exact", "approximate", "partial", "orthogonal"]
+    }
+  }
+}

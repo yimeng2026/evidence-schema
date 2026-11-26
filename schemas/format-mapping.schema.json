@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/format-mapping.schema.json",
+  "title": "Five-format mapping table",
+  "description": "Machine-readable mapping between the five existing ecosystem formats and this canonical model. Mappings never cross dimensions: a source tier is not an evidence level, and a qualitative review is not a proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "mappingId", "formats"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^[^\\s]*format-mapping\\.schema\\.json$"
+    },
+    "schemaVersion": { "const": "1.0.0" },
+    "mappingId": { "const": "five-formats" },
+    "formats": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repo", "path", "commit", "readScope", "nativeTerms", "mappings"],
+        "properties": {
+          "id": {
+            "enum": [
+              "garden-ecosystem-five-level",
+              "frontier-breakthrough-evidence-tier",
+              "observer-method-gardener-six-dimension",
+              "garden-widgets-sha256-snapshot",
+              "pfe-eight-element-policy-block"
+            ]
+          },
+          "repo": { "type": "string", "minLength": 3 },
+          "path": { "type": "string", "minLength": 1 },
+          "commit": { "$ref": "evidence-level.schema.json#/$defs/commitSha" },
+          "readScope": { "type": "string", "minLength": 3 },
+          "nativeTerms": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "mappings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["native", "target", "fidelity", "note"],
+              "properties": {
+                "native": { "type": "string", "minLength": 1 },
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "value"],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "evidence_level",
+                        "source_tier",
+                        "attestation_kind",
+                        "dimension",
+                        "snapshot_field",
+                        "policy_element"
+                      ]
+                    },
+                    "value": { "type": "string", "minLength": 1 }
+                  }
+                },
+                "fidelity": { "$ref": "evidence-level.schema.json#/$defs/fidelity" },
+                "note": { "type": "string", "minLength": 3 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

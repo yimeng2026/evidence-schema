@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-snapshot.schema.json",
+  "title": "Evidence snapshot",
+  "description": "An immutable, hash-pinned evidence snapshot. payloadSha256 is the SHA-256 of the JCS-canonicalized payload field. Each record's sha256 is the SHA-256 of the raw bytes of the referenced file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "snapshotType",
+    "id",
+    "source",
+    "generatedAt",
+    "payloadSha256",
+    "canonicalization",
+    "note",
+    "records",
+    "payload"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^[^\\s]*evidence-snapshot\\.schema\\.json$"
+    },
+    "schemaVersion": { "const": "1.0.0" },
+    "snapshotType": { "const": "evidence_snapshot" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$" },
+    "source": { "type": "string", "minLength": 3 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "payloadSha256": { "$ref": "evidence-level.schema.json#/$defs/sha256" },
+    "canonicalization": { "const": "JCS" },
+    "note": { "type": "string", "minLength": 10 },
+    "supersedes": { "type": "string", "minLength": 3 },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "sha256", "bytes", "mediaType"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$" },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "evidence-level.schema.json#/$defs/sha256" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "mediaType": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$" }
+        }
+      }
+    },
+    "payload": { "type": "object" }
+  }
+}

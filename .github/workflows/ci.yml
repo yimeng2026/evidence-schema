@@ -1,0 +1,24 @@
+name: evidence-schema
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Selftest
+        run: python3 tools/evidence_check.py selftest
+      - name: Validate this repository
+        run: python3 tools/evidence_check.py check-repo .
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
