@@ -1295,19 +1295,37 @@ def cmd_check_github(args: argparse.Namespace, validator: SchemaValidator) -> in
         name = item.get("name", "")
         if not (name.endswith(".json") or name == "UPSTREAM.md"):
             continue
+        encoded = item.get("content", "")
+        if not encoded:
+            # Directory listings omit content for large trees; fetch the file entry.
+            item_url = "https://api.github.com/repos/%s/contents/%s?ref=%s" % (
+                repo, item.get("path", name), ref
+            )
+            try:
+                request = urllib.request.Request(item_url, headers=headers)
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    entry = json.load(response)
+                encoded = entry.get("content", "")
+            except Exception:  # noqa: BLE001
+                reporter.add(item.get("path", name), "record", [_err("$", "github", "cannot fetch file content")])
+                continue
         try:
-            raw = base64.b64decode(item.get("content", ""))
+            raw = base64.b64decode(encoded)
         except Exception:  # noqa: BLE001
+            reporter.add(item.get("path", name), "record", [_err("$", "github", "cannot decode file content")])
             continue
         try:
             if name.endswith(".json"):
                 data = json.loads(raw.decode("utf-8"))
                 kind = detect_kind(data, args.schema)
-                errors = validate_payload(data, kind, validator, ".")
+                if kind == "snapshot":
+                    errors = validate_snapshot(data, validator, ".", verify_files=False)
+                else:
+                    errors = validate_payload(data, kind, validator, ".")
                 reporter.add(item.get("path", name), kind, errors)
             else:
                 reporter.add(item.get("path", name), "upstream", validate_upstream_markdown(raw.decode("utf-8")))
-        except EvidenceError as exc:
+        except (EvidenceError, ValueError) as exc:
             reporter.add(item.get("path", name), "record", [_err("$", "input", str(exc))])
     if not reporter.results:
         print("no evidence files found under %s in %s" % (args.path or "/", repo), file=sys.stderr)
