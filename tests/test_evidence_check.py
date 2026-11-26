@@ -194,10 +194,100 @@ class ReviewTests(unittest.TestCase):
 
 
 class MappingTests(unittest.TestCase):
-    def test_mapping_covers_five_formats(self):
-        validator = ec.SchemaValidator(os.path.join(REPO_ROOT, "schemas"))
-        data = ec.load_json(os.path.join(REPO_ROOT, "mappings", "formats.json"))
-        self.assertEqual(ec.validate_mapping(data, validator), [])
+    LEGACY = {  # the five 1.0.0 entries must stay in place, untouched in size
+        "garden-ecosystem-five-level": 6,
+        "frontier-breakthrough-evidence-tier": 9,
+        "observer-method-gardener-six-dimension": 10,
+        "garden-widgets-sha256-snapshot": 8,
+        "pfe-eight-element-policy-block": 8,
+    }
+    LOW_FIDELITY = ("bloombloomgarden-law-package", "toe-sylva-proof-status")
+
+    def setUp(self):
+        self.validator = ec.SchemaValidator(os.path.join(REPO_ROOT, "schemas"))
+        self.data = ec.load_json(os.path.join(REPO_ROOT, "mappings", "formats.json"))
+
+    def _entry(self, data, format_id):
+        return next(item for item in data["formats"] if item["id"] == format_id)
+
+    def test_mapping_covers_all_known_formats(self):
+        self.assertEqual(self.data["schemaVersion"], "2.0.0")
+        self.assertEqual(ec.validate_mapping(self.data, self.validator), [])
+        ids = sorted(item["id"] for item in self.data["formats"])
+        self.assertEqual(ids, sorted(ec.FORMAT_IDS))
+        self.assertEqual(len(ids), 7)
+
+    def test_legacy_entries_unchanged(self):
+        for format_id, rows in self.LEGACY.items():
+            entry = self._entry(self.data, format_id)
+            self.assertEqual(len(entry["mappings"]), rows, format_id)
+            self.assertNotIn("hardBoundaries", entry)
+            self.assertNotIn("unmapped", {m["target"]["kind"] for m in entry["mappings"]})
+
+    def test_low_fidelity_formats_declare_boundaries(self):
+        for format_id in self.LOW_FIDELITY:
+            entry = self._entry(self.data, format_id)
+            self.assertTrue(entry["hardBoundaries"], format_id)
+            self.assertTrue(entry["metadataGaps"], format_id)
+            unmapped = [m for m in entry["mappings"] if m["target"]["kind"] == "unmapped"]
+            self.assertTrue(unmapped, format_id)
+            self.assertTrue(all(m["fidelity"] == "orthogonal" for m in unmapped), format_id)
+        self.assertTrue(all(len(entry["commit"]) == 40 for entry in self.data["formats"]))
+
+    def _mutate(self, format_id, native_contains, **changes):
+        bad = json.loads(json.dumps(self.data))
+        hits = 0
+        for mapping in self._entry(bad, format_id)["mappings"]:
+            if native_contains in mapping["native"]:
+                mapping["target"].update(changes.get("target", {}))
+                if "fidelity" in changes:
+                    mapping["fidelity"] = changes["fidelity"]
+                hits += 1
+        self.assertTrue(hits, "no row matched %r" % native_contains)
+        return bad
+
+    def test_forbidden_upgrade_rejected(self):
+        bad = self._mutate("bloombloomgarden-law-package", "DOMAIN_VALIDATED",
+                           target={"value": "externally_validated"})
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_clean_health_never_becomes_machine_checked(self):
+        bad = self._mutate("toe-sylva-proof-status", "health: clean",
+                           target={"kind": "evidence_level", "value": "machine_checked"}, fidelity="approximate")
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_exact_level_requires_identical_names(self):
+        bad = self._mutate("toe-sylva-proof-status", "CONJECTURE", fidelity="exact")
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_unmapped_requires_orthogonal(self):
+        bad = self._mutate("toe-sylva-proof-status", "C 理论兼容", fidelity="partial")
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_validation_level_never_maps_to_scale(self):
+        bad = self._mutate("bloombloomgarden-law-package", "validations[].level",
+                           target={"kind": "evidence_level", "value": "executed"}, fidelity="approximate")
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_missing_format_breaks_coverage(self):
+        bad = json.loads(json.dumps(self.data))
+        bad["formats"] = bad["formats"][1:]
+        self.assertTrue(ec.validate_mapping(bad, self.validator))
+
+    def test_schema_is_open_ended(self):
+        schema, base = self.validator.load_schema("format-mapping.schema.json")
+        one = json.loads(json.dumps(self.data))
+        one["formats"] = one["formats"][:1]
+        self.assertEqual(self.validator.validate(one, schema, base, schema), [])
+        self.assertNotIn("enum", schema["properties"]["formats"]["items"]["properties"]["id"])
+        self.assertNotIn("maxItems", schema["properties"]["formats"])
+        self.assertNotIn("const", schema["properties"]["mappingId"])
+
+    def test_schema_rejects_legacy_version(self):
+        schema, base = self.validator.load_schema("format-mapping.schema.json")
+        legacy = json.loads(json.dumps(self.data))
+        legacy["schemaVersion"] = "1.0.0"
+        self.assertTrue(self.validator.validate(legacy, schema, base, schema))
 
 
 class CliTests(unittest.TestCase):
@@ -210,6 +300,16 @@ class CliTests(unittest.TestCase):
     def test_check_examples(self):
         result = self.run_cli("check", "examples/01-lean-machine-checked.evidence.json")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_map_lists_low_fidelity_formats(self):
+        for needle, format_id in (("bloombloomgarden", "bloombloomgarden-law-package"),
+                                  ("toe-sylva", "toe-sylva-proof-status")):
+            result = self.run_cli("map", needle)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(format_id, result.stdout)
+            self.assertIn("hard boundary:", result.stdout)
+            self.assertIn("metadata gap:", result.stdout)
+            self.assertIn("unmapped", result.stdout)
 
     def test_selftest_exit_code(self):
         result = self.run_cli("selftest")

@@ -13,7 +13,7 @@ Commands
   upstream FILE              validate a UPSTREAM.md registration table
   policy-block FILE          validate 千界花园策略块 in a source file
   levels                     print the five-level scale
-  map FORMAT [NATIVE]        inspect the five-format mapping table
+  map FORMAT [NATIVE]        inspect the ecosystem format mapping table (7 formats)
   selftest                   run the built-in conformance suite
 
 Exit codes: 0 = all pass, 1 = validation failure, 2 = usage error.
@@ -34,7 +34,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 SCHEMA_VERSION = "1.0.0"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,6 +74,29 @@ FORMAT_IDS = [
     "observer-method-gardener-six-dimension",
     "garden-widgets-sha256-snapshot",
     "pfe-eight-element-policy-block",
+    "bloombloomgarden-law-package",
+    "toe-sylva-proof-status",
+]
+# Mapping rows whose native term contains one of these substrings must never
+# target the listed evidence levels. These are the "no automatic upgrade"
+# boundaries shared by the low-fidelity source formats (see docs/06).
+FORBIDDEN_LEVEL_UPGRADES = [
+    ("domain_validated", "externally_validated"),
+    ("demonstrated", "externally_validated"),
+    ("limited_support", "machine_checked"),
+    ("status: verified", "externally_validated"),
+    ("theorem", "externally_validated"),
+    ("health: clean", "machine_checked"),
+    ("health: clean", "numerically_reproduced"),
+    ("health: clean", "externally_validated"),
+    ("evidencetier", "externally_validated"),
+]
+# Native terms that can never target an evidence level at all, whatever the value.
+NEVER_LEVEL_SOURCES = [
+    "validations[].level",
+    "protocol evidence.level",
+    "protocol evidence level",
+    "confidence",
 ]
 
 SPDX = {
@@ -1026,15 +1049,44 @@ def validate_mapping(data: Any, validator: SchemaValidator) -> List[Dict[str, st
     ids = [item["id"] for item in data["formats"]]
     if sorted(ids) != sorted(FORMAT_IDS):
         errors.append(_err("$.formats", "coverage", "expected exactly %s" % ", ".join(FORMAT_IDS)))
+    for field in ("id", "repo"):
+        seen = [item[field] for item in data["formats"]]
+        duplicates = sorted({value for value in seen if seen.count(value) > 1})
+        if duplicates:
+            errors.append(_err("$.formats", "unique", "duplicate %s: %s" % (field, ", ".join(duplicates))))
     for item in data["formats"]:
+        path = "$.formats[%s]" % item["id"]
+        has_unmapped = False
         for mapping in item["mappings"]:
             target = mapping["target"]
-            if target["kind"] == "evidence_level" and target["value"] not in LEVELS:
-                errors.append(_err("$.formats", "evidence_level", "unknown level %r" % target["value"]))
-            if target["kind"] == "dimension" and target["value"] not in DIMENSIONS + ["strengths", "gaps", "score", "nextAction"]:
-                errors.append(_err("$.formats", "dimension", "unknown dimension %r" % target["value"]))
-            if target["kind"] == "policy_element" and target["value"] not in POLICY_ELEMENTS:
-                errors.append(_err("$.formats", "policy_element", "unknown policy element %r" % target["value"]))
+            native = str(mapping["native"]).lower()
+            kind, value, fidelity = target["kind"], target["value"], mapping["fidelity"]
+            if kind == "evidence_level":
+                if value not in LEVELS:
+                    errors.append(_err(path, "evidence_level", "unknown level %r" % value))
+                elif fidelity == "exact" and native != value:
+                    errors.append(_err(path, "fidelity", "exact level mapping requires identical names: %r -> %r" % (
+                        mapping["native"], value)))
+                for needle in NEVER_LEVEL_SOURCES:
+                    if needle in native:
+                        errors.append(_err(path, "evidence_level", "%r must never target an evidence level" % mapping["native"]))
+                        break
+                for needle, forbidden in FORBIDDEN_LEVEL_UPGRADES:
+                    if needle in native and value == forbidden:
+                        errors.append(_err(path, "evidence_level", "forbidden upgrade: %r must not map to %r" % (
+                            mapping["native"], forbidden)))
+            if kind == "dimension" and value not in DIMENSIONS + ["strengths", "gaps", "score", "nextAction"]:
+                errors.append(_err(path, "dimension", "unknown dimension %r" % value))
+            if kind == "policy_element" and value not in POLICY_ELEMENTS:
+                errors.append(_err(path, "policy_element", "unknown policy element %r" % value))
+            if kind == "unmapped":
+                has_unmapped = True
+                if fidelity != "orthogonal":
+                    errors.append(_err(path, "fidelity", "unmapped rows must use fidelity orthogonal, got %r" % fidelity))
+        if has_unmapped:
+            for field in ("hardBoundaries", "metadataGaps"):
+                if not item.get(field):
+                    errors.append(_err(path, field, "a format with unmapped native terms must declare %s" % field))
     return errors
 
 
@@ -1419,6 +1471,12 @@ def cmd_map(args: argparse.Namespace, validator: SchemaValidator) -> int:
                 mapping["native"], mapping["target"]["kind"], mapping["target"]["value"],
                 mapping["fidelity"],
             ))
+        if args.native:
+            continue
+        for boundary in item.get("hardBoundaries", []):
+            print("  ! hard boundary: %s" % boundary)
+        for gap in item.get("metadataGaps", []):
+            print("  ? metadata gap: %s" % gap)
     return 0
 
 
@@ -1694,13 +1752,40 @@ def selftest(validator: SchemaValidator) -> int:
         return "six dimensions, anchors and verdict rules enforced"
     run("six-dimension review", check_review)
 
-    # 10. mapping coverage
+    # 10. mapping coverage and hard boundaries
     def check_mapping() -> str:
         data = load_json(os.path.join(REPO_ROOT, "mappings", "formats.json"))
-        errors = validate_mapping(data, validator)
-        expect(errors, "mapping table")
-        return "5 formats covered, no illegal cross-dimension level mapping"
-    run("five-format mapping", check_mapping)
+        expect(validate_mapping(data, validator), "mapping table")
+        ids = [item["id"] for item in data["formats"]]
+        assert sorted(ids) == sorted(FORMAT_IDS) and len(ids) == len(FORMAT_IDS), "mapping must cover every known format exactly once"
+        low_fidelity = [item for item in data["formats"] if any(m["target"]["kind"] == "unmapped" for m in item["mappings"])]
+        assert low_fidelity, "expected at least one low-fidelity format with unmapped terms"
+        assert all(item.get("hardBoundaries") and item.get("metadataGaps") for item in low_fidelity), \
+            "low-fidelity formats must declare hard boundaries and metadata gaps"
+        # negative: a native status label must never be upgraded to externally_validated
+        bad = json.loads(json.dumps(data))
+        hits = 0
+        for item in bad["formats"]:
+            for mapping in item["mappings"]:
+                if "domain_validated" in mapping["native"].lower():
+                    mapping["target"]["value"] = "externally_validated"
+                    hits += 1
+        assert hits > 0, "expected a DOMAIN_VALIDATED row to mutate"
+        expect_fail(validate_mapping(bad, validator), "DOMAIN_VALIDATED must not upgrade to externally_validated")
+        # negative: dropping a format breaks coverage
+        bad = json.loads(json.dumps(data))
+        bad["formats"] = bad["formats"][1:]
+        expect_fail(validate_mapping(bad, validator), "mapping with a missing format")
+        # negative: exact level mapping under a different name
+        bad = json.loads(json.dumps(data))
+        for item in bad["formats"]:
+            for mapping in item["mappings"]:
+                if mapping["native"] == "CONJECTURE":
+                    mapping["fidelity"] = "exact"
+        expect_fail(validate_mapping(bad, validator), "exact level mapping requires identical names")
+        return "%d formats covered (%d/%d business repos); no illegal cross-dimension or forbidden level mapping; hard boundaries declared" % (
+            len(ids), len(ids), len(FORMAT_IDS))
+    run("format mapping", check_mapping)
 
     print("== evidence-schema selftest ==")
     for line in lines:
@@ -1753,7 +1838,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("levels", help="print the five-level scale")
 
-    mapping = sub.add_parser("map", help="inspect the five-format mapping table")
+    mapping = sub.add_parser("map", help="inspect the ecosystem format mapping table (7 formats)")
     mapping.add_argument("format", help="format id or a substring")
     mapping.add_argument("native", nargs="?", default="", help="filter by native term")
 

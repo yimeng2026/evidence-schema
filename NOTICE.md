@@ -4,7 +4,7 @@
 
 ## 上游格式
 
-本仓库的五套格式定义分别派生自以下仓库，版权归其各自作者所有：
+本仓库的七套格式定义分别派生自以下仓库，版权归其各自作者所有：
 
 | 上游 | 许可证 | 采用内容 |
 |---|---|---|
@@ -13,6 +13,8 @@
 | `yimeng2026/observer-method-gardener` | MIT | 六维分评的维度名与「可肯定之处／主要缺口」结构。 |
 | `yimeng2026/garden-widgets` | MIT | `payloadSha256`、`sources[].sha256`、`records[].sha256` 快照字段。 |
 | `yimeng2026/PFE` | MIT | 八要素策略块的字段名与注释语法。 |
+| `yimeng2026/bloombloomgarden` | MIT | law package 的 `status` / `validations[].status`、ProtocolEvidence 的 `level` / `verification` 术语与边界。 |
+| `yimeng2026/TOE-SYLVA` | CC BY 4.0 | 四级人工标签、模块健康度、公理分类与五类证据（F / N / C / E / P）的术语与边界；仅采用字段语义，不复制源码或数据。 |
 
 本仓库不复制上述仓库的代码、数据、审计结论或 Lean 证明。所有上游引用都固定在 [`UPSTREAM.md`](UPSTREAM.md) 登记的提交。
 

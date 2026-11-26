@@ -9,6 +9,8 @@
 | [yimeng2026/observer-method-gardener](https://github.com/yimeng2026/observer-method-gardener) | MIT | 08c9c83007cb | `README.md`；`EMPIRICAL_CLAIM_AUDIT.md` 第四节「六维分评」 | 采用六维名称与「可肯定之处／主要缺口」结构；不复制审计结论，不把定性分评当成认证。 |
 | [yimeng2026/garden-widgets](https://github.com/yimeng2026/garden-widgets) | MIT | a90b162f9ac3 | `schemas/law-package.schema.json`；`snapshots/law-packages.json`；`snapshots/validation-records.json` | 采用 `payloadSha256`、`sources[].sha256`、`records[].sha256` 快照字段；不复制快照数据，不沿用未声明规范化算法的哈希。 |
 | [yimeng2026/PFE](https://github.com/yimeng2026/PFE) | MIT | eea60642e75a | `docs/qianjie-garden-pattern.md` 1.2「八要素注释格式」；`scripts/internal_strategy_engine.py` 的 `StrategyResult` | 采用八要素字段名与注释块语法；不复制 Lean 证明、策略文本或置信度数值。 |
+| [yimeng2026/bloombloomgarden](https://github.com/yimeng2026/bloombloomgarden) | MIT | 49c1551fd758 | `data/law-packages/seed.json` 与 `data/law-packages/user/*.json`（8 个 law package / 24 条 validations）；`data/protocol-requests/ca-six-2026.json` 的 8 条 ProtocolEvidence；`prisma/schema.prisma` 的 ValidationResult | 采用 `status`、`validations[].status`、`ProtocolEvidence.level` 等术语做低保真映射，并写死「`DOMAIN_VALIDATED` ≠ externally_validated」等硬边界；不复制 law package 数据，不把自评 PASS 当外部验证。 |
+| [yimeng2026/TOE-SYLVA](https://github.com/yimeng2026/TOE-SYLVA) | CC-BY-4.0 | 423836ba6f0c | `framework/proof_status.md` v1.2；`framework/proof_status_derived/status.json`；`framework/axiom_registry.json` v2.0；`framework/CANONICAL_SOURCES.json`；`framework/104_cnf_empirical_validation_protocol.md` | 采用四级人工标签、模块健康度与五类证据（F / N / C / E / P）的术语做低保真映射，并写死「`THEOREM` 是标签不是机器检查」「`clean` ≠ 编译通过」等硬边界；不复制 Lean 源码、公理登记数据或批量模块的「定理」计数。 |
 
 ## 登记规则
 
@@ -20,4 +22,4 @@
 
 ## 与机器可读登记的关系
 
-本表是给人读的单一事实源；`mappings/formats.json` 保存五套格式的完整提交号、读取范围与逐字段映射。两者由 `evidence_check.py upstream --json-file` 交叉校验。
+本表是给人读的单一事实源；`mappings/formats.json` 保存七套格式的完整提交号、读取范围与逐字段映射。两者由 `evidence_check.py upstream --json-file` 交叉校验。

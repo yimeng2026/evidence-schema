@@ -104,7 +104,7 @@ python3 tools/evidence_check.py map pfe 置信度
 python3 tools/evidence_check.py selftest
 ```
 
-自检覆盖：7 个 schema 的解析与 `$ref` 解析、五级量表实例、2 份示例、五级正/负门槛、快照哈希与篡改检测、UPSTREAM 表、策略块、六维分评、五套格式映射。
+自检覆盖：7 个 schema 的解析与 `$ref` 解析、五级量表实例、2 份示例、五级正/负门槛、快照哈希与篡改检测、UPSTREAM 表、策略块、六维分评、七套格式映射（含「不可升级」负例）。
 
 ## 3. 退出码
 
@@ -178,7 +178,7 @@ SUMMARY 1 passed, 1 failed, 2 total
 - 快照 `payloadSha256`、`records[].sha256`、`bytes` 与本地文件一致；
 - `records[].path` 不得为绝对路径或包含 `..`；
 - 六维分评的 `verdict` 必须与分数一致；
-- 五套格式映射必须覆盖全部五个 `id`，且目标值合法。
+- 格式映射必须覆盖全部已知 `id`（当前 7 个，见 `FORMAT_IDS`），`id` / `repo` 不重复，目标值合法；`exact` 等级映射只允许同名枚举；含 `unmapped` 行的格式必须声明 `hardBoundaries` 与 `metadataGaps`；`FORBIDDEN_LEVEL_UPGRADES` / `NEVER_LEVEL_SOURCES` 列出的原生术语不得越级。
 
 ## 7. 已知限制
 

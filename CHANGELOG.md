@@ -2,6 +2,24 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [2.0.0] - 2026-11-27
+
+### Changed
+
+- **`schemas/format-mapping.schema.json` 升为 2.0.0 并去掉对格式数量的硬编码**：`mappingId` 不再是常量 `five-formats`（改为 kebab-case 模式，当前值 `ecosystem-formats`），`formats` 不再有 `maxItems: 5` / `minItems: 5`（改为 `minItems: 1` + `uniqueItems`），`id` 不再是 5 个值的枚举（改为模式匹配，唯一性由校验器检查）。新增来源格式不再需要改 schema。
+- **映射表扩为 7 套（7/7 业务仓）**：原有 5 条映射逐字不变；新增 `bloombloomgarden-law-package`（`bloombloomgarden@49c1551f`，11 行）与 `toe-sylva-proof-status`（`TOE-SYLVA@423836ba`，15 行），均为低保真并声明 `hardBoundaries` 与 `metadataGaps`。
+- `validate_mapping` 新增机器强制的「不可自动升级」规则：`DOMAIN_VALIDATED` / `DEMONSTRATED` / `THEOREM` / `health: clean` / `evidenceTier` / `status: verified` 不得映射为 `externally_validated`（`clean` 亦不得为 `machine_checked` / `numerically_reproduced`）；`validations[].level` 等自由字符串永远不得作为 `evidence_level` 来源；`exact` 等级映射只允许同名枚举；`id` 与 `repo` 不得重复；含 `unmapped` 行的格式必须声明 `hardBoundaries` 与 `metadataGaps`。
+- `tools/evidence_check.py` 版本号 1.0.0 → 2.0.0（`evidence-record` 的 `schemaVersion` 仍为 1.0.0）；`map` 命令现在同时打印硬边界与元数据缺口。
+- README 首段与 GitHub description 不再宣称未兑现的「全生态」：改为「7 个业务仓证据格式的单一映射源，覆盖 7/7，其中 2 个低保真」，并明确「映射覆盖 ≠ 采用」。
+- `docs/06-format-mapping.md` 更新为七套格式、规范版本 2.0.0，并新增 §8 / §9 两节低保真映射说明。
+
+### Added
+
+- `docs/08-coverage-matrix.md`：7/7 覆盖矩阵（固定提交、读取的真实产物、保真度、能／不能声称什么、硬边界、待补元数据、校验命令）。
+- `mappings/formats.json` 的新可选字段 `hardBoundaries` / `metadataGaps`，以及新的映射目标类型 `unmapped`（必须配 `fidelity: orthogonal`）。
+- `selftest` 第 10 项扩展为「7 formats covered (7/7 business repos)」并加入 3 个负例；单元测试从 20 个增至 31 个（`MappingTests` 11 个，含 6 个负例；新增 `map` CLI 用例）。
+- `UPSTREAM.md` 与 `NOTICE.md` 登记 `bloombloomgarden`（MIT）与 `TOE-SYLVA`（CC BY 4.0，仅采用格式定义与字段语义）。
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

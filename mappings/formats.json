@@ -1,7 +1,7 @@
 {
   "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/format-mapping.schema.json",
-  "schemaVersion": "1.0.0",
-  "mappingId": "five-formats",
+  "schemaVersion": "2.0.0",
+  "mappingId": "ecosystem-formats",
   "formats": [
     {
       "id": "garden-ecosystem-five-level",
@@ -337,6 +337,230 @@
           "target": { "kind": "policy_element", "value": "pipelineTarget" },
           "fidelity": "exact",
           "note": "字段名一一对应。"
+        }
+      ]
+    },
+    {
+      "id": "bloombloomgarden-law-package",
+      "repo": "yimeng2026/bloombloomgarden",
+      "path": "data/law-packages/seed.json; data/law-packages/user/*.json; data/protocol-requests/ca-six-2026.json; src/lib/protocol-requests.ts; prisma/schema.prisma",
+      "commit": "49c1551fd75836146631497eb61e619e448b86e1",
+      "readScope": "8 个 law package（seed 4 + user 4，共 24 条 validations）；1 份 protocol request 中的 8 条 ProtocolEvidence；ValidationResult 表结构（prisma/schema.prisma:766，仓内无 .db）。law package 的 JSON Schema 不在本仓，而在 garden-widgets（见 garden-widgets-sha256-snapshot）。",
+      "nativeTerms": [
+        "status: CONJECTURED | SCREENING | LIMITED_SUPPORT | DOMAIN_VALIDATED | REFUTED | DEMONSTRATED | DESIGN_READY | RETIRED",
+        "kind: empirical | effective_mapping | formal_constraint | protocol",
+        "validations[].status: PASS | LIMITED | PENDING | FAIL | NOT_APPLICABLE",
+        "validations[].level（23 个自由字符串，无受控词表）",
+        "parameters[].sourceType: DERIVED | CONDITIONAL | BOUNDARY | MEASURED | FITTED | CONJECTURED | REFUTED | RETIRED",
+        "ProtocolEvidence.level: lead | metadata | abstract | partial_text | full_text | protocol",
+        "ProtocolEvidence.verification: unverified | verified | rejected",
+        "ProtocolEvidence.independentWetExperiment: boolean",
+        "evidenceHistory[]（操作日志，无哈希）"
+      ],
+      "hardBoundaries": [
+        "DOMAIN_VALIDATED 不等于 externally_validated：前者只是域内验证，后者要求独立实验或独立评审；本仓当前没有任何第三方回执。",
+        "validations[].status = PASS 不等于 external_attestation：24 条全部是自评，执行者就是提出者。",
+        "ProtocolEvidence.level（lead / abstract / partial_text …）是来源阅读深度，不是证据强度，不得写成 level。",
+        "independentWetExperiment = false 时，任何「外部验证」表述都不成立（当前 8/8 为 false）。",
+        "evidenceHistory 只是操作日志，没有哈希链，不能当作证据快照。",
+        "validations[].level 在归一化为受控词表之前不得映射到五级量表的任何一级。"
+      ],
+      "metadataGaps": [
+        "validations[].level 需要受控词表（24 条记录用了 23 个自造名称）。",
+        "每条 validation 缺执行者、执行时间与可重放命令。",
+        "attestation.kind 缺 human_verified 一类，人工核验（verification = verified）在规范里无处安放。",
+        "缺 claim_kind 维度承载 kind（empirical / effective_mapping / formal_constraint / protocol）。",
+        "law package 缺内容哈希，无法进入快照链。"
+      ],
+      "mappings": [
+        {
+          "native": "status: DOMAIN_VALIDATED",
+          "target": { "kind": "evidence_level", "value": "numerically_reproduced" },
+          "fidelity": "approximate",
+          "note": "只是域内验证：最高到 numerically_reproduced，且仍需补输入/输出哈希、环境与容差。不得升为 externally_validated。"
+        },
+        {
+          "native": "status: DEMONSTRATED",
+          "target": { "kind": "evidence_level", "value": "machine_checked" },
+          "fidelity": "approximate",
+          "note": "需附构建或测试回执（sourceSha256、receiptSha256、attested）；仅有状态字不足以判定。"
+        },
+        {
+          "native": "status: LIMITED_SUPPORT | SCREENING | DESIGN_READY",
+          "target": { "kind": "evidence_level", "value": "executed" },
+          "fidelity": "approximate",
+          "note": "只表示跑过，不表示结果正确；DESIGN_READY 可能尚未执行，应降为 generated。"
+        },
+        {
+          "native": "status: REFUTED | RETIRED",
+          "target": { "kind": "evidence_level", "value": "generated" },
+          "fidelity": "approximate",
+          "note": "负结果：保留记录但不承载结论；应写入 retraction 并把对应 claim 标为 refuted。"
+        },
+        {
+          "native": "validations[].status: PASS",
+          "target": { "kind": "attestation_kind", "value": "self_computed_example" },
+          "fidelity": "exact",
+          "note": "自评 PASS 就是 self_computed_example；不是 external_attestation，也不是 machine_receipt。"
+        },
+        {
+          "native": "ProtocolEvidence.independentWetExperiment: true",
+          "target": { "kind": "attestation_kind", "value": "external_attestation" },
+          "fidelity": "approximate",
+          "note": "当前 0 条；为 true 时仍需独立方、来源与范围说明才能成立。"
+        },
+        {
+          "native": "ProtocolEvidence.level",
+          "target": { "kind": "source_tier", "value": "按出版类型另判（peer_reviewed | preprint | official_artifact）" },
+          "fidelity": "partial",
+          "note": "原值是阅读深度（abstract / partial_text / full_text …），规范 sources[].tier 没有对应枚举；原值应保留在 sources[].label 或 note。"
+        },
+        {
+          "native": "ProtocolEvidence.verification: verified",
+          "target": { "kind": "unmapped", "value": "attestation.kind: human_verified（规范缺此枚举）" },
+          "fidelity": "orthogonal",
+          "note": "人工核验的是引文与来源是否一致，不是结论；现有 attestation.kind 枚举无法表达，不得借用 external_attestation。"
+        },
+        {
+          "native": "kind: empirical | effective_mapping | formal_constraint | protocol",
+          "target": { "kind": "unmapped", "value": "claim_kind（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "主张类型与证据等级正交；不得因为 kind = formal_constraint 就升级为 machine_checked。"
+        },
+        {
+          "native": "parameters[].sourceType: MEASURED | DERIVED | CONDITIONAL | BOUNDARY | FITTED",
+          "target": { "kind": "unmapped", "value": "parameter_source_type（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "参数来源类型不是证据等级，也不是 PFE 的策略块要素；MEASURED 参数仍需进入 reproduction 的输入哈希才能支撑 numerically_reproduced。"
+        },
+        {
+          "native": "validations[].level（23 个自由字符串）",
+          "target": { "kind": "unmapped", "value": "validation.kind（需先归一化为受控词表）" },
+          "fidelity": "orthogonal",
+          "note": "在归一化之前，任何「映射到五级量表」都是编造；只能作为验证类型标签保留原值。"
+        }
+      ]
+    },
+    {
+      "id": "toe-sylva-proof-status",
+      "repo": "yimeng2026/TOE-SYLVA",
+      "path": "framework/proof_status.md; framework/proof_status_derived/status.json; framework/axiom_registry.json; framework/CANONICAL_SOURCES.json; framework/104_cnf_empirical_validation_protocol.md",
+      "commit": "423836ba6f0c82dfa32dc4dc3f3fb094fbd70a26",
+      "readScope": "proof_status.md v1.2 的四级人工标签；status.json 的 252 个核心模块健康度（clean 129 / axiom_source 80 / tainted_axiom 12 / sorry_source 31）；axiom_registry.json v2.0 的 448 条公理 / 116 个文件；五类证据制度（F / N / C / E / P）与 claim 记录模板（全仓 0 条 claim_id 实例）。批量模块（SYLVA_Proven*、SYLVA_<域><编号>）不在读取范围内。",
+      "nativeTerms": [
+        "THEOREM / THEOREM* / CLAIM / CONJECTURE（proof_status.md 四级人工标签）",
+        "health: clean / axiom_source / tainted_axiom / sorry_source（status.json）",
+        "axiom category: primitive / definitional / schema / placeholder（axiom_registry.json）",
+        "F 形式检查 / N 数值实现 / C 理论兼容 / E 外部经验 / P 前瞻预言（104 号协议）",
+        "claim_id: CNF-YYYY-NNN（模板，0 实例）",
+        "status.json meta.repo（Windows 本地路径）/ meta.generated_at"
+      ],
+      "hardBoundaries": [
+        "THEOREM 是人工标签，不是机器检查：没有 lake build 回执与 #print axioms 输出时，最高只能算 generated。",
+        "THEOREM* 的依赖未在框架内验证，最多算 partial。",
+        "health = clean 只说明源码里没有 axiom / sorry 字样（文本扫描），不说明能编译；不得映射到 machine_checked 或更高。",
+        "axiom_registry.json 自述分类是启发式（actual provability requires Lean compiler verification）；placeholder / definitional 标签不能当作已证明。",
+        "status.json 的 meta.repo 是 Windows 本地路径（D:\\TOE-SYLVA-pull），不是可复现的 commit 引用；meta.generated_at（2026-10-07）早于 HEAD。",
+        "全仓 0 条 claim_id 实例：只能做逐模块映射，不能做逐主张映射。",
+        "批量模块（119,864 个 SYLVA_Proven*、21,066 个 SYLVA_<域><编号>）的「定理」不得经由本映射进入任何等级。"
+      ],
+      "metadataGaps": [
+        "实例化 claim_id 记录（当前 0 条）。",
+        "每个核心模块落盘 lake build 记录与 #print axioms 输出（sourceSha256、receiptSha256、attested）。",
+        "把四级人工标签与 F / N / C / E / P 五类证据显式关联。",
+        "status.json 的 repo 字段改为 40 位 commit SHA 并重新生成。",
+        "C（理论兼容）类证据在规范中没有对应维度。"
+      ],
+      "mappings": [
+        {
+          "native": "THEOREM",
+          "target": { "kind": "evidence_level", "value": "machine_checked" },
+          "fidelity": "approximate",
+          "note": "人工标签；需附构建回执与 #print axioms 输出，否则只能算 generated。"
+        },
+        {
+          "native": "THEOREM*",
+          "target": { "kind": "evidence_level", "value": "machine_checked" },
+          "fidelity": "partial",
+          "note": "依赖未在框架内验证，只能算部分。"
+        },
+        {
+          "native": "CLAIM",
+          "target": { "kind": "evidence_level", "value": "generated" },
+          "fidelity": "approximate",
+          "note": "有推理或数值，但未形式化；claims[].status 最高为 limited。"
+        },
+        {
+          "native": "CONJECTURE",
+          "target": { "kind": "evidence_level", "value": "generated" },
+          "fidelity": "approximate",
+          "note": "推测，不承载结论（claims[].status = untested）；名称不同，故不标 exact。"
+        },
+        {
+          "native": "health: clean",
+          "target": { "kind": "unmapped", "value": "static_analysis（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "文本扫描结果，不是编译结果；不得写成 machine_checked。"
+        },
+        {
+          "native": "health: axiom_source | tainted_axiom | sorry_source",
+          "target": { "kind": "unmapped", "value": "static_analysis（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "传染标记；在规范里应体现为 limitations 与 claims[].status = limited，而不是某个等级。"
+        },
+        {
+          "native": "axiom category: primitive | definitional | schema | placeholder",
+          "target": { "kind": "unmapped", "value": "axiom_classification（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "启发式分类；placeholder 可能可被 trivial 归约，但不能据此升级任何结论。"
+        },
+        {
+          "native": "F 形式检查",
+          "target": { "kind": "evidence_level", "value": "machine_checked" },
+          "fidelity": "partial",
+          "note": "仅当有构建回执与 receiptSha256 时成立；协议里的「形式检查」类别本身不是回执。"
+        },
+        {
+          "native": "N 数值实现",
+          "target": { "kind": "evidence_level", "value": "numerically_reproduced" },
+          "fidelity": "partial",
+          "note": "需 inputSha256、outputSha256、deterministic = true、environment、command、tolerance；否则只是 executed。"
+        },
+        {
+          "native": "E 外部经验",
+          "target": { "kind": "evidence_level", "value": "externally_validated" },
+          "fidelity": "partial",
+          "note": "需 externalValidation.independent = true、kind、party、reference、at；自述的「经验」不构成独立验证。"
+        },
+        {
+          "native": "P 前瞻预言",
+          "target": { "kind": "evidence_level", "value": "generated" },
+          "fidelity": "approximate",
+          "note": "预言在被观测前只能是 generated（claims[].status = untested）；观测后再按 E 类判定。草案中的「P → externally_validated」在此下调。"
+        },
+        {
+          "native": "C 理论兼容",
+          "target": { "kind": "unmapped", "value": "theoretical_compatibility（规范缺此维度）" },
+          "fidelity": "orthogonal",
+          "note": "规范没有对应维度；不得映射为任何等级。"
+        },
+        {
+          "native": "axiom_registry.axioms[].file / line",
+          "target": { "kind": "snapshot_field", "value": "sources[].locator" },
+          "fidelity": "partial",
+          "note": "能定位到文件与行号，但没有 sha256；迁移时需按原始字节补哈希。"
+        },
+        {
+          "native": "status.json meta.generated_at",
+          "target": { "kind": "snapshot_field", "value": "generatedAt" },
+          "fidelity": "partial",
+          "note": "字段语义一致，但该文件没有 payloadSha256，不是规范意义上的快照。"
+        },
+        {
+          "native": "status.json meta.repo（D:\\TOE-SYLVA-pull）",
+          "target": { "kind": "snapshot_field", "value": "source" },
+          "fidelity": "partial",
+          "note": "本地路径，不是 commit；迁移时应替换为 40 位 SHA。"
         }
       ]
     }
