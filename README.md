@@ -29,6 +29,7 @@
 | ⑤ | 六维分评标准 | [`schemas/six-dimension-review.schema.json`](schemas/six-dimension-review.schema.json) · 说明 [`docs/05-six-dimension-review.md`](docs/05-six-dimension-review.md) |
 | ⑥ | 七套现有格式的映射表（7/7 业务仓） | [`mappings/formats.json`](mappings/formats.json) · 说明 [`docs/06-format-mapping.md`](docs/06-format-mapping.md) · 覆盖矩阵 [`docs/08-coverage-matrix.md`](docs/08-coverage-matrix.md) |
 | ⑦ | 零第三方依赖校验 CLI | [`tools/evidence_check.py`](tools/evidence_check.py) · 说明 [`docs/07-validator.md`](docs/07-validator.md) |
+| ⑧ | 合成不完备学说 (SID) 判定/证书规范 | [`schemas/synthesis-incompleteness.schema.json`](schemas/synthesis-incompleteness.schema.json) · 说明 [`docs/09-synthesis-incompleteness.md`](docs/09-synthesis-incompleteness.md) · 门禁 [`tools/synthesis_check.py`](tools/synthesis_check.py) |
 
 示例证据文件：[`examples/`](examples/)（2 份 `*.evidence.json`，均为 `synthetic: true` 的格式夹具；另有 1 份快照示例）。
 
@@ -84,14 +85,15 @@ evidence-schema/
 ├── NOTICE.md               上游格式归属与边界
 ├── CHANGELOG.md
 ├── UPSTREAM.md             本仓库的上游登记
-├── schemas/                7 个 JSON Schema
+├── schemas/                8 个 JSON Schema
 │   ├── evidence-level.schema.json
 │   ├── evidence-record.schema.json
 │   ├── evidence-snapshot.schema.json
 │   ├── upstream-registry.schema.json
 │   ├── policy-block.schema.json
 │   ├── six-dimension-review.schema.json
-│   └── format-mapping.schema.json
+│   ├── format-mapping.schema.json
+│   └── synthesis-incompleteness.schema.json
 ├── mappings/
 │   ├── levels.json         五级量表唯一权威实例
 │   └── formats.json        七套格式逐字段映射（含硬边界）
@@ -100,7 +102,7 @@ evidence-schema/
 │   ├── evidence-record.template.json
 │   └── policy-block.template.json
 ├── examples/               2 份示例证据 + 1 份示例快照
-├── docs/                   8 篇规范说明
+├── docs/                   10 篇规范说明
 ├── tools/
 │   └── evidence_check.py   零依赖 CLI
 └── tests/
@@ -128,6 +130,10 @@ evidence-schema/
 - 本仓库**不替代同行评议**。它只保证记录结构与证据边界一致。
 - 示例文件均为 `synthetic: true`，其哈希只证明夹具内部一致，不证明示例中的验证真实发生过。
 - 校验器是 draft 2020-12 的实用子集，不是完整实现；限制见 [`docs/07-validator.md`](docs/07-validator.md)。
+
+## CI 与贡献约定
+
+改 workflow / 新增 schema 前请读 [`docs/10-ci-and-yaml-gotchas.md`](docs/10-ci-and-yaml-gotchas.md)：含「step `name:` 裸冒号会让整个 Actions workflow 解析失败、表现为 0‑jobs 秒失败」等已踩坑，以及"门禁脚本单一事实源""计数断言同步""draft 2020-12""Windows CRLF 假阳性"约定。
 
 ## 许可证
 
