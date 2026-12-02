@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema#",
   "$id": "https://github.com/yimeng2026/evidence-schema/schemas/synthesis-incompleteness.schema.json",
   "title": "Synthesis-Incompleteness (SID) Judgment / Certificate",
   "description": "合成不完备学说（SID）的判定记录与怀疑证书。映射《Who,What,Where,When,Why》的最小单元 (P,D,o,m) 与三本体类，并与 evidence-schema 五级量表同构。硬边界：machine_checked 永不自动跳到 externally_validated；claimsMasterFramework=true 的记录必为 suspended/reject；对 normative 目标的 compare 桥必为 reject/stopLoss。",

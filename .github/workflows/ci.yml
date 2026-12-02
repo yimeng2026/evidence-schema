@@ -22,3 +22,5 @@ jobs:
         run: python3 tools/evidence_check.py check-repo .
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
+      - name: SID gate selftest
+        run: python3 tools/synthesis_check.py selftest
