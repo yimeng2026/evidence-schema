@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema#",
+  "$id": "https://github.com/yimeng2026/evidence-schema/schemas/synthesis-incompleteness.schema.json",
+  "title": "Synthesis-Incompleteness (SID) Judgment / Certificate",
+  "description": "合成不完备学说（SID）的判定记录与怀疑证书。映射《Who,What,Where,When,Why》的最小单元 (P,D,o,m) 与三本体类，并与 evidence-schema 五级量表同构。硬边界：machine_checked 永不自动跳到 externally_validated；claimsMasterFramework=true 的记录必为 suspended/reject；对 normative 目标的 compare 桥必为 reject/stopLoss。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "claim", "ontClass", "judgmentState", "evidenceLevel", "synthetic"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "description": "稳定记录 ID（append-only，不复用）" },
+    "claim": { "type": "string", "minLength": 1, "description": "被裁决的跨域断言原文" },
+    "sourceRepo": { "type": "string", "description": "来源仓库（TOE-SYLVA/PFE/...）" },
+
+    "ontClass": {
+      "type": "string",
+      "enum": ["metric", "indicator", "normative"],
+      "description": "目标对象的本体类（按谓词可迁移性）"
+    },
+
+    "contradictionUnit": {
+      "type": "object",
+      "description": "最小单元 (P, D, o, m)——采纳门票：必须能写出必然失败句",
+      "additionalProperties": false,
+      "required": ["predicate", "homeDomain", "targetObject", "failureMode", "failingSentence"],
+      "properties": {
+        "predicate": { "type": "string", "minLength": 1 },
+        "homeDomain": { "type": "string", "minLength": 1 },
+        "targetObject": { "type": "string", "minLength": 1 },
+        "failureMode": {
+          "type": "string",
+          "enum": ["degradation","erasure","temporalization","misplacement","substitution","pricing_as_devaluation"],
+          "description": "仅作 Registry Format，不作穷尽分类"
+        },
+        "failingSentence": { "type": "string", "minLength": 8, "description": "一句必然为假/坏的具体句子；写不出则整条记录不得采纳" }
+      }
+    },
+
+    "bridge": {
+      "type": "object",
+      "description": "跨域桥（对应 Lean bridgeWf）",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["juxtapose", "compare"] },
+        "targetClass": { "type": "string", "enum": ["metric", "indicator", "normative"] }
+      }
+    },
+
+    "aggregate": {
+      "type": "object",
+      "description": "聚合量（对应 Lean Aggregate / 反抹除）",
+      "additionalProperties": true,
+      "required": ["distributionKnown"],
+      "properties": {
+        "distributionKnown": { "type": "boolean" }
+      }
+    },
+
+    "claimsMasterFramework": {
+      "type": "boolean",
+      "description": "该断言是否自称'统一/穷尽/master framework'；为 true 时判定态必为 suspended 或 reject"
+    },
+
+    "judgmentState": {
+      "type": "string",
+      "enum": ["pass", "pass_with_addendum", "suspended", "reject", "stop_loss"],
+      "description": "七步流水线归宿；默认为 suspended，非 pass"
+    },
+
+    "evidenceLevel": {
+      "type": "string",
+      "enum": ["generated", "executed", "machine_checked", "numerically_reproduced", "externally_validated"],
+      "description": "沿用 evidence-schema 五级量表"
+    },
+
+    "certificate": {
+      "type": "object",
+      "description": "怀疑证书（对应 Lean SuspicionCertificate / SID 命题一、三、四）",
+      "additionalProperties": false,
+      "required": ["residues", "authorHandoff", "recipientHandoff", "receiptConfirmed"],
+      "properties": {
+        "residues": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "命名出的不完备残差（该合成的哥德尔句位）；必须非空——不得宣称'完备'"
+        },
+        "authorHandoff": { "type": "string", "minLength": 1 },
+        "recipientHandoff": { "type": "string", "minLength": 1 },
+        "receiptConfirmed": { "type": "boolean", "description": "无确认收讫即未完成交接；true 才可考虑升级证据级" }
+      }
+    },
+
+    "lossStatement": {
+      "type": "object",
+      "description": "Indicator 类的 4+1 损失声明（可选）",
+      "additionalProperties": true
+    },
+
+    "synthetic": { "type": "boolean", "description": "true=格式夹具；false=真实断言" },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+
+  "allOf": [
+    {
+      "if": { "properties": { "claimsMasterFramework": { "const": true } }, "required": ["claimsMasterFramework"] },
+      "then": { "properties": { "judgmentState": { "enum": ["suspended", "reject"] } } }
+    },
+    {
+      "if": { "properties": { "bridge": { "properties": { "kind": { "const": "compare" }, "targetClass": { "const": "normative" } }, "required": ["kind","targetClass"] } }, "required": ["bridge"] },
+      "then": { "properties": { "judgmentState": { "enum": ["reject", "stop_loss"] } } }
+    },
+    {
+      "if": { "properties": { "aggregate": { "properties": { "distributionKnown": { "const": false } }, "required": ["distributionKnown"] } }, "required": ["aggregate"] },
+      "then": { "properties": { "judgmentState": { "enum": ["suspended", "reject", "stop_loss"] } }, "description": "分布未知时禁止由聚合推个体（反抹除）" }
+    },
+    {
+      "if": { "properties": { "evidenceLevel": { "const": "externally_validated" } }, "required": ["evidenceLevel"] },
+      "then": { "properties": { "certificate": { "properties": { "receiptConfirmed": { "const": true } }, "required": ["receiptConfirmed"] } } }
+    }
+  ]
+}

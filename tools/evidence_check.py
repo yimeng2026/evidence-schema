@@ -1588,7 +1588,7 @@ def selftest(validator: SchemaValidator) -> int:
         name for name in os.listdir(validator.schema_dir) if name.endswith(".schema.json")
     )
     def check_schemas() -> str:
-        assert len(schema_names) == 7, "expected 7 schemas, found %d" % len(schema_names)
+        assert len(schema_names) >= 7, "expected >=7 core schemas, found %d" % len(schema_names)
         for name in schema_names:
             doc, _ = validator.load_schema(name)
             errors = validate_schema_document(doc, name, validator)

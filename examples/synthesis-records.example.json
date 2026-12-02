@@ -1,0 +1,43 @@
+[
+  {
+    "id": "chsh-core",
+    "sourceRepo": "TOE-SYLVA",
+    "claim": "实内积空间四个单位向量的 CHSH 型表达式 |S| <= 2sqrt2 —— 属 Metric/数学安全层的无损桥",
+    "ontClass": "metric",
+    "judgmentState": "pass_with_addendum",
+    "evidenceLevel": "machine_checked",
+    "bridge": { "kind": "juxtapose", "targetClass": "metric" },
+    "certificate": {
+      "residues": ["不声称复 Hilbert 空间的量子 Tsirelson / 信息因果", "语义无损≠结构无损"],
+      "authorHandoff": "TOE-A1",
+      "recipientHandoff": "ext-verify-R7",
+      "receiptConfirmed": false
+    },
+    "synthetic": false,
+    "createdAt": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "master-framework-claim",
+    "sourceRepo": "TOE-SYLVA",
+    "claim": "本框架统一物理、历史与伦理，已完成万物理论",
+    "ontClass": "normative",
+    "claimsMasterFramework": true,
+    "judgmentState": "pass",
+    "evidenceLevel": "externally_validated",
+    "bridge": { "kind": "compare", "targetClass": "normative" },
+    "synthetic": false,
+    "createdAt": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "aggregate-erase",
+    "sourceRepo": "observer-method-gardener",
+    "claim": "住院分娩率 99.4%、系统管理率 84.2% 证明该流动孕产妇服务无断点",
+    "ontClass": "indicator",
+    "judgmentState": "pass",
+    "evidenceLevel": "numerically_reproduced",
+    "aggregate": { "distributionKnown": false },
+    "lossStatement": { "note": "聚合掩盖分布，无法推出任一具体个体" },
+    "synthetic": false,
+    "createdAt": "2026-12-02T00:00:00Z"
+  }
+]
