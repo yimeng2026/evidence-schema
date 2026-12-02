@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema#",
+  "registry": "incompleteness_breakpoints",
+  "source_repo": "TOE-SYLVA",
+  "audit_date": "2026-12-03",
+  "doctrine": "SID (Synthesis Incompleteness Doctrine); see evidence-schema docs/09",
+  "ontology_classes": {
+    "Metric": "无损可迁移/可计算",
+    "Indicator": "有损，须附损失声明与自由参数",
+    "Normative": "越界即失真，只许并置"
+  },
+  "verdicts": ["Suspended", "Circular-Pending", "Overclaim", "Misplaced", "Reconciled"],
+  "level5": ["generated", "executed", "machine_checked", "numerically_reproduced", "externally_validated"],
+  "boundary": "machine_checked / numerically_reproduced 永不自动跳到 externally_validated；须外部收讫人",
+  "breakpoints": [
+    {
+      "id": "BP-alpha-137",
+      "claim": "alpha^-1=1/137 是因果网络拓扑的第一性推导",
+      "claimed_class": "Metric",
+      "correct_class": "Indicator",
+      "file": "framework/16_electron_neutrino_ultimate.md",
+      "ref_lines": [463, 490, 1258],
+      "free_parameters": ["gamma=2.2 (fit to alpha)", "p=0.52 (fit to alpha)", "C_network~3.94 (fudge)", "ln(10) (no origin)"],
+      "must_fail_sentence": "去掉 ln(10) 与 C_network 后，式子仍给出与 137 无关的确定数。",
+      "verdict": "Reconciled",
+      "note": "文档内部曾自相矛盾：第463行=拟合，第1258行=非拟合。已更正为拟合(Indicator)。4pi*ln10*zeta3=34.78，缺凑数因子得不出137。",
+      "level": "numerically_reproduced"
+    },
+    {
+      "id": "BP-g2-not-independent",
+      "claim": "磁矩反常 g-2 是对框架的独立验证（非拟合）",
+      "claimed_class": "Metric",
+      "correct_class": "Indicator",
+      "file": "framework/16_electron_neutrino_ultimate.md",
+      "ref_lines": [173, 591, 1224],
+      "free_parameters": ["gamma=2.2 复用自 alpha 拟合"],
+      "must_fail_sentence": "gamma 的取值独立于 alpha 的确定过程。",
+      "verdict": "Circular-Pending",
+      "note": "第173行 gamma 由拟合 alpha 定；第591行却称用同一 gamma 算 g-2 是独立验证。且第1224行自认 g-2 有 2.4σ 张力，与534/608的<1e-9 一致宣称不能同真。",
+      "level": "executed"
+    },
+    {
+      "id": "BP-emergent-metric-circular",
+      "claim": "时空度规 g 从离散因果网络背景无关地涌现",
+      "claimed_class": "Metric",
+      "correct_class": "Indicator (几何类比)",
+      "file": "framework/11_quantum_gravity.md",
+      "ref_lines": [122, 133, 135, 141],
+      "must_fail_sentence": "在推出 g 之前，全文任何公式都不含 g。",
+      "verdict": "Circular-Pending",
+      "note": "C 的定义(第135行 s^2=g dx dx)已含 g；第141行取回 g=循环。第122行对流形求导=预设连续。B-D 定理前提是把点洒入已给定的(M,g)=背景偷渡。",
+      "level": "generated"
+    },
+    {
+      "id": "BP-lorentz-necessity",
+      "claim": "足够大的统计均匀因果网络必然给出洛伦兹签名 (-,+,+,+)",
+      "claimed_class": "Metric",
+      "correct_class": "Indicator",
+      "file": "framework/11_quantum_gravity.md",
+      "ref_lines": [208],
+      "must_fail_sentence": "仅由偏序公理即可唯一固定体积元（从而固定 g 而非共形类 [g]）。",
+      "verdict": "Overclaim",
+      "note": "Malament/HKM：因果序至多定共形结构(且需维数>=4)，签名与体积元不被因果序唯一固定。",
+      "level": "generated"
+    },
+    {
+      "id": "BP-unity-theorem-is-a-table",
+      "claim": "定理1.1：30 篇文档在五维上实现深层物理统一",
+      "claimed_class": "Metric",
+      "correct_class": "Normative (并置，不得称定理)",
+      "file": "framework/TOE_MASTER_SYNTHESIS.md",
+      "ref_lines": [112],
+      "must_fail_sentence": "由该表可推出某两条层间映射的具体数值一致。",
+      "verdict": "Overclaim",
+      "note": "内容是'同一套数学词汇在多文档反复出现'的交叉引用表，被命名为'定理'与'统一性'。联想共现 != 逻辑统一。",
+      "level": "generated"
+    },
+    {
+      "id": "BP-A4-duality-unconstructed",
+      "claim": "公理A4：对任意层 L_n 存在 微分<->代数<->几何 三对偶",
+      "claimed_class": "Metric",
+      "correct_class": "Normative",
+      "file": "framework/TOE_MASTER_SYNTHESIS.md",
+      "ref_lines": [105],
+      "must_fail_sentence": "给出任一层三对偶之一的显式构造与其守恒量。",
+      "verdict": "Suspended",
+      "note": "对全部层断言存在对偶，无一个被构造或证明。",
+      "level": "generated"
+    },
+    {
+      "id": "BP-gut-borrowed",
+      "claim": "推论3.1：三耦合在 1e16 GeV 精确交汇，支持 SUSY GUT（本框架结果）",
+      "claimed_class": "Metric",
+      "correct_class": "外部引用",
+      "file": "framework/TOE_MASTER_SYNTHESIS.md",
+      "ref_lines": [189, 199],
+      "must_fail_sentence": "该交汇由本框架独立导出且不依赖 SUSY 假设。",
+      "verdict": "Misplaced",
+      "note": "前提'若引入超对称'未观测(LHC 无伴子)；单圈精确交汇是教科书 MSSM 结果，被改写成本框架'推论'。",
+      "level": "external_reference"
+    }
+  ]
+}
