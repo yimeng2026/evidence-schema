@@ -1094,5 +1094,43 @@
     "CrossRef api",
     "doi.org resolver spot-check (5/5 404 confirmed)",
     "arXiv single re-query x3 passes"
-  ]
+  ],
+  "reclassification": {
+    "date": "2026-12-03",
+    "url_artifact_false_positives": [
+      [
+        "10.5802/crphys.206.pdf",
+        4
+      ],
+      [
+        "10.7498/aps.70.20201516.pdf",
+        3
+      ],
+      [
+        "10.1371/journal.pone.0185712&type=printable",
+        3
+      ],
+      [
+        "10.3389/frobt.2024.1278983/full",
+        3
+      ],
+      [
+        "10.3389/fnhum.2025.1685339/full",
+        3
+      ],
+      [
+        "10.1108/JD-10-2019-0200/full/pdf",
+        3
+      ],
+      [
+        "10.1007/s11747-022-00849-8.pdf",
+        3
+      ],
+      [
+        "10.11999/JEIT200519.pdf",
+        3
+      ]
+    ],
+    "note": "8 DOI tokens contained URL query/.pdf//full -> underlying DOIs are real; extraction over-captured. Confirmed-dangling reduced from 262 to 254. CrossRef title-rematch unreliable (returns different papers) -> remaining 254 need human verification, NOT auto-replace."
+  }
 }
