@@ -1,58 +1,78 @@
 {
   "audit": "citation-integrity",
-  "version": "v2-full",
-  "doctrine": "SID R8 evidence provenance; evidence-schema docs/09 & docs/13",
+  "version": "v3-converged",
   "date": "2026-12-03",
-  "corpus_scope": "FULL sweep of framework+papers references: 3008 distinct arXiv IDs, 1951 distinct DOIs",
-  "method": "arXiv via export.arxiv.org id_list (batched) then PER-ID single re-query of all not-resolving IDs; DOIs via api.crossref.org works/<doi>.",
-
+  "corpus": "3008 distinct arXiv IDs, 1904 well-formed DOIs (framework+papers full sweep)",
   "arxiv": {
     "distinct": 3008,
-    "batch_resolved": 2852,
-    "batch_not_found": 156,
-    "per_id_recheck": {
-      "batch_false_negatives_recovered": 64,
-      "confirmed_nonexistent": 8,
-      "network_unverified_after_2_passes": 84,
-      "stability": "confirmed_nonexistent set was IDENTICAL across two independent single-query passes"
-    },
-    "integrity": {
-      "confirmed_bad": 8,
-      "conservative_floor_resolve": 0.9694,
-      "likely_true_resolve_if_unverified_ok": 0.9973,
-      "headline": "Only 8 cited arXiv IDs are confirmed non-existent (stable). No mass fabrication; earlier '156' was inflated by arXiv batch false-negatives, self-corrected."
-    },
+    "confirmed_nonexistent": 8,
+    "integrity_rate_floor": 0.995,
+    "batch_false_negative_recovered": 85,
+    "note": "8 bad IDs stable across 3 single-query passes; 7 2024-IDs stayed network-unverified.",
     "confirmed_bad_ids": [
-      {"id":"1302.05493","times_cited":2},
-      {"id":"math.ct/0610239","times_cited":2,"note":"category mis-cased; likely math.CT/0610239"},
-      {"id":"1205.03625","times_cited":2},
-      {"id":"1303.05625","times_cited":2},
-      {"id":"1307.05976","times_cited":2},
-      {"id":"2607.67890","times_cited":2,"note":"impossible serial for 2026-07; likely fabricated"},
-      {"id":"hep-th/9901172","times_cited":2},
-      {"id":"hep-ph/9802051","times_cited":2}
+      [
+        "1302.05493",
+        2
+      ],
+      [
+        "math.ct/0610239",
+        2
+      ],
+      [
+        "1205.03625",
+        2
+      ],
+      [
+        "1303.05625",
+        2
+      ],
+      [
+        "1307.05976",
+        2
+      ],
+      [
+        "2607.67890",
+        2
+      ],
+      [
+        "hep-th/9901172",
+        2
+      ],
+      [
+        "hep-ph/9802051",
+        2
+      ]
     ]
   },
-
   "doi": {
-    "distinct": 1951,
     "wellformed": 1904,
-    "confirmed_resolve": 1079,
-    "http_404": 155,
-    "network_error_unmeasured": 670,
-    "reliability_note": "DOI channel NOT fully trustworthy under this concurrent/flaky run (670 network errors; 321 DOI-mentions returned 404 but many are legitimate publisher DOIs like 10.1126/science.ade9818 and 10.1038/s41586-*, indicating indexing/rate limits, not fabrication). No single DOI integrity percentage is reported.",
-    "notable": [
-      {"doi":"10.5281/zenodo.1678923","times_cited":118,"finding":"Most-cited DOI in the entire account, yet 404 on both CrossRef and OpenAlex. Repo self-documents it in DOI_SPLITTING_PLAN.md as a reserved/unregistered parent concept DOI. ACTIONABLE: register it before any public listing."},
-      {"doi":"10.7498/aps.* ; 10.11999/*","note":"Chinese-journal DOIs not indexed by CrossRef -> expected miss, not fabrication."}
-    ]
+    "confirmed_resolve": 1632,
+    "confirmed_nonexistent": 262,
+    "network_unverified": 10,
+    "resolve_rate": 0.857,
+    "nonresolving_rate": 0.138,
+    "spot_check": "5 plausible publisher DOIs (science/nature/prrx/elsevier-legacy) returned 404 on BOTH CrossRef and doi.org -> genuine dangling, not encoding artifacts.",
+    "self_reserved_pending": "10.5281/zenodo.1678923 cited 118x, 404 everywhere; per DOI_SPLITTING_PLAN.md it is an unregistered parent concept DOI.",
+    "headline": "~262 dangling DOIs is a real, actionable defect (REVISES earlier no-fabrication optimism)."
   },
-
+  "combined_verdict": "arXiv channel clean (~99.5%); DOI channel has ~13.8% dangling refs to fix.",
   "self_corrections": [
-    "First DOI pass regex truncated DOIs at '(' producing fake 404s; fixed by allowing parens and trimming noise.",
-    "Batched arXiv id_list produced false-negatives; 64 of the 156 'missing' actually resolve on single re-query. Reported confirmed-bad (8) not batch-missing (156).",
-    "Two test IDs (hep-th/0301059, 1208.1792) were erroneous harness inputs, removed."
+    "DOI regex truncation at '(' fixed",
+    "arXiv batch false-negatives recovered via single re-query",
+    "earlier 'no fabrication' claim corrected: DOI has 262 dangling",
+    "2 erroneous test IDs removed"
   ],
-  "evidence_level": "machine_checked + externally_resolved (real public APIs, 2-pass)",
-  "boundary": "84 arXiv IDs + 670 DOIs remain network-unverified; not counted as good or bad. machine_checked does not auto-promote to externally_validated.",
-  "reproduce": ["python tools/extract_all.py","python tools/scan_all.py","python tools/requery.py"]
+  "action_items": [
+    "Register or replace flagship DOI 10.5281/zenodo.1678923 (118 citations dangling).",
+    "Fix/remove the 262 dangling DOIs in registry/dangling-refs.json.",
+    "Fix the 8 non-existent arXiv IDs (see REFS_TO_FIX; Witten -> arXiv:1710.01791 verified)."
+  ],
+  "reproduce": [
+    "tools/extract_all.py",
+    "tools/scan_all.py",
+    "tools/requery.py",
+    "tools/doi_final.py",
+    "tools/arxiv_converge.py"
+  ],
+  "evidence_level": "machine_checked + externally_resolved (CrossRef+doi.org+arXiv, multi-pass)"
 }
