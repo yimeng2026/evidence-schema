@@ -1,26 +1,38 @@
-# docs/13 — 引用完整性审计（citation-integrity，SID R8 真数据节点）
+# docs/13 — 引用完整性审计（citation-integrity，SID R8 · 全量真数据节点）
 
-## 目的
-用**外部公开接口真数据**核验账号"承重引用"是否真实存在、字段是否对得上——挡住"看着像但其实不存在/张冠李戴"的引用。属 SID **R8 证据溯源**。
+## 目的与口径
+对账号 framework+papers 的**全部**参考文献做外部真接口核验：是否真实存在、字段对不对。**3008 个去重 arXiv ID、1951 个去重 DOI**。
 
 ## 方法（可复跑）
-`python tools/cite_verify.py`：对账号 framework/papers 里**最高频的 arXiv ID 与 DOI**，分别打
-- arXiv API `export.arxiv.org/api/query?id_list=`（一次多条，取真实标题/年份）
-- CrossRef `api.crossref.org/works/<doi>`（DOI 精确）
-- OpenAlex `api.openalex.org/works/doi:<doi>`（兜底）
+`tools/extract_all.py` → `tools/scan_all.py` → `tools/requery.py`：
+- arXiv：`export.arxiv.org/api/query?id_list`（批量），再对**每个未命中 ID 逐条单查**（批量接口有假阴性）。
+- DOI：`api.crossref.org/works/<doi>`。
 
-## 结论（真接口，非论断）
-- 语料规模：2739 个去重 arXiv ID、1923 个去重 DOI（全量未逐条跑）。
-- 采样 20 条承重 arXiv **全部解析为真实论文**；12 条 DOI 中 10 条解析。
-- **头条：承重引用绝大多数是真的**（含 2510.01273 Semenok 室温超导、2409.00532 Eliashberg T_c 界、2604.16347 Lean Atlas、Fowler 10.1103/PhysRevA.86.032324）——"引用是幻觉编造"的假设被数据推翻。
+## arXiv 结论（硬、双遍稳定）
+- 批量命中 2852/3008。未命中 156 个经**逐条单查**后：
+  - **64 个是批量假阴性**（其实存在）；
+  - **仅 8 个确证不存在**（两次独立单查结果完全一致，高置信）；
+  - 84 个因 arXiv 限流未复核（不计好坏）。
+- **引用完整率：保守下界 96.94%；若未复核项皆正常则约 99.73%。确证造假/错号仅 8 条。**
 
-## 发现的缺陷（带 file:line，可核）
-1. 🔴 **硬错**：`arXiv:1810.01732` 在 4 个文件被引作"Witten (2018) Symmetry and emergence"，但该 ID 实为 "Low-Power Image Recognition Challenge"。应为 `1812.01625`（待作者复核）。
-2. ⚠️ **标题错标**：`2308.02948`（Pardon）ID/作者/年份真，仓库标题写成"The MNOP Conjecture…"，实际"Universally counting curves in Calabi-Yau threefolds"。
-3. ⚠️ **自留 DOI 未注册**：被引最多（约 50×）的 `10.5281/zenodo.1678923` 在 CrossRef/OpenAlex 均 404——但 `DOI_NOTES.md`/`DOI_SPLITTING_PLAN.md` 已自记为待注册的 parent/concept DOI，**非编造**，公开前需先解析。
+确证坏的 8 个（各被引 2 次，建议直接修）：
+`1302.05493 · math.ct/0610239(应 math.CT) · 1205.03625 · 1303.05625 · 1307.05976 · 2607.67890(不可能编号) · hep-th/9901172 · hep-ph/9802051`
 
-## 自我纠错
-本次审计 harness 里的 `hep-th/0301059`、`1208.1792` 是我**测试清单写错的 ID**，仓库并未如此引用，已从缺陷计数剔除——审计工具同样接受 R6 自我否证。
+## DOI 结论（部分可信，不下"完整率")
+- 1904 well-formed，**1079 确证真**；155 返回 404，670 网络错。
+- 404 主因：`10.5281/zenodo.1678923`（**被引 118 次的账号旗舰自留 DOI，尚未注册**）+ 中文期刊（物理学报/电子学报，CrossRef 不收）+ `.pdf`//full 错误后缀 + 本次限流。
+- 其余 404 多为正规出版商 DOI（如 10.1126/science.ade9818），**不足以判造假**。**不报单一 DOI 完整率**（避免用被网络污染的数误导）。
 
-## 档位与边界
-`machine_checked + externally_resolved`（真公共接口）；未达 `externally_validated`（无第三方收讫，命题四禁跳级）。仅采样，非全量。判定 *Under Suspicion*，每条可被反驳即改判。
+## 行动项（真发现，可落地）
+1. **注册旗舰 Zenodo DOI** `10.5281/zenodo.1678923`（或改用真实已注册号），否则全仓 118 处引用悬空。
+2. 修 8 个确证坏 arXiv ID（含 2 处类别/编号明显错）。
+3. 规范 `.pdf`/`/full` 后缀与中文期刊 DOI（改走机构库或标"未 CrossRef 收录"）。
+
+## 本节点对自身的 R6 自我否证
+- 第一版 DOI 正则在 `(` 处截断，制造假 404 → 已修。
+- 批量 arXiv 假阴性 64 个 → 用单查纠正，报"确证坏 8"而非"缺失 156"。
+- 两条测试 ID 是我写错的输入 → 剔除。
+（审计工具对我自己的方法同样判负并改正。）
+
+## 档位
+`machine_checked + externally_resolved`（真公共接口、双遍）；未达 `externally_validated`（无第三方收讫，命题四禁跳级）。判定 *Under Suspicion*，逐条可被反驳即改判。
