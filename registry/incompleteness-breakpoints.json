@@ -9,8 +9,20 @@
     "Indicator": "有损，须附损失声明与自由参数",
     "Normative": "越界即失真，只许并置"
   },
-  "verdicts": ["Suspended", "Circular-Pending", "Overclaim", "Misplaced", "Reconciled"],
-  "level5": ["generated", "executed", "machine_checked", "numerically_reproduced", "externally_validated"],
+  "verdicts": [
+    "Suspended",
+    "Circular-Pending",
+    "Overclaim",
+    "Misplaced",
+    "Reconciled"
+  ],
+  "level5": [
+    "generated",
+    "executed",
+    "machine_checked",
+    "numerically_reproduced",
+    "externally_validated"
+  ],
   "boundary": "machine_checked / numerically_reproduced 永不自动跳到 externally_validated；须外部收讫人",
   "breakpoints": [
     {
@@ -19,8 +31,17 @@
       "claimed_class": "Metric",
       "correct_class": "Indicator",
       "file": "framework/16_electron_neutrino_ultimate.md",
-      "ref_lines": [463, 490, 1258],
-      "free_parameters": ["gamma=2.2 (fit to alpha)", "p=0.52 (fit to alpha)", "C_network~3.94 (fudge)", "ln(10) (no origin)"],
+      "ref_lines": [
+        463,
+        490,
+        1258
+      ],
+      "free_parameters": [
+        "gamma=2.2 (fit to alpha)",
+        "p=0.52 (fit to alpha)",
+        "C_network~3.94 (fudge)",
+        "ln(10) (no origin)"
+      ],
       "must_fail_sentence": "去掉 ln(10) 与 C_network 后，式子仍给出与 137 无关的确定数。",
       "verdict": "Reconciled",
       "note": "文档内部曾自相矛盾：第463行=拟合，第1258行=非拟合。已更正为拟合(Indicator)。4pi*ln10*zeta3=34.78，缺凑数因子得不出137。",
@@ -32,8 +53,14 @@
       "claimed_class": "Metric",
       "correct_class": "Indicator",
       "file": "framework/16_electron_neutrino_ultimate.md",
-      "ref_lines": [173, 591, 1224],
-      "free_parameters": ["gamma=2.2 复用自 alpha 拟合"],
+      "ref_lines": [
+        173,
+        591,
+        1224
+      ],
+      "free_parameters": [
+        "gamma=2.2 复用自 alpha 拟合"
+      ],
       "must_fail_sentence": "gamma 的取值独立于 alpha 的确定过程。",
       "verdict": "Circular-Pending",
       "note": "第173行 gamma 由拟合 alpha 定；第591行却称用同一 gamma 算 g-2 是独立验证。且第1224行自认 g-2 有 2.4σ 张力，与534/608的<1e-9 一致宣称不能同真。",
@@ -45,7 +72,12 @@
       "claimed_class": "Metric",
       "correct_class": "Indicator (几何类比)",
       "file": "framework/11_quantum_gravity.md",
-      "ref_lines": [122, 133, 135, 141],
+      "ref_lines": [
+        122,
+        133,
+        135,
+        141
+      ],
       "must_fail_sentence": "在推出 g 之前，全文任何公式都不含 g。",
       "verdict": "Circular-Pending",
       "note": "C 的定义(第135行 s^2=g dx dx)已含 g；第141行取回 g=循环。第122行对流形求导=预设连续。B-D 定理前提是把点洒入已给定的(M,g)=背景偷渡。",
@@ -57,7 +89,9 @@
       "claimed_class": "Metric",
       "correct_class": "Indicator",
       "file": "framework/11_quantum_gravity.md",
-      "ref_lines": [208],
+      "ref_lines": [
+        208
+      ],
       "must_fail_sentence": "仅由偏序公理即可唯一固定体积元（从而固定 g 而非共形类 [g]）。",
       "verdict": "Overclaim",
       "note": "Malament/HKM：因果序至多定共形结构(且需维数>=4)，签名与体积元不被因果序唯一固定。",
@@ -69,7 +103,9 @@
       "claimed_class": "Metric",
       "correct_class": "Normative (并置，不得称定理)",
       "file": "framework/TOE_MASTER_SYNTHESIS.md",
-      "ref_lines": [112],
+      "ref_lines": [
+        112
+      ],
       "must_fail_sentence": "由该表可推出某两条层间映射的具体数值一致。",
       "verdict": "Overclaim",
       "note": "内容是'同一套数学词汇在多文档反复出现'的交叉引用表，被命名为'定理'与'统一性'。联想共现 != 逻辑统一。",
@@ -81,7 +117,9 @@
       "claimed_class": "Metric",
       "correct_class": "Normative",
       "file": "framework/TOE_MASTER_SYNTHESIS.md",
-      "ref_lines": [105],
+      "ref_lines": [
+        105
+      ],
       "must_fail_sentence": "给出任一层三对偶之一的显式构造与其守恒量。",
       "verdict": "Suspended",
       "note": "对全部层断言存在对偶，无一个被构造或证明。",
@@ -93,11 +131,45 @@
       "claimed_class": "Metric",
       "correct_class": "外部引用",
       "file": "framework/TOE_MASTER_SYNTHESIS.md",
-      "ref_lines": [189, 199],
+      "ref_lines": [
+        189,
+        199
+      ],
       "must_fail_sentence": "该交汇由本框架独立导出且不依赖 SUSY 假设。",
       "verdict": "Misplaced",
       "note": "前提'若引入超对称'未观测(LHC 无伴子)；单圈精确交汇是教科书 MSSM 结果，被改写成本框架'推论'。",
       "level": "external_reference"
+    }
+  ],
+  "cleared_nodes": [
+    {
+      "id": "CL-chwirut-holdout",
+      "kind": "cleared_example",
+      "claim": "NIST Chwirut2 3参数模型对 x<5→x>=5 连续外推给出有限支持",
+      "class": "Metric (numerical reproduction only, NOT a physical mechanism claim)",
+      "data": "NIST/ITL StRD Chwirut2",
+      "data_canonical_sha256": "7c30427fd05f7a5155bf49b34b413cced8261e4220d67a866a6bd56bd869e494",
+      "provenance_repo": "frontier-breakthrough",
+      "node_repo": "node-chwirut-holdout",
+      "dual_channel": {
+        "impl_a": "scipy curve_fit (frozen protocol)",
+        "impl_b": "independent stdlib Levenberg-Marquardt (node-chwirut-holdout)",
+        "known_answer_max_rel_error_vs_NIST": 8.21e-11
+      },
+      "holdout": {
+        "train_rmse": 3.2247,
+        "holdout_rmse": 2.0196,
+        "ratio": 0.6263,
+        "baseline_linear": 38.9748,
+        "gate_limited_support": true
+      },
+      "negative_control": {
+        "gate_rejects_crippled_fit": true
+      },
+      "must_fail_sentence": "把训练砍到3点后仍通过同一条判定门。",
+      "verdict": "Reconciled",
+      "level": "numerically_reproduced",
+      "note": "正例样板：真数据+拟前冻结+双通道独立复算(到8.2e-11)+负对照拒坏拟合+边界明示。未达 externally_validated，命题四禁自动跳级。"
     }
   ]
 }
