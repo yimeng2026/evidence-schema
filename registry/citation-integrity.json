@@ -74,5 +74,12 @@
     "tools/doi_final.py",
     "tools/arxiv_converge.py"
   ],
-  "evidence_level": "machine_checked + externally_resolved (CrossRef+doi.org+arXiv, multi-pass)"
+  "evidence_level": "machine_checked + externally_resolved (CrossRef+doi.org+arXiv, multi-pass)",
+  "flagship_doi_resolution": {
+    "status": "RESOLVED",
+    "date": "2026-12-03",
+    "finding": "10.5281/zenodo.1678923 was a fabricated/placeholder DOI: doi.org 404 and the record number is occupied by an unrelated paper (Epilepsy From Venery). It can never be claimed.",
+    "replacement": "Published real record 10.5281/zenodo.24777434 (Software, Qiao Han).",
+    "applied": "TOE-SYLVA PR #16 merged to main (f84390f4): all 77 occurrences of 1678923 replaced with 24777434 across 56 files; old-token count on main = 0."
+  }
 }
