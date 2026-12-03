@@ -1,0 +1,53 @@
+{
+  "audit": "citation-integrity",
+  "doctrine": "SID R8 evidence provenance; evidence-schema docs/09",
+  "date": "2026-12-03",
+  "method": "Independent re-query of the repo's most-repeated pillar arXiv IDs / DOIs against arXiv API and CrossRef/OpenAlex. SAMPLE, not full corpus.",
+  "scope_note": "Corpus has 2739 distinct arXiv IDs and 1923 distinct DOIs; this node audits a representative 20 arXiv + 12 DOI pillar sample. Do NOT read the rate as the full-corpus rate.",
+  "sources": {
+    "arxiv_api": "http://export.arxiv.org/api/query?id_list=...",
+    "crossref": "https://api.crossref.org/works/<doi>",
+    "openalex": "https://api.openalex.org/works/doi:<doi>"
+  },
+  "summary": {
+    "arxiv_resolved": 20, "arxiv_total": 20,
+    "doi_resolved": 10, "doi_total": 12,
+    "headline": "Pillar citations are overwhelmingly REAL (no wholesale fabrication). 2 DOIs unresolved: 1 is the repo's own reserved Zenodo concept DOI (self-documented as pending in DOI_SPLITTING_PLAN.md), 1 was an erroneous test input."
+  },
+  "verified_examples": [
+    {"id": "2510.01273", "resolved_title": "Room-Temperature Superconductivity at 298 K in Ternary La-Sc-H System", "year": 2025, "note": "real; matches RT-SC audit prior art (Semenok)"},
+    {"id": "2409.00532", "resolved_title": "Bounds on T_c in the Eliashberg theory of Superconductivity II", "year": 2024, "note": "real; directly relevant to T_c upper bounds"},
+    {"id": "2604.16347", "resolved_title": "Lean Atlas: An Integrated Proof Environment ...", "year": 2026, "note": "real 2026 paper; future-dated IDs are genuine, not fabricated"},
+    {"doi": "10.1103/PhysRevA.86.032324", "resolved_title": "Surface codes: Towards practical large-scale quantum computation", "year": 2012, "note": "real Fowler 2012; QEC threshold citation is legitimate"}
+  ],
+  "defects": [
+    {
+      "id": "CIT-WRONG-ARXIV-ID-1810.01732",
+      "severity": "hard",
+      "cited_as": "Witten (2018), Symmetry and emergence",
+      "actual": "arXiv:1810.01732 = 'Low-Power Image Recognition Challenge' (2018) — unrelated paper",
+      "files_repeated": ["四力统一理论_学术论文_最终版.md:1487", "信息论基础_综述.md:599", "BSD_猜想_学术论文_最终版.md:349", "非交换几何与物理统一_综述.md:590"],
+      "correct_id_guess": "Witten 'Symmetry and Emergence' is arXiv:1812.01625 (needs re-verification by author)",
+      "verdict": "Mislabeled ID, repeated 4x"
+    },
+    {
+      "id": "CIT-TITLE-MISMATCH-2308.02948",
+      "severity": "soft",
+      "cited_as": "Pardon, J. 'The MNOP Conjecture for Calabi-Yau Threefolds.' arXiv:2308.02948 (2023)",
+      "actual_title": "Universally counting curves in Calabi-Yau threefolds",
+      "files": ["100_padic_adelic_to_toe_bridge.md:235", "101_fine_structure_constant_derivation.md:223", "102_dark_energy_toe_bridge.md:163", "103_non_bps_black_hole_generalization.md:144"],
+      "verdict": "Real author/ID/year; paraphrased title. Minor. (MNOP is the subject, but quoted title is not the paper's title.)"
+    },
+    {
+      "id": "CIT-SELFDOI-UNRESOLVED-zenodo-1678923",
+      "severity": "acknowledged",
+      "claim": "Most-repeated DOI (approx 50x) 10.5281/zenodo.1678923 returns 404 on CrossRef and OpenAlex",
+      "mitigation": "Repo self-documents this in DOI_NOTES.md and DOI_SPLITTING_PLAN.md as the reserved parent/concept DOI pending registration+versioning.",
+      "verdict": "Not fabrication; transparently pending. Recommend resolving before any public listing."
+    }
+  ],
+  "self_correction": "Two test IDs (hep-th/0301059, 1208.1792) were erroneous inputs in this audit harness, NOT repo citations; removed from defect counts.",
+  "evidence_level": "machine_checked + externally_resolved (real public APIs)",
+  "boundary": "Sample of pillar IDs only; full 2739x1923 integrity sweep not run here. machine_checked does not auto-promote to externally_validated.",
+  "reproduce": "python tools/cite_verify.py"
+}
