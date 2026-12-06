@@ -77,3 +77,9 @@ tools/mcia_check.py                # 四查 + 锚点判定(零依赖, selftest �
 4. 阿基仑赛注射液 国药准字 S20210019；复星医药临2021-096；真实世界 bORR 83.1%/bCR 67.2%。
 5. 国家药监局/卫健委：仅 CAR-T 获批；2015-06-29 取消第三类医疗技术准入；国务院 818 号令(2026-05-01)。
 6. 本生态方法学底座：SID v2(R1–R8)、evidence-schema 五级、CTIA、SFRA、VCIA。
+
+## 存档 DOI（可引用）
+- 本对外报告已存档 Zenodo：**10.5281/zenodo.24890163**（v1.0, Report, CC BY 4.0, 2026-12-06）
+- 系列 concept DOI：10.5281/zenodo.24890162；旗舰：10.5281/zenodo.24777434
+- 记录页：https://zenodo.org/records/24890163
+- 引用：乔瀚 (2026). 高值医疗技术营销主张审计（MCIA）：方法学与五例审计 (v1.0) [Report]. Zenodo. https://doi.org/10.5281/zenodo.24890163

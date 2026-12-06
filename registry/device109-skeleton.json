@@ -345,5 +345,15 @@
       ],
       "claims": []
     }
-  ]
+  ],
+  "mcia_report_zenodo": {
+    "doi": "10.5281/zenodo.24890163",
+    "concept_doi": "10.5281/zenodo.24890162",
+    "version": "v1.0",
+    "published": "2026-12-06",
+    "resource_type": "report",
+    "license": "CC-BY-4.0",
+    "record_url": "https://zenodo.org/records/24890163",
+    "isPartOf": "10.5281/zenodo.24777434"
+  }
 }
