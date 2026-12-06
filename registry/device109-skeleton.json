@@ -82,7 +82,42 @@
         "data",
         "base_rate"
       ],
-      "claims": []
+      "claims": [
+        {
+          "id": "MC-NEURALINK-RESTORE-001",
+          "claim": "Neuralink 脑机接口『恢复(瘫痪者)全身功能/行走』",
+          "audited": "2026-12-06",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "machine_checked(真实/已获批试验,无同行评审结果)",
+            "anchors": {
+              "nct": "PRIME NCT06429735; CAN/UAE/GB-PRIME; CONVOY NCT06710626; VOICE NCT07224256; LINK关键性(2026-11获批)",
+              "ethics": "FDA IDE(2023-05); 美IRB/加/英MHRA-HRA-REC",
+              "device_reg": "试验性,未获FDA上市批准;Blindsight/语音获Breakthrough Device Designation(≠批准)",
+              "data": "首例2024-01;截至2026-01约21受试者;光标~10-11 BPS;语音~50 wpm(会议摘要,非同行评审)"
+            }
+          },
+          "marketing_layer": {
+            "verdict": "OVERCLAIM",
+            "issues": [
+              "厂商自述(2026-11):设备『不能治愈瘫痪,也无法恢复身体运动/感觉/语言』——与『恢复全身功能』直接冲突",
+              "实际能力=意念操控数字设备(光标/键盘/语音),非肢体运动/行走",
+              "『行走』属另一范式(脑-脊髓接口,如Onward/EPFL Nature 2023)",
+              "结果多来自直播/社媒;截至2026-10无同行评审临床论文;长期耐久未知;样本仅20余例",
+              "设备未获任何监管上市批准"
+            ]
+          },
+          "must_fail_sentence": "若N1在获批适应证下使瘫痪者恢复自主肢体运动/行走(非仅数字设备控制),则OVERCLAIM撤销;按厂商自述不成立。",
+          "evidence_tier": "machine_checked(产品/试验真实) / overclaim-flagged(营销;被厂商自述否证)",
+          "sources": [
+            "engineering.pitt.edu(MS)",
+            "insidedeeptech 2026-10",
+            "futurehumanwiki",
+            "上观新闻 2026-11-26",
+            "科学网 2025-08"
+          ]
+        }
+      ]
     },
     {
       "project_id": "155-F-重大疾病防治与创新药研发",
