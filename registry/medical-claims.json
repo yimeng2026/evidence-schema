@@ -10,8 +10,16 @@
       "claim": "DNEI 量子纠缠熵 fMRI 早诊 AD；8中心 n=1200 前瞻；已申报 NMPA 二类器械",
       "claimed_class": "peer-reviewed/medical-device",
       "correct_class": "FABRICATED",
-      "anchors_missing": ["nct", "ethics", "device_reg", "data"],
-      "citation_defects": ["Jack2018 DOI 10.1016/S1474-4422(18)30223-0 -> 404 (真号 10.1016/j.jalz.2018.02.018)", "Ryu-Takayanagi 10.1103/PhysRevLett.96.181602 挪用为医学依据"],
+      "anchors_missing": [
+        "nct",
+        "ethics",
+        "device_reg",
+        "data"
+      ],
+      "citation_defects": [
+        "Jack2018 DOI 10.1016/S1474-4422(18)30223-0 -> 404 (真号 10.1016/j.jalz.2018.02.018)",
+        "Ryu-Takayanagi 10.1103/PhysRevLett.96.181602 挪用为医学依据"
+      ],
       "verdict": "FABRICATED_OR_UNSUBSTANTIATED",
       "evidence_tier": "generated",
       "must_fail_sentence": "若给出可解析 NCT + 械字号 + 原始数据，则撤销"
@@ -22,7 +30,11 @@
       "claim": "同一虚构 DNEI 设备包装成完整 NMPA 二类 SaMD 审批路径(¥47.5M/36月 pivotal)",
       "claimed_class": "regulatory-pathway",
       "correct_class": "FABRICATED",
-      "anchors_missing": ["nct", "device_reg", "data"],
+      "anchors_missing": [
+        "nct",
+        "device_reg",
+        "data"
+      ],
       "verdict": "FABRICATED_OR_UNSUBSTANTIATED",
       "evidence_tier": "generated",
       "must_fail_sentence": "若给出真实械字号 + pivotal 注册号，则撤销"
@@ -34,7 +46,11 @@
       "claimed_class": "peer-reviewed(SCI)",
       "correct_class": "CONFIRMED_MISCONDUCT",
       "authority": "中南大学 2026-11-19 官网通报（伪造篡改数据图表+不当署名+违反科研伦理）",
-      "tier1_signals": ["aff_string 'Changsha, Human' != Hunan", "zip '41001l' 字母l代数字1", "ruler 1cm=12格(应10格)"],
+      "tier1_signals": [
+        "aff_string 'Changsha, Human' != Hunan",
+        "zip '41001l' 字母l代数字1",
+        "ruler 1cm=12格(应10格)"
+      ],
       "verdict": "CONFIRMED",
       "evidence_tier": "externally_validated(官方调查)",
       "must_fail_sentence": "若原始未裁剪图像+实验记录可核且一致则撤销（已被官方否定）"
@@ -61,9 +77,44 @@
       "id": "MC-BRIEF-155-HEALTH",
       "source": "十五五·健康中国简报核验",
       "verdict": "CORE_FACTS_CONFIRMED",
-      "confirmed": ["13专业类别29所国家医学中心", "11所儿童和精神类别国家区域医疗中心", "125国家区域医疗中心项目(75%中西部)", "2199县推进紧密型县域医共体(约80%建成共享中心)", "吕奔=中南大学湘雅二医院长/法定代表人，国家紧急医学救援基地落户该院"],
-      "unverified_this_round": ["石河子大学第一附属医院兵团基地 6.5亿/550床/2026-6启用", "10个国家区域血液安全中心", "2万间病房改造/399医共体200亿中央投资"],
+      "confirmed": [
+        "13专业类别29所国家医学中心",
+        "11所儿童和精神类别国家区域医疗中心",
+        "125国家区域医疗中心项目(75%中西部)",
+        "2199县推进紧密型县域医共体(约80%建成共享中心)",
+        "吕奔=中南大学湘雅二医院长/法定代表人，国家紧急医学救援基地落户该院"
+      ],
+      "unverified_this_round": [
+        "石河子大学第一附属医院兵团基地 6.5亿/550床/2026-6启用",
+        "10个国家区域血液安全中心",
+        "2万间病房改造/399医共体200亿中央投资"
+      ],
       "note": "机构事实真 ≠ 其科研产出可信（见 MC-XYEY-*）"
+    },
+    {
+      "id": "MC-CART-YIKAIMA-001",
+      "source": "十五五·创新药/细胞基因治疗 对口真实主张",
+      "claim": "阿基仑赛(奕凯达) 120万一针治愈癌症",
+      "product_layer": {
+        "verdict": "STRUCTURALLY_CLEAN",
+        "tier": "externally_validated",
+        "anchors": {
+          "drug_reg": "国药准字S20210019",
+          "approval": "NMPA 2021-06-23 首个CAR-T",
+          "realworld": "bORR 83.1% / bCR 67.2% / 2yOS 75.2% (n=201)",
+          "rct": "ZUMA-7 HR0.73 死亡风险降27%"
+        }
+      },
+      "marketing_layer": {
+        "verdict": "OVERCLAIM",
+        "issues": [
+          "'治愈'丢基率(bCR 67.2%,约1/3未完全缓解)",
+          "越适应症(仅r/r LBCL,非泛癌种)",
+          "混淆医保(奕凯达未进基本医保;首个进医保为瑞基奥仑赛28.86万)"
+        ]
+      },
+      "must_fail_sentence": "若称奕凯达获批泛癌种一线且治愈率100%,或称奕凯达已纳入国家基本医保,即被批准文号/适应症/医保目录否证",
+      "evidence_tier": "externally_validated(产品)/overclaim-flagged(营销)"
     }
   ],
   "method_self_validation": {
@@ -73,11 +124,54 @@
     "caveat": "Tier-1 高精度低召回；无表面缺陷≠可信，须配 Tier-2 图像法证 + Tier-3 数据一致性"
   },
   "device_109_skeleton": [
-    {"project": "高端医疗器械", "anchors_required": ["device_reg", "clinical_eval", "performance_data"]},
-    {"project": "脑机接口", "anchors_required": ["nct", "ethics", "data", "base_rate"]},
-    {"project": "重大疾病防治与创新药研发", "anchors_required": ["nct", "retraction_check", "confound_control", "base_rate"]},
-    {"project": "医疗领域国家AI应用中试基地", "anchors_required": ["matched_null", "external_validation", "data_leakage_check"]},
-    {"project": "健康中国建设(7项)", "anchors_required": ["primary_source_check", "institution_fact_vs_output_independence"]},
-    {"project": "外商独资医院开放试点", "anchors_required": ["practice_license", "ethics", "device_drug_reg"]}
+    {
+      "project": "高端医疗器械",
+      "anchors_required": [
+        "device_reg",
+        "clinical_eval",
+        "performance_data"
+      ]
+    },
+    {
+      "project": "脑机接口",
+      "anchors_required": [
+        "nct",
+        "ethics",
+        "data",
+        "base_rate"
+      ]
+    },
+    {
+      "project": "重大疾病防治与创新药研发",
+      "anchors_required": [
+        "nct",
+        "retraction_check",
+        "confound_control",
+        "base_rate"
+      ]
+    },
+    {
+      "project": "医疗领域国家AI应用中试基地",
+      "anchors_required": [
+        "matched_null",
+        "external_validation",
+        "data_leakage_check"
+      ]
+    },
+    {
+      "project": "健康中国建设(7项)",
+      "anchors_required": [
+        "primary_source_check",
+        "institution_fact_vs_output_independence"
+      ]
+    },
+    {
+      "project": "外商独资医院开放试点",
+      "anchors_required": [
+        "practice_license",
+        "ethics",
+        "device_drug_reg"
+      ]
+    }
   ]
 }
