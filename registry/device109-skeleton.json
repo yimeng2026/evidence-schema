@@ -22,28 +22,105 @@
     {
       "project_id": "155-N-高端医疗器械",
       "category": "引领新质生产力·新产业新赛道",
-      "claim_types": ["器械精度/灵敏度", "获NMPA三类注册", "国产替代对标进口"],
-      "anchors_required": ["device_reg", "clinical_eval", "performance_data", "base_rate"],
-      "claims": []
+      "claim_types": [
+        "器械精度/灵敏度",
+        "获NMPA三类注册",
+        "国产替代对标进口"
+      ],
+      "anchors_required": [
+        "device_reg",
+        "clinical_eval",
+        "performance_data",
+        "base_rate"
+      ],
+      "claims": [
+        {
+          "id": "MC-PROTON-90CURE-001",
+          "claim": "质子重离子治疗『治愈率90%以上』",
+          "audited": "2026-12-06",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "externally_validated",
+            "anchors": {
+              "device_reg": "重离子质子放射治疗系统=甲类大型医用设备,需NHC配置许可(十四五规划60台,2024增8台)",
+              "operator": "上海市质子重离子医院(2015运营,暨复旦附属肿瘤医院质子重离子中心)",
+              "clinical_eval": "2026版《质子重离子放射治疗患者生存报告》(sphic.org.cn)",
+              "price": "单一疗程27.8万元(上海),住院总费约33万,不纳入基本医保"
+            }
+          },
+          "marketing_layer": {
+            "verdict": "OVERCLAIM",
+            "issues": [
+              "『90%+』是选定亚组/分期数字,非普适治愈率:全人群5年总生存率仅70.4%;0-Ⅰ期83.8%、Ⅱ期82.1%;局限期前列腺癌5年OS 97.2%;初治鼻咽癌93.8%;早期非小细胞肺癌73.8%;胰腺癌3年OS 33.1%",
+              "把『总生存率/局部控制』偷换成『治愈』(survival≠cure)",
+              "忽略禁忌/不适用:远处转移、血液系统肿瘤(白血病/骨髓瘤)、空腔脏器(胃/结直肠)、同部位2次以上放疗 均不适用",
+              "专家明示:多数肿瘤常规光子放疗已足够,『不是设备越贵越有效,而是是否用对了人』"
+            ]
+          },
+          "must_fail_sentence": "若该中心对『远处转移或血液系统肿瘤』队列报告≥90%治愈,则宣传被否;反之若『90%』仅指选定早中期实体瘤的局部控制/5年生存且明示分母,则撤销OVERCLAIM。",
+          "evidence_tier": "externally_validated(产品/生存报告) / overclaim-flagged(营销)",
+          "sources": [
+            "sphic.org.cn 2026生存报告",
+            "新京报 2025-06-18",
+            "家庭医生在线 2025-06-22",
+            "人民日报健康时报 2015-07-27"
+          ]
+        }
+      ]
     },
     {
       "project_id": "155-N-脑机接口",
       "category": "引领新质生产力·新产业新赛道",
-      "claim_types": ["解码准确率", "临床植入例数/功能恢复"],
-      "anchors_required": ["nct", "ethics", "device_reg", "data", "base_rate"],
+      "claim_types": [
+        "解码准确率",
+        "临床植入例数/功能恢复"
+      ],
+      "anchors_required": [
+        "nct",
+        "ethics",
+        "device_reg",
+        "data",
+        "base_rate"
+      ],
       "claims": []
     },
     {
       "project_id": "155-F-重大疾病防治与创新药研发",
       "category": "引领新质生产力·前沿科技攻关",
-      "claim_types": ["标志物早诊", "创新药疗效/治愈", "pivotal 获益"],
-      "anchors_required": ["drug_reg", "nct", "retraction_check", "confound_control", "base_rate"],
+      "claim_types": [
+        "标志物早诊",
+        "创新药疗效/治愈",
+        "pivotal 获益"
+      ],
+      "anchors_required": [
+        "drug_reg",
+        "nct",
+        "retraction_check",
+        "confound_control",
+        "base_rate"
+      ],
       "claims": [
         {
           "id": "MC-CART-YIKAIMA-001",
           "claim": "阿基仑赛(奕凯达) 120万一针治愈癌症",
-          "product_layer": {"verdict": "STRUCTURALLY_CLEAN", "tier": "externally_validated", "anchors": {"drug_reg": "国药准字S20210019", "approval": "NMPA 2021-06-23", "realworld": "bORR83.1%/bCR67.2%/2yOS75.2%", "rct": "ZUMA-7 HR0.73"}},
-          "marketing_layer": {"verdict": "OVERCLAIM", "issues": ["治愈丢基率(bCR67.2%,非100%)", "越适应症范围(仅r/r LBCL非泛癌)", "混淆医保(奕凯达未进基本医保;首个进医保为瑞基奥仑赛28.86万)"]},
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "externally_validated",
+            "anchors": {
+              "drug_reg": "国药准字S20210019",
+              "approval": "NMPA 2021-06-23",
+              "realworld": "bORR83.1%/bCR67.2%/2yOS75.2%",
+              "rct": "ZUMA-7 HR0.73"
+            }
+          },
+          "marketing_layer": {
+            "verdict": "OVERCLAIM",
+            "issues": [
+              "治愈丢基率(bCR67.2%,非100%)",
+              "越适应症范围(仅r/r LBCL非泛癌)",
+              "混淆医保(奕凯达未进基本医保;首个进医保为瑞基奥仑赛28.86万)"
+            ]
+          },
           "must_fail_sentence": "若称奕凯达获批泛癌种一线且治愈率100%,或称奕凯达已纳入国家基本医保,即被批准文号/适应症/医保目录否证",
           "evidence_tier": "externally_validated(产品)/overclaim-flagged(营销)"
         }
@@ -52,42 +129,71 @@
     {
       "project_id": "155-F-生物制造",
       "category": "引领新质生产力·新产业新赛道",
-      "claim_types": ["菌株/产率/滴度"],
-      "anchors_required": ["data", "performance_data", "matched_null"],
+      "claim_types": [
+        "菌株/产率/滴度"
+      ],
+      "anchors_required": [
+        "data",
+        "performance_data",
+        "matched_null"
+      ],
       "claims": []
     },
     {
       "project_id": "155-HC-公共卫生能力建设",
       "category": "推动绿色低碳…保障和改善民生·健康中国",
-      "claim_types": ["救援基地/血液安全中心能力指标"],
-      "anchors_required": ["primary_source_check"],
+      "claim_types": [
+        "救援基地/血液安全中心能力指标"
+      ],
+      "anchors_required": [
+        "primary_source_check"
+      ],
       "claims": []
     },
     {
       "project_id": "155-HC-优质医疗服务提升",
       "category": "健康中国",
-      "claim_types": ["省域医院/病房改造/设备更新成效"],
-      "anchors_required": ["primary_source_check"],
+      "claim_types": [
+        "省域医院/病房改造/设备更新成效"
+      ],
+      "anchors_required": [
+        "primary_source_check"
+      ],
       "claims": []
     },
     {
       "project_id": "155-HC-医疗卫生强基",
       "category": "健康中国",
-      "claim_types": ["紧密型县域医共体数量/共享中心覆盖"],
-      "anchors_required": ["primary_source_check"],
+      "claim_types": [
+        "紧密型县域医共体数量/共享中心覆盖"
+      ],
+      "anchors_required": [
+        "primary_source_check"
+      ],
       "claims": []
     },
     {
       "project_id": "155-HC-国家医学中心建设",
       "category": "健康中国",
-      "claim_types": ["双中心数量/功能定位"],
-      "anchors_required": ["primary_source_check", "institution_fact_vs_output_independence"],
+      "claim_types": [
+        "双中心数量/功能定位"
+      ],
+      "anchors_required": [
+        "primary_source_check",
+        "institution_fact_vs_output_independence"
+      ],
       "claims": [
         {
           "id": "MC-FACT-155-HEALTH-BRIEF",
           "claim": "十五五健康中国简报核心事实",
           "verdict": "CORE_FACTS_CONFIRMED",
-          "confirmed": ["13专业类别29所国家医学中心", "11所儿童精神区域医疗中心", "125区域医疗中心75%中西部", "2199县医共体80%共享中心", "吕奔=湘雅二院院长/救援基地法人"],
+          "confirmed": [
+            "13专业类别29所国家医学中心",
+            "11所儿童精神区域医疗中心",
+            "125区域医疗中心75%中西部",
+            "2199县医共体80%共享中心",
+            "吕奔=湘雅二院院长/救援基地法人"
+          ],
           "note": "机构事实真≠其科研产出可信(见 MC-XYEY-*)"
         }
       ]
@@ -95,29 +201,50 @@
     {
       "project_id": "155-HC-重点人群医疗服务补短板",
       "category": "健康中国",
-      "claim_types": ["二级医院康复/精神卫生/儿科能力"],
-      "anchors_required": ["primary_source_check"],
+      "claim_types": [
+        "二级医院康复/精神卫生/儿科能力"
+      ],
+      "anchors_required": [
+        "primary_source_check"
+      ],
       "claims": []
     },
     {
       "project_id": "155-HC-中医药传承创新",
       "category": "健康中国",
-      "claim_types": ["传承创新中心/旗舰医院/优势专科"],
-      "anchors_required": ["primary_source_check"],
+      "claim_types": [
+        "传承创新中心/旗舰医院/优势专科"
+      ],
+      "anchors_required": [
+        "primary_source_check"
+      ],
       "claims": []
     },
     {
       "project_id": "155-D-医疗AI应用中试基地",
       "category": "数字中国/新质生产力",
-      "claim_types": ["AI辅助诊断AUC/已部署"],
-      "anchors_required": ["matched_null", "external_validation", "data_leakage_check", "base_rate"],
+      "claim_types": [
+        "AI辅助诊断AUC/已部署"
+      ],
+      "anchors_required": [
+        "matched_null",
+        "external_validation",
+        "data_leakage_check",
+        "base_rate"
+      ],
       "claims": []
     },
     {
       "project_id": "155-O-外商独资医院开放试点",
       "category": "对外开放",
-      "claim_types": ["服务能力/合规"],
-      "anchors_required": ["practice_license", "ethics", "device_drug_reg"],
+      "claim_types": [
+        "服务能力/合规"
+      ],
+      "anchors_required": [
+        "practice_license",
+        "ethics",
+        "device_drug_reg"
+      ],
       "claims": []
     }
   ]
