@@ -267,7 +267,39 @@
         "data_leakage_check",
         "base_rate"
       ],
-      "claims": []
+      "claims": [
+        {
+          "id": "MC-AIDX-99REPLACE-001",
+          "claim": "医疗AI诊断『准确率>99%,可替代医生』",
+          "audited": "2026-12-06",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "externally_validated",
+            "anchors": {
+              "device_reg": "IDx-DR/LumineticsCore FDA De Novo DEN180001(2018,首个自主AI诊断);EyeArt FDA 510(k) K200667/K223357+EU-MDR IIb;中国NMPA三类证:CARE(Airdoc 2020)/EyeWisdom(2024)/AI-100(百度2022)/VoxelCloud/AIDRScreening(2019)",
+              "clinical_eval": "IDx-DR关键试验 敏感度87%/特异度91%(>轻度DR);监管获批DR-AI荟萃分析(82研究/887,244例/25设备/28国)",
+              "performance_data": "荟萃合并 敏感度0.93(0.91-0.95)/特异度0.90(0.87-0.92);IDx-DR单设备荟萃 0.95/0.91,AUC0.95"
+            }
+          },
+          "marketing_layer": {
+            "verdict": "OVERCLAIM",
+            "issues": [
+              "『>99%』与一手汇总不符:监管获批DR-AI合并敏感度0.93/特异度0.90(93%/90%),非>99%;即便最优单设备IDx-DR也仅0.95/0.91",
+              "『可替代医生』越界:这些是单一病种(糖尿病视网膜病变)筛查器,非通用诊断;荟萃明确应『辅助临床判断』、并警示过度诊断(over-diagnosis)",
+              "真实世界特异度下降:不可分级图像/低收入场景假阳性升高(荟萃meta-regression显著)",
+              "基率陷阱:低患病率筛查下90%特异度仍产生大量假阳性(PPV低,需按基率评估)",
+              "多数获批仅覆盖窄适应证;跨人群泛化/算法偏倚/上市后性能漂移是已知隐患"
+            ]
+          },
+          "must_fail_sentence": "若某获批AI诊断在前瞻性多中心真实部署中敏感度与特异度均≥99%,且覆盖医生全流程诊断(非单一病种筛查),则OVERCLAIM撤销;按现有汇总0.93/0.90+厂商『辅助』定位,不成立。",
+          "evidence_tier": "externally_validated(产品/监管+荟萃) / overclaim-flagged(营销)",
+          "sources": [
+            "ScienceDirect IDX-DR meta 2025",
+            "PMC regulator-approved DR-DL meta 2025(82研究)",
+            "NMPA三类证清单(见meta Table2)"
+          ]
+        }
+      ]
     },
     {
       "project_id": "155-O-外商独资医院开放试点",
