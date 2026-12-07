@@ -575,16 +575,16 @@
     "evidence_tier": "numerically_reproduced(指标层)+machine_checked(引用官方聚合)"
   },
   "vea_report_zenodo": {
-    "doi": "10.5281/zenodo.24927309",
+    "doi": "10.5281/zenodo.24928672",
     "concept_doi": "10.5281/zenodo.24921972",
-    "version": "v1.2",
+    "version": "v1.3",
     "published": "2026-12-07",
     "resource_type": "report",
     "license": "CC-BY-4.0",
-    "record_url": "https://zenodo.org/records/24927309",
+    "record_url": "https://zenodo.org/records/24928672",
     "files": [
       "VEA_对外技术报告.pdf",
-      "VEA_artifacts_v1.0.zip"
+      "VEA_artifacts_v1.3.zip"
     ],
     "isPartOf": "10.5281/zenodo.24777434",
     "references": [
@@ -595,9 +595,10 @@
     "versions": {
       "v1.0": "10.5281/zenodo.24921973",
       "v1.1": "10.5281/zenodo.24927192",
-      "v1.2": "10.5281/zenodo.24927309"
+      "v1.2": "10.5281/zenodo.24927309",
+      "v1.3": "10.5281/zenodo.24928672"
     },
     "evidence_tier": "numerically_reproduced(指标层)+machine_checked(官方聚合)",
-    "notes": "v1.1 写入升档与实测 ROC PPV/NRR；v1.2 存档行改为版本无关（引用认 concept DOI）"
+    "notes": "v1.3 纳入全量对账（217 assay × 64 可匹配模型 = 13,888 组，mean|Δ| 2.51e-4、max 5.00e-4、100%<1e-3）；引用认 concept DOI"
   }
 }

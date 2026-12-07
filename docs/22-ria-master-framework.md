@@ -75,7 +75,7 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 - 变异效应：`github.com/yimeng2026/sylva-vea`（`vea_audit.py` / `clinvar_ppv2.py`）
 - 引擎判据：`FLORA/analysis/falsify.py`（selftest：真效应 PASS / 引擎 null FAIL / 单种子拦截）
 - 对外报告：MCIA Zenodo **10.5281/zenodo.24890163**；旗舰 **10.5281/zenodo.24777434**
-- VEA 对外报告：Zenodo **10.5281/zenodo.24921973**（concept **10.5281/zenodo.24921972**，v1.0/Report/CC-BY-4.0，含 PDF 与工件 zip）
+- VEA 对外报告：Zenodo 系列 **concept DOI 10.5281/zenodo.24921972**（引用请用此号，自动指向最新版；版本史 v1.0→v1.3，全量对账数字已入 v1.3）
 - 本总纲：Zenodo 系列 **concept DOI 10.5281/zenodo.24912321**（引用请用此号，自动指向最新版；版本史 v1.0/v1.1/v1.2 见 https://zenodo.org/records/24912321/latest）｜Report, CC BY 4.0, 2026-12-07｜api 核实 published，摘要/关键词/related 已修正
 
 ## 10 局限
