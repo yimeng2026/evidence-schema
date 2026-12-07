@@ -447,6 +447,91 @@
           "kill_rule": "任何模型在给定类别的 AUC ≤ 该类位置基线（或不超置换零分布95%分位）→ 判 NO-SIGNAL；跨类别性能差若可由 π 梯度解释 → 判 POSITION_CONFOUND。",
           "must_fail_sentence": "若 B1 在剔除经典位点后仍无判别力（AUC≈0.5）则其作为基线的价值有限；实测近端类 AUC 0.563 略超零，深度内含子类不超零 → 基线在深区失效，须显式报告分层。",
           "evidence_tier": "numerically_reproduced"
+        },
+        {
+          "id": "MC-SVA-DLVSPOS-004",
+          "claim": "剪接 DL 预测器的优势只是位置富集（剔除经典位点后应消失）",
+          "audited": "2026-12-07",
+          "verdict": "REJECTED_BY_OUR_OWN_TEST",
+          "evidence": {
+            "benchmark": "CI-SpliceAI 基准 1,316 变异（CC-BY 4.0，官方变体级打分）",
+            "class_counts": {
+              "canonical": 290,
+              "proximal": 254,
+              "deep_intronic": 148,
+              "exonic_or_other": 624
+            },
+            "noncanonical_auc": {
+              "SpliceAI": 0.9477,
+              "CI-SpliceAI": 0.9511,
+              "B1_position": 0.7679
+            },
+            "delta_auc_SpliceAI_minus_B1": [
+              0.1822,
+              [
+                0.1361,
+                0.2293
+              ],
+              0.001
+            ],
+            "delta_auc_CISpliceAI_minus_B1": [
+              0.1812,
+              [
+                0.1331,
+                0.2286
+              ],
+              0.001
+            ],
+            "n_pairs": 400
+          },
+          "must_fail_sentence": "若剔除经典位点后 ΔAUC 的 95%CI 含 0 或为负，则支持'只是位置富集'；实测 +0.18（CI 0.136–0.229，p=0.001）→ 该说法被本审计自身否证。",
+          "note": "位置基线单独已达 AUC 0.768（非经典子集），DL 在其上增加 0.18；两者都要报告，不可只报其一。",
+          "evidence_tier": "numerically_reproduced（AUC/CI 全部本审计自官方变体级分数重算）"
+        },
+        {
+          "id": "MC-SVA-BENCHPREV-005",
+          "claim": "剪接预测器在基准上的 AUC/PPV 可代表临床场景",
+          "audited": "2026-12-07",
+          "verdict": "OVERCLAIM_BASE_RATE_MISMATCH",
+          "evidence": {
+            "benchmark_prevalence": {
+              "ALL": 0.518,
+              "deep_intronic": 0.223,
+              "proximal": 0.655,
+              "canonical": 0.986
+            },
+            "real_clinvar_prevalence": {
+              "ALL_intronic": 0.098,
+              "proximal": 0.023,
+              "deep_intronic": 0.004
+            },
+            "spliceai_deep_ppv_bench_vs_real": {
+              "bench": 0.806,
+              "real": 0.055,
+              "nrr_real": 18.1
+            }
+          },
+          "must_fail_sentence": "若基准构成与目标人群先验一致（或性能随先验不变），则可迁移；实测基准深度内含子先验 0.223 vs 真实 0.004，PPV 由 0.806 塌到 0.055（NRR≈18.1）→ 不成立。",
+          "evidence_tier": "numerically_reproduced（第一案真实先验 × 第二案工作点）"
+        },
+        {
+          "id": "MC-SVA-AUCDEGEN-006",
+          "claim": "逐类别 AUC 可跨类比较并解释为性能高低",
+          "audited": "2026-12-07",
+          "verdict": "BENCHMARK_LIMITATION",
+          "evidence": {
+            "canonical_prevalence": 0.986,
+            "auc_in_canonical": {
+              "SpliceAI": 0.7544,
+              "CI-SpliceAI": 0.8059,
+              "SQUIRLS": 0.3584,
+              "MES_VEP": 0.4154,
+              "MMSplice": 0.6801
+            },
+            "note": "SQUIRLS 在经典位点类内 AUC 0.358（低于随机）；该类先验 0.986 使 AUC 空间塌缩 → 高/极低先验类内 AUC 不可解释，须报 PPV/NRR 与 ROC 工作点"
+          },
+          "must_fail_sentence": "若在 π>0.95 的类别内 AUC 仍与类内实际决策价值单调相关，则可直接比较；实测出现低于随机的 AUC 且 PPV 均≈0.99 → 不可比。",
+          "evidence_tier": "numerically_reproduced"
         }
       ]
     },
@@ -672,6 +757,12 @@
     "data": "GENCODE v44 (29.57MB, 527,765 剪接位点) + ClinVar variant_summary (1,104,528 内含子偏移 SNV)",
     "headline": "91.1% 致病内含子变异位于经典位点±2；π 0.994→0.023→0.004；PPV@FPR5% 0.917→0.050→0.006（NRR 1.1→19.9→158.3）",
     "evidence_tier": "numerically_reproduced（基线与指标自算）",
-    "next": "拉 SPiP/Barbosa/Riepe 基准与公开分数 → 分层重算模型 AUC vs 位置基线"
+    "next": "拉 SPiP/Barbosa/Riepe 基准与公开分数 → 分层重算模型 AUC vs 位置基线",
+    "case2": "剔除经典位点后 SpliceAI−位置基线 ΔAUC=+0.182(CI 0.136–0.229,p=0.001) → '只是位置富集'被否证；但基准先验(0.223/0.518)与真实(0.004/0.098)严重错配，深度内含子 PPV 0.806→0.055(NRR≈18.1)",
+    "data_sources": [
+      "GENCODE v44",
+      "ClinVar variant_summary",
+      "YStrauch/CI-SpliceAI__Comparison (CC-BY 4.0)"
+    ]
   }
 }
