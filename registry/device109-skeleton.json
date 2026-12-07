@@ -331,6 +331,57 @@
           "must_fail_sentence": "若 ClinVar 错义队列的代表性等同于未筛选诊断人群（π 与 VUS 比例一致），则可迁移；实测 ClinVar 已定论内 π=0.332 且 VUS 占 90.8%，为强富集样本，诊断场景先验≈1–2%，不可迁移。",
           "method_note": "分子后果由 ClinVar Name 列 HGVS p. 命名正则判定（非 VEP 全注释；VEP POST 在本网络超时，已如实弃用）；无义对照 99.2% 致病佐证判定方向正确",
           "evidence_tier": "machine_checked"
+        },
+        {
+          "id": "MC-VEA-REPRO-008",
+          "claim": "ProteinGym 官方榜单的逐 assay 指标计算可被第三方独立重算复现",
+          "audited": "2026-12-07",
+          "verdict": "REPRODUCED_WITHIN_ROUNDING",
+          "evidence": {
+            "inputs": "官方 zero_shot_substitutions_scores.zip(1822.5MB,217 文件,95 模型列) + DMS_ProteinGym_substitutions.zip(41MB) 原始标签",
+            "pairs": 50,
+            "n_assays": 10,
+            "abs_diff": {
+              "mean": 0.000236,
+              "median": 0.000255,
+              "p95": 0.00045,
+              "max": 0.00047,
+              "frac_lt_1e-3": 1.0,
+              "frac_lt_1e-2": 1.0
+            },
+            "per_model_median": {
+              "Site_Independent": 0.00032,
+              "GEMME": 0.00027,
+              "EVE_single": 0.00027,
+              "ESM2_650M": 0.00018,
+              "TranceptEVE_L": 0.00026
+            },
+            "interpretation": "最大偏差≈官方三位小数舍入的半个单位"
+          },
+          "end_to_end_baseline": {
+            "predictor": "BLOSUM62(NCBI 矩阵，由本审计自行打分，不经任何模型推理)",
+            "n_assays": 24,
+            "spearman": {
+              "equal_mean": 0.1794,
+              "size_weighted_mean": 0.1903,
+              "median": 0.181
+            },
+            "positive_rho_frac": 1.0,
+            "z_ge_1.96_frac": 0.96,
+            "official_site_independent_mean_same_set": 0.3615,
+            "measured_roc_at_fpr5": {
+              "ppv_median": 0.177,
+              "nrr_median": 5.3,
+              "within_assay_harmful_prevalence_median": 0.44
+            }
+          },
+          "evidence_tier": "numerically_reproduced（指标层：自算 Spearman 与官方值在舍入精度内一致；BLOSUM62 基线为端到端自算）",
+          "not_claimed": "未重新运行 ESM/EVE/GEMME 等模型推理，故不声称复现模型输出本身",
+          "must_fail_sentence": "若自算与官方逐 assay 值出现系统性偏差（|Δ| 中位>1e-2 或 frac<1e-3 显著低于 1），则指标不可复现；实测 |Δ| 中位 2.6e-4、100%<1e-3。",
+          "sources": [
+            "OpenProteinAI/ProteinGym v1.3 官方 zero-shot 打分与基准",
+            "NCBI BLOSUM62 矩阵"
+          ]
         }
       ]
     },
@@ -521,7 +572,7 @@
     "tool": "vea_audit.py(selftest PASS)",
     "data": "ProteinGym v1.3 官方逐 assay 性能表(零 GPU)",
     "results": "97 模型×217 assays；榜首随指标翻转；对 Site-Independent 超额 +0.12~+0.17",
-    "evidence_tier": "machine_checked"
+    "evidence_tier": "numerically_reproduced(指标层)+machine_checked(引用官方聚合)"
   },
   "vea_report_zenodo": {
     "doi": "10.5281/zenodo.24921973",
