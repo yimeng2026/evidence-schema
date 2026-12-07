@@ -282,6 +282,55 @@
           "verdict": "BENCHMARK_LIMITATION",
           "must_fail_sentence": "若逐蛋白 AUC 的 n 分布足够大且退化比例<5%，则可直接聚合；实测 0.24–0.53，不成立。",
           "evidence_tier": "machine_checked"
+        },
+        {
+          "id": "MC-VEA-MCNULL-006",
+          "claim": "Spearman 解析零 SD0=1/sqrt(n-1) 可作为逐 assay 显著性阈值",
+          "audited": "2026-12-07",
+          "verdict": "METHOD_VALIDATED_CONSERVATIVE",
+          "evidence": {
+            "n_tested": [
+              63,
+              500,
+              2339,
+              12729
+            ],
+            "reps": 2000,
+            "mc_sd_vs_analytic": "偏差 0.3%–0.9% → 成立",
+            "rho_crit": "MC 95% 分位(n=2339)=0.0336 < 1.96/sqrt(n-1)=0.0405 → 正态近似偏保守",
+            "implication": "此前『稳健 assay 数』为下界，非高估"
+          },
+          "must_fail_sentence": "若 MC 置换零 sd 与解析值偏差>5%，则解析阈值不可用；实测≤0.9%。",
+          "evidence_tier": "machine_checked"
+        },
+        {
+          "id": "MC-VEA-ASCERTAIN-007",
+          "claim": "在 ClinVar 上测得的 AUC/准确率可直接迁移到未筛选诊断人群",
+          "audited": "2026-12-07",
+          "verdict": "OVERCLAIM_ASCERTAINMENT_BIAS",
+          "evidence": {
+            "clinvar_snv_single_gene": 7746769,
+            "missense": {
+              "P_LP": 145652,
+              "B_LB": 293698,
+              "VUS": 4344508,
+              "pi_within_classified": 0.3315,
+              "vus_share": 0.908,
+              "gene_pi_median": 0.273,
+              "gene_pi_p10": 0.0,
+              "gene_pi_p90": 0.911,
+              "n_genes_ge50": 1708
+            },
+            "nonsense_control": {
+              "P_LP": 153661,
+              "B_LB": 1274,
+              "path_rate_among_classified": 0.9918
+            },
+            "ppv": "AUC0.93 等错误率工作点：π=0.332→PPV 0.740；π=0.02→0.105(9.5×)；π=0.01→0.055(18.2×)"
+          },
+          "must_fail_sentence": "若 ClinVar 错义队列的代表性等同于未筛选诊断人群（π 与 VUS 比例一致），则可迁移；实测 ClinVar 已定论内 π=0.332 且 VUS 占 90.8%，为强富集样本，诊断场景先验≈1–2%，不可迁移。",
+          "method_note": "分子后果由 ClinVar Name 列 HGVS p. 命名正则判定（非 VEP 全注释；VEP POST 在本网络超时，已如实弃用）；无义对照 99.2% 致病佐证判定方向正确",
+          "evidence_tier": "machine_checked"
         }
       ]
     },
