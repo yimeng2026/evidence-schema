@@ -357,14 +357,20 @@
     "isPartOf": "10.5281/zenodo.24777434"
   },
   "ria_framework_zenodo": {
-    "doi": "10.5281/zenodo.24912322",
+    "doi": "10.5281/zenodo.24914101",
     "concept_doi": "10.5281/zenodo.24912321",
-    "version": "v1.0",
+    "version": "v1.1",
     "published": "2026-12-07",
     "resource_type": "report",
     "license": "CC-BY-4.0",
-    "record_url": "https://zenodo.org/records/24912322",
+    "record_url": "https://zenodo.org/records/24914101",
     "isPartOf": "10.5281/zenodo.24777434",
-    "references": "10.5281/zenodo.24890163"
+    "references": "10.5281/zenodo.24890163",
+    "versions": {
+      "v1.0": "10.5281/zenodo.24912322",
+      "v1.1": "10.5281/zenodo.24914101"
+    },
+    "cite_as": "10.5281/zenodo.24912321",
+    "notes": "v1.1 修正 description/keywords/related_identifiers 并替换 PDF；concept DOI 不变"
   }
 }
