@@ -76,8 +76,10 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 - 引擎判据：`FLORA/analysis/falsify.py`（selftest：真效应 PASS / 引擎 null FAIL / 单种子拦截）
 - 对外报告：MCIA Zenodo **10.5281/zenodo.24890163**；旗舰 **10.5281/zenodo.24777434**
 - VEA 对外报告：Zenodo 系列 **concept DOI 10.5281/zenodo.24921972**（引用请用此号，自动指向最新版；版本史 v1.0→v1.3，全量对账数字已入 v1.3）
-- **SVA 剪接变异效应审计**：10.5281/zenodo.24940148（concept 10.5281/zenodo.24940147，Report/CC-BY-4.0，2026-12-07）——四案裁决、九项主要发现，含深区 curated 集上 DL vs 位置基线的分层结论。
+- **SVA 剪接变异效应审计**：10.5281/zenodo.24940148（concept 10.5281/zenodo.24940147，Report/CC-BY-4.0，2026-12-07）——五案裁决、十项主要发现（v1.1，concept DOI 不变），含深区 curated 集与 SPiP 大基准（n=99,616）上 DL vs 位置基线的分层结论。
 - 本总纲：Zenodo 系列 **concept DOI 10.5281/zenodo.24912321**（引用请用此号，自动指向最新版；版本史 v1.0/v1.1/v1.2 见 https://zenodo.org/records/24912321/latest）｜Report, CC BY 4.0, 2026-12-07｜api 核实 published，摘要/关键词/related 已修正
 
 ## 10 局限
 本总纲是**方法统一**，不是把各层结论互借（"共享一个词 ≠ 同一件事"）；跨域迁移的是判据与封顶规则，非结论。全部裁决 Under Suspicion，欢迎被一手证据/独立复现推翻。
+
+> 更新（2026-12-07）：SVA 已发布 v1.1（version DOI 10.5281/zenodo.24942434，concept 10.5281/zenodo.24940147 不变），新增现审 #5 SPiP 大基准；VEA 已发布 v1.4（version DOI 10.5281/zenodo.24942211，concept 24921972 不变），其 related_identifiers 现反向关联 SVA concept。
