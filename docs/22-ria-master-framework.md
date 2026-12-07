@@ -1,0 +1,78 @@
+# 研究诚信评估（RIA）总纲
+
+**Research Integrity Assessment (RIA): A Unified Falsifiable Audit Framework for Scientific & Medical Claims**
+
+版本 **v1.0** ｜ 日期 2026-12-06 ｜ 作者 乔瀚 (yimeng2026)；方法学与实现 QwenWork
+许可证 Apache-2.0（本框架代码/文档）；第三方模型/产品按各自许可证署名引用
+状态 **Under Suspicion**（每条结论自带被推翻条件）
+
+---
+
+## 0 内核（一句话）
+> **写不出"必然失败句"的主张不进 Metric 档；效应必须胜"匹配随机零"而非胜"什么都不做"；证据不跳级；每个结论自带被推翻条件。**
+
+RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正稀缺的**可信评估位**：把"谁更强/是否有效/是否获批"从自报综合榜，改写成**基线锚定、匹配随机零、覆盖率与不确定度显式、可复算、可翻案**的第三方裁决。
+
+## 1 范围与定位
+- **做什么**：对科学/医疗主张做第三方判别力与失效边界审计，输出可复算裁决 + 证据分级。
+- **不做什么**：不造更强模型；不复制权重/受限代码；不把"审计结论"冒充"科学发现"；不替代同行评审/前瞻验证/临床评价。
+- **落点**：对接"健康 / 创新药 / 高端医疗器械 / 十五五 109 工程"的**证据完整性**接口。
+
+## 2 五条审计层（同一内核，不同对象）
+| 层 | 对象 | 仓 |
+|---|---|---|
+| **CTIA** 临床试验层 | 撤稿/正常 RCT（n=778, 11 刊） | sylva-ctia |
+| **SFRA** 统计法证层 | GRIM/statcheck 确定性法证有无判别力 | sylva-sfra |
+| **MCIA** 营销主张/器械层 | 高值医疗技术"宣称"（5 例） | evidence-schema |
+| **VCIA** 虚拟细胞层 | 扰动响应基础模型（CellGemma 等） | flora-vcell-audit |
+| **FLORA** 引擎生死点 | 语言先验约束能否引导真折叠引擎（Boltz-2 A/B） | FLORA(archived) |
+
+## 3 层 × 判据 矩阵
+| 判据（内核） | CTIA | SFRA | MCIA | VCIA | FLORA |
+|---|---|---|---|---|---|
+| ① 强制基线 | 元数据/期刊内 | 正常 RCT | 一手监管锚点 | mean-shift/线性 | 无约束 C0 |
+| ② 匹配随机零 | 期刊内置换 | 匹配随机零分布 | 越界宣称 vs 证据边界 | 泛化轴内置换 | **随机接触 C2** |
+| ③ 显著性分层 + 整数 KILL | 分层 AUC+p | bootstrap+BH，AUC下界≤0.5→FAIL | 基率/必然失败句 | z≥1.96；hard 轴≤0→NO-SIGNAL | 配对 bootstrap+KILL |
+| ④ 基率感知 PPV/NRR | π=5%→PPV≈0.10 | 低基率 PPV | 单病种≠普适 | 指标权重敏感性 | — |
+| ⑤ 双通道 + intra≠inter | 多模型 vs 人工 | 解析↔网格+人工金标 | 产品层↔宣称层 | 自报聚合↔逐细胞重跑 | 均值↔per-seed |
+| ⑥ 证据阶梯（禁跳级） | machine_checked | machine_checked+人工 | externally_validated | machine_checked | machine_checked |
+| ⑦ 自我否证 | 全文 flag 判无判别力 | GRIM 判非判别器 | 真产品放行只抓越界 | 单种子幸运样本塌回 | C1 反不如 C2 |
+| ⑧ 指标权重敏感性 | 期刊内 vs 池化(0.98→0.70) | — | 亚组 vs 全人群 | 最难轴稳健率下降 | — |
+
+## 4 核心四硬规则 vs 贯穿纪律（判据取舍）
+- **核心四硬规则（每层必须满足，对齐 falsify.py R1–R4）**：① 强制基线、② 匹配随机零、③ 显著性分层+整数 KILL、④ 基率感知。
+- **贯穿纪律（跨层通用）**：⑤ 双通道·intra≠inter、⑥ 证据阶梯禁跳级、⑦ 自我否证、⑧ 指标权重敏感性。
+- 缺任一核心硬规则 → 该层裁决不成立；缺贯穿纪律 → 降级为"提示"不作"结论"。
+
+## 5 层 × 结果（可翻案裁决）
+| 层 | 核心裁决 | 证据档 | 可被推翻的点 |
+|---|---|---|---|
+| CTIA | 期刊内分层**弱判别**(AUC 0.672,p=0.0003)；全文 CARMA flag **无判别力** | machine_checked | 第二独立评审 |
+| SFRA | **KILL=FAIL**：GRIM 是 ~84–90% 精确率**红旗生成器，非撤稿判别器** | machine_checked+人工 | 真 inter-rater κ |
+| MCIA | **4 OVERCLAIM + 1 NOT_APPROVED/FABRICATED**（NK 回输产品未获批） | externally_validated | 逐队列分母/原文核对 |
+| VCIA | **SURVIVES_WITH_FRAGILE**：32/32 点估超基线、24/32 稳健；超基线≠超同行(13/19) | machine_checked | 逐细胞重跑 + ± 语义 |
+| FLORA | **KILL(null)**：C1 不优于匹配随机 C2（trypsin +0.02、tem1 +0.12Å，方向反） | machine_checked(已真跑) | — 已证伪 |
+
+## 6 证据阶梯（禁跳级）
+`generated → machine_checked（自报聚合+我方统计再处理）→ numerically_reproduced（逐样本/逐细胞重跑 matched-null）→ externally_validated（独立湿实验/前瞻盲对照/监管一手定性）`。
+**machine_checked 永不自动跳 externally_validated。**
+
+## 7 承重下一步（如实标注，不粉饰）
+- **inter-rater 缺口**：CTIA/SFRA 现所谓"双评"实为 **intra-rater**（同一人 κ=0.933/0.641 同源）；整条链押在同一套判定上 → **最高优先 = 找第二独立评审跑真 inter-rater κ**。
+- **逐细胞/逐样本重跑**：VCIA/FLORA 推 `numerically_reproduced` 需 GPU matched-null（本机无 CUDA，Kaggle 已跑 FLORA 引擎级=KILL）。
+- **± 语义**：VCIA 卡片 ± 假定为 SE；若为 95%CI/SD，z 会变 → 需原始数据确认。
+- **一手原文核对**：MCIA 具体数字取自公开监管报告/媒体/荟萃，逐队列分母仍需回原文钉。
+
+## 8 合规与归属
+本框架仅含审计代码/数据/文档，不含第三方模型权重或受限代码；Apache-2.0/MIT 允许署名二次开发；Arc State 等非商业代码仅引用公开数字、不集成；商标归各所有者，提及不代表背书。
+
+## 9 复现指针
+- registry 脊柱：`github.com/yimeng2026/evidence-schema`（MCIA 5 claims + docs 16–21）
+- 平台/法证：`sylva-ctia`（含 `modules/mcia.py`）、`sylva-sfra`（含跨层互证）
+- 细胞：`flora-vcell-audit`（`vcell_killtest.py` selftest 8/8）
+- 引擎判据：`FLORA/analysis/falsify.py`（selftest：真效应 PASS / 引擎 null FAIL / 单种子拦截）
+- 对外报告：MCIA Zenodo **10.5281/zenodo.24890163**；旗舰 **10.5281/zenodo.24777434**
+- 本总纲：Zenodo DOI **待发布回填**（拟用号 10.5281/zenodo.24912322 当前 doi.org 尚未解析，Publish 成功并核实后再写入）
+
+## 10 局限
+本总纲是**方法统一**，不是把各层结论互借（"共享一个词 ≠ 同一件事"）；跨域迁移的是判据与封顶规则，非结论。全部裁决 Under Suspicion，欢迎被一手证据/独立复现推翻。
