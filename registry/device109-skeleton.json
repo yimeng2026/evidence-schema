@@ -522,5 +522,23 @@
     "data": "ProteinGym v1.3 官方逐 assay 性能表(零 GPU)",
     "results": "97 模型×217 assays；榜首随指标翻转；对 Site-Independent 超额 +0.12~+0.17",
     "evidence_tier": "machine_checked"
+  },
+  "vea_report_zenodo": {
+    "doi": "10.5281/zenodo.24921973",
+    "concept_doi": "10.5281/zenodo.24921972",
+    "version": "v1.0",
+    "published": "2026-12-07",
+    "resource_type": "report",
+    "license": "CC-BY-4.0",
+    "record_url": "https://zenodo.org/records/24921973",
+    "files": [
+      "VEA_对外技术报告.pdf",
+      "VEA_artifacts_v1.0.zip"
+    ],
+    "isPartOf": "10.5281/zenodo.24777434",
+    "references": [
+      "10.5281/zenodo.24890163",
+      "10.5281/zenodo.24912321"
+    ]
   }
 }
