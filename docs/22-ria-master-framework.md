@@ -18,7 +18,7 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 - **不做什么**：不造更强模型；不复制权重/受限代码；不把"审计结论"冒充"科学发现"；不替代同行评审/前瞻验证/临床评价。
 - **落点**：对接"健康 / 创新药 / 高端医疗器械 / 十五五 109 工程"的**证据完整性**接口。
 
-## 2 五条审计层（同一内核，不同对象）
+## 2 六条审计层（同一内核，不同对象）
 | 层 | 对象 | 仓 |
 |---|---|---|
 | **CTIA** 临床试验层 | 撤稿/正常 RCT（n=778, 11 刊） | sylva-ctia |
@@ -26,18 +26,19 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 | **MCIA** 营销主张/器械层 | 高值医疗技术"宣称"（5 例） | evidence-schema |
 | **VCIA** 虚拟细胞层 | 扰动响应基础模型（CellGemma 等） | flora-vcell-audit |
 | **FLORA** 引擎生死点 | 语言先验约束能否引导真折叠引擎（Boltz-2 A/B） | FLORA(archived) |
+| **VEA** 变异效应层 | 变异效应预测器（ProteinGym / ClinVar） | sylva-vea |
 
 ## 3 层 × 判据 矩阵
-| 判据（内核） | CTIA | SFRA | MCIA | VCIA | FLORA |
-|---|---|---|---|---|---|
-| ① 强制基线 | 元数据/期刊内 | 正常 RCT | 一手监管锚点 | mean-shift/线性 | 无约束 C0 |
-| ② 匹配随机零 | 期刊内置换 | 匹配随机零分布 | 越界宣称 vs 证据边界 | 泛化轴内置换 | **随机接触 C2** |
-| ③ 显著性分层 + 整数 KILL | 分层 AUC+p | bootstrap+BH，AUC下界≤0.5→FAIL | 基率/必然失败句 | z≥1.96；hard 轴≤0→NO-SIGNAL | 配对 bootstrap+KILL |
-| ④ 基率感知 PPV/NRR | π=5%→PPV≈0.10 | 低基率 PPV | 单病种≠普适 | 指标权重敏感性 | — |
-| ⑤ 双通道 + intra≠inter | 多模型 vs 人工 | 解析↔网格+人工金标 | 产品层↔宣称层 | 自报聚合↔逐细胞重跑 | 均值↔per-seed |
-| ⑥ 证据阶梯（禁跳级） | machine_checked | machine_checked+人工 | externally_validated | machine_checked | machine_checked |
-| ⑦ 自我否证 | 全文 flag 判无判别力 | GRIM 判非判别器 | 真产品放行只抓越界 | 单种子幸运样本塌回 | C1 反不如 C2 |
-| ⑧ 指标权重敏感性 | 期刊内 vs 池化(0.98→0.70) | — | 亚组 vs 全人群 | 最难轴稳健率下降 | — |
+| 判据（内核） | CTIA | SFRA | MCIA | VCIA | FLORA | **VEA** |
+|---|---|---|---|---|---|---|
+| ① 强制基线 | 元数据/期刊内 | 正常 RCT | 一手监管锚点 | mean-shift/线性 | 无约束 C0 | Site-Independent 等已发表基线 |
+| ② 匹配随机零 | 期刊内置换 | 匹配随机零分布 | 越界宣称 vs 证据边界 | 泛化轴内置换 | **随机接触 C2** | assay 内置换标签 |
+| ③ 显著性分层 + 整数 KILL | 分层 AUC+p | bootstrap+BH，AUC下界≤0.5→FAIL | 基率/必然失败句 | z≥1.96；hard 轴≤0→NO-SIGNAL | 配对 bootstrap+KILL | 稳健 assay 占比；榜首翻转即 OVERCLAIM |
+| ④ 基率感知 PPV/NRR | π=5%→PPV≈0.10 | 低基率 PPV | 单病种≠普适 | 指标权重敏感性 | — | **π=1–2%→PPV 5.5–10.5%** |
+| ⑤ 双通道 + intra≠inter | 多模型 vs 人工 | 解析↔网格+人工金标 | 产品层↔宣称层 | 自报聚合↔逐细胞重跑 | 均值↔per-seed | 官方性能表↔一手基率重算 |
+| ⑥ 证据阶梯（禁跳级） | machine_checked | machine_checked+人工 | externally_validated | machine_checked | machine_checked | machine_checked |
+| ⑦ 自我否证 | 全文 flag 判无判别力 | GRIM 判非判别器 | 真产品放行只抓越界 | 单种子幸运样本塌回 | C1 反不如 C2 | 拒用虚高 AUC 中位数 |
+| ⑧ 指标权重敏感性 | 期刊内 vs 池化(0.98→0.70) | — | 亚组 vs 全人群 | 最难轴稳健率下降 | — | **τ=0.663，榜首翻转** |
 
 ## 4 核心四硬规则 vs 贯穿纪律（判据取舍）
 - **核心四硬规则（每层必须满足，对齐 falsify.py R1–R4）**：① 强制基线、② 匹配随机零、③ 显著性分层+整数 KILL、④ 基率感知。
@@ -51,6 +52,7 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 | SFRA | **KILL=FAIL**：GRIM 是 ~84–90% 精确率**红旗生成器，非撤稿判别器** | machine_checked+人工 | 真 inter-rater κ |
 | MCIA | **4 OVERCLAIM + 1 NOT_APPROVED/FABRICATED**（NK 回输产品未获批） | externally_validated | 逐队列分母/原文核对 |
 | VCIA | **SURVIVES_WITH_FRAGILE**：32/32 点估超基线、24/32 稳健；超基线≠超同行(13/19) | machine_checked | 逐细胞重跑 + ± 语义 |
+| **VEA** | 榜首=最优 **OVERCLAIM**；『90%准确』可临床判定 **OVERCLAIM_BASE_RATE**；官方临床 AUC **退化(BENCHMARK_LIMITATION)** | machine_checked | 置换零 MC + 错义特异基率 |
 | FLORA | **KILL(null)**：C1 不优于匹配随机 C2（trypsin +0.02、tem1 +0.12Å，方向反） | machine_checked(已真跑) | — 已证伪 |
 
 ## 6 证据阶梯（禁跳级）
@@ -70,6 +72,7 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 - registry 脊柱：`github.com/yimeng2026/evidence-schema`（MCIA 5 claims + docs 16–21）
 - 平台/法证：`sylva-ctia`（含 `modules/mcia.py`）、`sylva-sfra`（含跨层互证）
 - 细胞：`flora-vcell-audit`（`vcell_killtest.py` selftest 8/8）
+- 变异效应：`github.com/yimeng2026/sylva-vea`（`vea_audit.py` / `clinvar_ppv2.py`）
 - 引擎判据：`FLORA/analysis/falsify.py`（selftest：真效应 PASS / 引擎 null FAIL / 单种子拦截）
 - 对外报告：MCIA Zenodo **10.5281/zenodo.24890163**；旗舰 **10.5281/zenodo.24777434**
 - 本总纲：Zenodo 系列 **concept DOI 10.5281/zenodo.24912321**（引用请用此号，自动指向最新版；版本史 v1.0/v1.1/v1.2 见 https://zenodo.org/records/24912321/latest）｜Report, CC BY 4.0, 2026-12-07｜api 核实 published，摘要/关键词/related 已修正
