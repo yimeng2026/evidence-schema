@@ -382,6 +382,71 @@
             "OpenProteinAI/ProteinGym v1.3 官方 zero-shot 打分与基准",
             "NCBI BLOSUM62 矩阵"
           ]
+        },
+        {
+          "id": "MC-SVA-ASCERTAIN-001",
+          "claim": "剪接变异预测器在基准上的高性能反映其真实临床效用",
+          "audited": "2026-12-07",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "numerically_reproduced（本审计自 GENCODE v44 + ClinVar 端到端重算）",
+            "anchors": {
+              "annotation": "GENCODE v44 basic annotation（29,570,410 B）→ 24 条染色体 / 527,765 个剪接位点",
+              "labels": "ClinVar variant_summary SNV → 1,104,528 条内含子偏移 SNV（P/LP 95,004｜B/LB 875,178｜VUS 134,346）"
+            }
+          },
+          "claim_layer": {
+            "verdict": "OVERCLAIM_ASCERTAINMENT",
+            "issues": [
+              "致病内含子变异中 **91.1%** 落在经典剪接位点 ±1–2 窗口（本审计自算）",
+              "类别先验断崖：π(已定论) 经典 0.994 → 近端(3–10) 0.023 → 深度内含子 0.004",
+              "同一 5% 假阳率工作点下 PPV 由 0.917 塌到 0.050 / 0.006，NRR 由 1.1 升到 19.9 / 158.3",
+              "VUS 占比：经典 15.0%、近端 25.2%、深度内含子 5.1%（全体内含子 12.2%）"
+            ]
+          },
+          "must_fail_sentence": "若剔除经典位点±2变异后，模型判别力与 PPV 不随类别先验显著下降，则判为成立；实测先验与 PPV 呈两个数量级坍塌，不成立。",
+          "evidence_tier": "numerically_reproduced"
+        },
+        {
+          "id": "MC-SVA-THRESHOLD-002",
+          "claim": "SpliceAI 推荐阈值 0.5 可直接用于临床变异筛查",
+          "audited": "2026-12-07",
+          "claim_layer": {
+            "verdict": "OVERCLAIM_CLASS_DEPENDENT",
+            "issues": [
+              "文献自证：深度内含子最佳阈值约 0.04–0.05，比 0.5 低一个数量级（默认阈值会漏掉多数致病变异）",
+              "本审计给出该失效的计量根源：类别先验差 2 个数量级（0.994 vs 0.004），单一阈值不可能同时校准",
+              "SPiP 极端不平衡集（阳性≈2%）中 Legacy 集成 F1 0.289 vs DL 0.724–0.739、假阳 4,247 vs 70–94 —— 指标掩盖假阳负担"
+            ]
+          },
+          "must_fail_sentence": "若单一阈值在各变异类别上均能达到预设灵敏度-特异度权衡，则判为成立；实测需按类别差一个数量级调阈，不成立。",
+          "evidence_tier": "machine_checked（文献阈值）+ numerically_reproduced（本审计先验/PPV）"
+        },
+        {
+          "id": "MC-SVA-BASELINE-003",
+          "claim": "存在可复算的平凡位置基线，可作为剪接预测器的强制对照",
+          "audited": "2026-12-07",
+          "verdict": "BASELINE_ESTABLISHED",
+          "evidence": {
+            "baselines": [
+              "B0 是否位于经典二核苷酸区(±1,2)（位置代理；序列级 GT/AG 校验待参考基因组）",
+              "B1 到最近注释剪接位点的距离（|Δpos|，越小越可能致病）"
+            ],
+            "cross_class_auc_B1": 0.627,
+            "within_class_auc_B1": {
+              "canonical": 0.502,
+              "proximal": 0.563,
+              "deep_intronic": 0.451
+            },
+            "permutation_null": {
+              "proximal_p95": 0.507,
+              "deep_p95": 0.51,
+              "canonical_p95": 0.504
+            }
+          },
+          "kill_rule": "任何模型在给定类别的 AUC ≤ 该类位置基线（或不超置换零分布95%分位）→ 判 NO-SIGNAL；跨类别性能差若可由 π 梯度解释 → 判 POSITION_CONFOUND。",
+          "must_fail_sentence": "若 B1 在剔除经典位点后仍无判别力（AUC≈0.5）则其作为基线的价值有限；实测近端类 AUC 0.563 略超零，深度内含子类不超零 → 基线在深区失效，须显式报告分层。",
+          "evidence_tier": "numerically_reproduced"
         }
       ]
     },
@@ -600,5 +665,13 @@
     },
     "evidence_tier": "numerically_reproduced(指标层)+machine_checked(官方聚合)",
     "notes": "v1.3 纳入全量对账（217 assay × 64 可匹配模型 = 13,888 组，mean|Δ| 2.51e-4、max 5.00e-4、100%<1e-3）；引用认 concept DOI"
+  },
+  "sva_line": {
+    "status": "launched",
+    "tool": "sva_audit.py（selftest PASS）",
+    "data": "GENCODE v44 (29.57MB, 527,765 剪接位点) + ClinVar variant_summary (1,104,528 内含子偏移 SNV)",
+    "headline": "91.1% 致病内含子变异位于经典位点±2；π 0.994→0.023→0.004；PPV@FPR5% 0.917→0.050→0.006（NRR 1.1→19.9→158.3）",
+    "evidence_tier": "numerically_reproduced（基线与指标自算）",
+    "next": "拉 SPiP/Barbosa/Riepe 基准与公开分数 → 分层重算模型 AUC vs 位置基线"
   }
 }
