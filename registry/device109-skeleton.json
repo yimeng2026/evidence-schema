@@ -575,13 +575,13 @@
     "evidence_tier": "numerically_reproduced(指标层)+machine_checked(引用官方聚合)"
   },
   "vea_report_zenodo": {
-    "doi": "10.5281/zenodo.24921973",
+    "doi": "10.5281/zenodo.24927309",
     "concept_doi": "10.5281/zenodo.24921972",
-    "version": "v1.0",
+    "version": "v1.2",
     "published": "2026-12-07",
     "resource_type": "report",
     "license": "CC-BY-4.0",
-    "record_url": "https://zenodo.org/records/24921973",
+    "record_url": "https://zenodo.org/records/24927309",
     "files": [
       "VEA_对外技术报告.pdf",
       "VEA_artifacts_v1.0.zip"
@@ -590,6 +590,14 @@
     "references": [
       "10.5281/zenodo.24890163",
       "10.5281/zenodo.24912321"
-    ]
+    ],
+    "cite_as": "10.5281/zenodo.24921972",
+    "versions": {
+      "v1.0": "10.5281/zenodo.24921973",
+      "v1.1": "10.5281/zenodo.24927192",
+      "v1.2": "10.5281/zenodo.24927309"
+    },
+    "evidence_tier": "numerically_reproduced(指标层)+machine_checked(官方聚合)",
+    "notes": "v1.1 写入升档与实测 ROC PPV/NRR；v1.2 存档行改为版本无关（引用认 concept DOI）"
   }
 }
