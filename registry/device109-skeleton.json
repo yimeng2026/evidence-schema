@@ -189,6 +189,63 @@
             "风雷财经 2026-07/10(康赛79.8万案)",
             "搜狐/头条 2026 卖家科普自述(不替代标准治疗)"
           ]
+        },
+        {
+          "id": "MC-VEA-LEADERBOARD-001",
+          "claim": "ProteinGym 榜首 = 最优变异效应预测器",
+          "audited": "2026-12-07",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "machine_checked(官方逐 assay 性能表再处理)",
+            "anchors": {
+              "benchmark": "ProteinGym v1.3：217 DMS 替换 assays / ~2.7M 错义变异 / 97 模型逐 assay 性能(官方 CSV)",
+              "data": "benchmarks/DMS_zero_shot/substitutions/{Spearman,AUC,NDCG,MCC,Top_recall}_DMS_level.csv + reference_files/DMS_substitutions.csv"
+            }
+          },
+          "claim_layer": {
+            "verdict": "OVERCLAIM",
+            "issues": [
+              "榜首随指标翻转：Spearman/AUC/MCC 榜首=AIDO Protein-RAG(16B)，NDCG 与 Top_recall 榜首=S3F-MSA",
+              "Spearman↔NDCG Kendall τ=0.663，43/97 模型位移≥10 名；Spearman↔Top_recall τ=0.774(29 个)",
+              "对照 Spearman↔AUC τ=0.969、↔MCC τ=0.961(0 位移)→ 排名稳定性由指标决定，不是模型决定"
+            ]
+          },
+          "must_fail_sentence": "若在预注册的多种指标(NDCG/Top-recall)与分层聚合下榜首不变，则判为成立；实测榜首翻转，故不成立。",
+          "evidence_tier": "machine_checked",
+          "sources": [
+            "OpenProteinAI/ProteinGym main benchmarks CSV(一手)",
+            "DeePEn, Sci Rep 2026(单一指标不足)"
+          ]
+        },
+        {
+          "id": "MC-VEA-BEAT-BASELINE-002",
+          "claim": "现代结构/pLM 模型超越统计共进化基线(Site-Independent)",
+          "audited": "2026-12-07",
+          "product_layer": {
+            "verdict": "STRUCTURALLY_CLEAN",
+            "tier": "machine_checked"
+          },
+          "claim_layer": {
+            "verdict": "SUPPORTED_ON_THIS_AXIS",
+            "issues": [
+              "对 Site-Independent 平均超额 +0.120~+0.173(217 assays)，头部模型 214–217/217 稳健(z≥1.96)",
+              "注意：此轴为『超基线』，不等于『超同行』；亦不等于临床可用性(需基率 PPV)"
+            ]
+          },
+          "must_fail_sentence": "若平均超额≤0 或稳健 assay 占比<50%，判 NO-SIGNAL；实测全部为正且高度稳健。",
+          "evidence_tier": "machine_checked",
+          "sources": [
+            "ProteinGym 官方逐 assay Spearman 表",
+            "SiteRM(NeurIPS 2024) 作为反方证据须一并引用"
+          ]
+        },
+        {
+          "id": "MC-VEA-NULL-METHOD-003",
+          "claim": "逐 assay 匹配随机零(SD0=1/sqrt(n-1))可把『点估计超零』与『统计稳健』分开",
+          "audited": "2026-12-07",
+          "method_note": "解析零假设变异间独立；DMS 内变异共享同一蛋白，可能轻度反保守→升 numerically_reproduced 需逐 assay 置换检验",
+          "evidence_tier": "machine_checked",
+          "must_fail_sentence": "若置换零分布显著宽于解析 SD0，则稳健计数需下调。"
         }
       ]
     },
@@ -373,5 +430,12 @@
     },
     "cite_as": "10.5281/zenodo.24912321",
     "notes": "v1.2：§9 改版本无关写法（引用认 concept DOI）；PDF 与 main 文本一致。v1.1 修元数据，v1.0 首发。"
+  },
+  "vea_line": {
+    "status": "launched",
+    "tool": "vea_audit.py(selftest PASS)",
+    "data": "ProteinGym v1.3 官方逐 assay 性能表(零 GPU)",
+    "results": "97 模型×217 assays；榜首随指标翻转；对 Site-Independent 超额 +0.12~+0.17",
+    "evidence_tier": "machine_checked"
   }
 }
