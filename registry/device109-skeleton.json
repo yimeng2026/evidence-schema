@@ -355,5 +355,16 @@
     "license": "CC-BY-4.0",
     "record_url": "https://zenodo.org/records/24890163",
     "isPartOf": "10.5281/zenodo.24777434"
+  },
+  "ria_framework_zenodo": {
+    "doi": "10.5281/zenodo.24912322",
+    "concept_doi": "10.5281/zenodo.24912321",
+    "version": "v1.0",
+    "published": "2026-12-07",
+    "resource_type": "report",
+    "license": "CC-BY-4.0",
+    "record_url": "https://zenodo.org/records/24912322",
+    "isPartOf": "10.5281/zenodo.24777434",
+    "references": "10.5281/zenodo.24890163"
   }
 }
