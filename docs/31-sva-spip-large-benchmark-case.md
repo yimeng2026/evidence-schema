@@ -50,3 +50,5 @@
 - evidence_tier：**numerically_reproduced**（AUC/CI/PPV/分档先验均由本审计自作者发布分数重算）
 - 复现：`sva_case5_spip.py` → `results/sva_case5_spip_results.json`（numpy；输入为补充表 tar.gz）
 - 局限：深区档阳性仅 94 条（CI 较宽）；标签为实验剪接效应而非临床致病性；未运行模型推理，不声称复现模型输出。
+
+> 本案例属 SVA **v1.1** 增补内容；concept DOI 10.5281/zenodo.24940147（v1.1 version DOI 10.5281/zenodo.24942434）。
