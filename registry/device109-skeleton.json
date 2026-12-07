@@ -405,7 +405,8 @@
             ]
           },
           "must_fail_sentence": "若剔除经典位点±2变异后，模型判别力与 PPV 不随类别先验显著下降，则判为成立；实测先验与 PPV 呈两个数量级坍塌，不成立。",
-          "evidence_tier": "numerically_reproduced"
+          "evidence_tier": "numerically_reproduced",
+          "qualifier": "见 MC-SVA-STARSENS-008：先验随 ReviewStatus 门槛变化一个数量级，须按纳入标准分别报告"
         },
         {
           "id": "MC-SVA-THRESHOLD-002",
@@ -512,7 +513,8 @@
             }
           },
           "must_fail_sentence": "若基准构成与目标人群先验一致（或性能随先验不变），则可迁移；实测基准深度内含子先验 0.223 vs 真实 0.004，PPV 由 0.806 塌到 0.055（NRR≈18.1）→ 不成立。",
-          "evidence_tier": "numerically_reproduced（第一案真实先验 × 第二案工作点）"
+          "evidence_tier": "numerically_reproduced（第一案真实先验 × 第二案工作点）",
+          "qualifier": "见 MC-SVA-STARSENS-008：先验随 ReviewStatus 门槛变化一个数量级，须按纳入标准分别报告"
         },
         {
           "id": "MC-SVA-AUCDEGEN-006",
@@ -531,6 +533,120 @@
             "note": "SQUIRLS 在经典位点类内 AUC 0.358（低于随机）；该类先验 0.986 使 AUC 空间塌缩 → 高/极低先验类内 AUC 不可解释，须报 PPV/NRR 与 ROC 工作点"
           },
           "must_fail_sentence": "若在 π>0.95 的类别内 AUC 仍与类内实际决策价值单调相关，则可直接比较；实测出现低于随机的 AUC 且 PPV 均≈0.99 → 不可比。",
+          "evidence_tier": "numerically_reproduced"
+        },
+        {
+          "id": "MC-SVA-CI-007",
+          "claim": "第一案的关键基率与占比估计具有可用的不确定度区间",
+          "audited": "2026-12-07",
+          "verdict": "QUANTIFIED",
+          "evidence": {
+            "canonical_share_of_pathogenic": {
+              "value": 0.9113,
+              "ci95": [
+                0.9095,
+                0.9131
+              ],
+              "n_path": 95034
+            },
+            "pi_ci_stars_ge0": {
+              "canonical": {
+                "pi_ci": [
+                  0.993,
+                  0.9941
+                ],
+                "vus_ci": [
+                  0.1483,
+                  0.1527
+                ]
+              },
+              "proximal": {
+                "pi_ci": [
+                  0.0226,
+                  0.0238
+                ],
+                "vus_ci": [
+                  0.2502,
+                  0.2531
+                ]
+              },
+              "deep_intronic": {
+                "pi_ci": [
+                  0.0039,
+                  0.0042
+                ],
+                "vus_ci": [
+                  0.0503,
+                  0.0513
+                ]
+              }
+            },
+            "B1_ppv_ci": {
+              "canonical": {
+                "point_full": 0.94,
+                "boot": {
+                  "ci95": [
+                    0.834,
+                    0.854
+                  ],
+                  "boot_median": 0.845,
+                  "subsample_n": 100000,
+                  "reps": 120
+                }
+              },
+              "proximal": {
+                "point_full": 0.065,
+                "boot": {
+                  "ci95": [
+                    0.046,
+                    0.058
+                  ],
+                  "boot_median": 0.051,
+                  "subsample_n": 100000,
+                  "reps": 120
+                }
+              },
+              "deep_intronic": {
+                "point_full": 0.004,
+                "boot": {
+                  "ci95": [
+                    0.002,
+                    0.005
+                  ],
+                  "boot_median": 0.004,
+                  "subsample_n": 100000,
+                  "reps": 120
+                }
+              }
+            }
+          },
+          "method": {
+            "proportions": "Dirichlet 贝叶斯自助（α=count+0.5, 20000 次）",
+            "roc_ppv": "子采样自助（n≤20000, 200 次）",
+            "labels": "ClinVar 胚系单一分类，SNV，HGVS c. 偏移分类"
+          },
+          "must_fail_sentence": "若 CI 宽度使类别先验差异不再可辨（如 deep 与 proximal 区间重叠），则基率论证不成立；实测 deep[0.0039,0.0042] 与 proximal[0.0226,0.0238] 不重叠。",
+          "evidence_tier": "numerically_reproduced"
+        },
+        {
+          "id": "MC-SVA-STARSENS-008",
+          "claim": "ClinVar 全体基率可直接代表临床先验（无需限定纳入标准）",
+          "audited": "2026-12-07",
+          "verdict": "QUALIFIES_PRIOR_CLAIMS",
+          "evidence": {
+            "stars_ge_0": {
+              "proximal_pi": 0.0232,
+              "proximal_n": 338653,
+              "ALL_pi": 0.0979
+            },
+            "stars_ge_1": {
+              "proximal_pi": 0.4873,
+              "proximal_n": 1113,
+              "ALL_pi": 0.4265
+            }
+          },
+          "effect_on_earlier_claims": "本条为 MC-SVA-ASCERTAIN-001 与 MC-SVA-BENCHPREV-005 的限定：'PPV 坍塌'成立于未筛选 ClinVar 全体；要求≥1星后先验升至 0.43–0.49（样本量降约 300 倍），故临床 PPV 必须随纳入标准分别报告。",
+          "must_fail_sentence": "若星级门槛不改变类别先验量级，则无需限定；实测 proximal π 由 0.0232 升至 0.4873，改变一个数量级 → 必须限定。",
           "evidence_tier": "numerically_reproduced"
         }
       ]
@@ -763,6 +879,7 @@
       "GENCODE v44",
       "ClinVar variant_summary",
       "YStrauch/CI-SpliceAI__Comparison (CC-BY 4.0)"
-    ]
+    ],
+    "case3": "CI 已量化（deep π 0.0041[0.0039,0.0042] 与 proximal 0.0232[0.0226,0.0238] 不重叠；经典位点占致病 0.9113[0.9095,0.9131]）；并发现星级敏感性：≥1星时 proximal π 0.0232→0.4873 → 对 001/005 加限定"
   }
 }
