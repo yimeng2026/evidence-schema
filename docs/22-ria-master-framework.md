@@ -72,7 +72,7 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 - 细胞：`flora-vcell-audit`（`vcell_killtest.py` selftest 8/8）
 - 引擎判据：`FLORA/analysis/falsify.py`（selftest：真效应 PASS / 引擎 null FAIL / 单种子拦截）
 - 对外报告：MCIA Zenodo **10.5281/zenodo.24890163**；旗舰 **10.5281/zenodo.24777434**
-- 本总纲：Zenodo **10.5281/zenodo.24912322**（v1.0, Report, CC BY 4.0, 2026-12-07；concept 10.5281/zenodo.24912321；api 核实 status=published；记录页 https://zenodo.org/records/24912322）
+- 本总纲：Zenodo **10.5281/zenodo.24914101**（v1.1, Report, CC BY 4.0, 2026-12-07）｜引用请用 concept DOI **10.5281/zenodo.24912321**（v1.0=10.5281/zenodo.24912322 保留）｜api 核实 status=published、摘要/关键词/related 已修正｜记录页 https://zenodo.org/records/24914101
 
 ## 10 局限
 本总纲是**方法统一**，不是把各层结论互借（"共享一个词 ≠ 同一件事"）；跨域迁移的是判据与封顶规则，非结论。全部裁决 Under Suspicion，欢迎被一手证据/独立复现推翻。
