@@ -87,3 +87,5 @@ RIA 不训练模型、不冒充新发现，而是占住科研/医疗赛道真正
 本总纲是**方法统一**，不是把各层结论互借（"共享一个词 ≠ 同一件事"）；跨域迁移的是判据与封顶规则，非结论。全部裁决 Under Suspicion，欢迎被一手证据/独立复现推翻。
 
 > 更新（2026-12-07）：SVA 已发布 v1.1（version DOI 10.5281/zenodo.24942434，concept 10.5281/zenodo.24940147 不变），新增现审 #5 SPiP 大基准；VEA 已发布 v1.4（version DOI 10.5281/zenodo.24942211，concept 24921972 不变），其 related_identifiers 现反向关联 SVA concept。
+
+> VCIA 层进展（2026-12-08）：CellGemma 计算路径已在 Kaggle T4×2 端到端跑通（PIPELINE_OK），并完成 G1 基因特异性匹配零检验，裁决为 **PASS（初步，n=6）**；预注册判据、翻案条件与成本/排队标定见 docs/32。
