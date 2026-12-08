@@ -816,22 +816,27 @@
     "isPartOf": "10.5281/zenodo.24777434"
   },
   "ria_framework_zenodo": {
-    "doi": "10.5281/zenodo.24914154",
+    "doi": "10.5281/zenodo.24977220",
     "concept_doi": "10.5281/zenodo.24912321",
-    "version": "v1.2",
-    "published": "2026-12-07",
-    "resource_type": "report",
+    "version": "v1.5",
+    "published": "2026-12-08",
+    "resource_type": "publication/report",
     "license": "CC-BY-4.0",
-    "record_url": "https://zenodo.org/records/24914154",
+    "record_url": "https://zenodo.org/records/24977220",
     "isPartOf": "10.5281/zenodo.24777434",
     "references": "10.5281/zenodo.24890163",
     "versions": {
       "v1.0": "10.5281/zenodo.24912322",
       "v1.1": "10.5281/zenodo.24914101",
-      "v1.2": "10.5281/zenodo.24914154"
+      "v1.2": "10.5281/zenodo.24914154",
+      "v1.3": "10.5281/zenodo.24914519",
+      "v1.4": "10.5281/zenodo.24966607",
+      "v1.5": "10.5281/zenodo.24977220"
     },
     "cite_as": "10.5281/zenodo.24912321",
-    "notes": "v1.2：§9 改版本无关写法（引用认 concept DOI）；PDF 与 main 文本一致。v1.1 修元数据，v1.0 首发。"
+    "notes": "v1.2：§9 改版本无关写法（引用认 concept DOI）；PDF 与 main 文本一致。v1.1 修元数据，v1.0 首发。",
+    "title": "研究诚信评估（RIA）总纲",
+    "note": "v1.5 = 撤回声明版：v1.1-v1.4 正文曾记载 VCIA G1 的 n=6 初步 PASS，n=20 依预注册翻案条件改判 KILL(null) 后于 v1.5 正式撤回；引用一律使用 concept DOI。"
   },
   "vea_line": {
     "status": "launched",
