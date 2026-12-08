@@ -886,5 +886,30 @@
       "YStrauch/CI-SpliceAI__Comparison (CC-BY 4.0)"
     ],
     "case3": "CI 已量化（deep π 0.0041[0.0039,0.0042] 与 proximal 0.0232[0.0226,0.0238] 不重叠；经典位点占致病 0.9113[0.9095,0.9131]）；并发现星级敏感性：≥1星时 proximal π 0.0232→0.4873 → 对 001/005 加限定"
+  },
+  "vcia_report_zenodo": {
+    "title": "虚拟细胞扰动响应模型的可证伪第三方审计（VCIA）",
+    "doi": "10.5281/zenodo.24977984",
+    "concept_doi": "10.5281/zenodo.24977983",
+    "cite_as": "10.5281/zenodo.24977983",
+    "record_url": "https://zenodo.org/records/24977984",
+    "version": "v1.0",
+    "published": "2026-12-08",
+    "license": "CC-BY-4.0",
+    "resource_type": "publication/report",
+    "contains": [
+      "P1-P5",
+      "对外技术报告 md+pdf(6页)",
+      "G1 n=6 与 n=20 全过程",
+      "vcell_killtest.py 自检 8/8",
+      "4 份结构化结果"
+    ],
+    "verdicts_recorded": {
+      "metric_flip": "OVERCLAIM (43/97 位移>=10, NDCG/Top-recall 换冠军)",
+      "vs_baseline": "19/19 平均超基线, 8 项贴地",
+      "vs_methods": "13/19 复现作者自陈",
+      "G1_gene_specificity": "KILL(null) (n=20, CI 上界 +0.0084, p=0.2486; n=6 初步 PASS 已撤回)"
+    },
+    "note": "发布内容为撤回之后的版本；G1b 完成后发 v1.1"
   }
 }
