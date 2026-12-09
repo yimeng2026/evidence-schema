@@ -282,6 +282,13 @@
           "reason": "SI 显示两条路线并存：自主设计路线 29 选 1（Extended Data），人工嫁接路线 1,000 → 15 → 11 可溶 → 1 活性（SI p4-5）。「15/11」并非误报，我的那条断言本身错了。",
           "evidence": "SI p4: 'An initial pool of 1,000 GFP candidate sequences ...'; SI p5: '15 distinct candidates ... 11 of the 15 proteins (73%) expressed in a soluble form'",
           "corrected_at": "2026-12-09"
+        },
+        {
+          "claim": "PR #51 的对照表：pinalH-R2-03 作者 66.7% vs 我们 66.9%（Δ0.2 pp），以及「换工具换库版本偏差在 1 pp 内 ⇒ 数字可信」",
+          "status": "retracted",
+          "reason": "66.7% 取自 Table 14 的 **Swiss-Prot 列**，作者 UniRef100 列实为 69.5% ⇒ Δ 2.6 pp（串列）。且「<1 pp」是由 n=2 抽样得出的量级性结论；n=34 全量复算为中位 0.8 pp、p90 3.7 pp、最大 11.8 pp（94% 在 5 pp 内）。",
+          "evidence": "data/h3_full_recompute.json（34 条逐条对照与统计）",
+          "corrected_at": "2026-12-09"
         }
       ],
       "autonomy_caveat": {
@@ -312,45 +319,35 @@
       "h3_independent_recompute": {
         "date": "2026-12-09",
         "method": "EBI NCBI BLASTp vs uniref100 (authors: MMseqs2 GPU commit 1668032 vs UniRef100 25_01)",
-        "spot_check_n": 2,
-        "results": {
-          "pinalH-R2-03": {
-            "theirs_pct": 66.7,
-            "ours_pct": 66.9,
-            "our_hit": "UniRef100_UPI000532ED80 (GcvH, Dickeya undicola)"
-          },
-          "pinalH-R2-08": {
-            "theirs_pct": 68.5,
-            "ours_pct": 67.7,
-            "our_hit": "UniRef100_Q8D7G6 (GCSH_VIBVU, Vibrio vulnificus)"
-          }
+        "n_completed": 34,
+        "n_attempted": 37,
+        "n_not_returned": 3,
+        "delta_pp": {
+          "min": 0.0,
+          "median": 0.8,
+          "p90": 3.7,
+          "max": 11.8
         },
-        "max_delta_pp": 0.8,
-        "conclusion": "authors' reported UniRef100 identities reproduce within 1 pp under a different tool and database release",
-        "audit_finding": "both recomputed identities are far above the paper's own 0.3 sequence-novelty threshold, so validated active designs are close homologs; novelty must not be read across routes (proposed PDIA-H6)",
+        "within_5pp": 32,
+        "within_2pp": 24,
+        "our_identity_range_pct": [
+          53.5,
+          76.6
+        ],
+        "above_30pct_novelty_threshold": 34,
+        "conclusion": "authors' UniRef100 identities reproduce in the same magnitude (94% within 5 pp, median 0.8 pp) but are sensitive to tool and database release (p90 3.7 pp, max 11.8 pp)",
+        "audit_finding": "every recomputed identity (min 53.5%) is far above the paper's own 0.3 sequence-novelty threshold -> none of the experimentally validated active H-protein designs is sequence-novel; novelty lives in the quality-filtered generation pool, not in the validated hits (basis for proposed PDIA-H6)",
         "extraction_self_check": {
           "rule": "len(amino_acid) == len(3Di token sequence)",
           "pass": 37,
           "total": 47,
-          "excluded": [
-            "pinalH-R2-04",
-            "pinalH-R2-07",
-            "pinalH-R2-09",
-            "pinalH-R2-10",
-            "pinalH-R2-13",
-            "pinalH-R2-16",
-            "pinalH-R2-22",
-            "pinalH-R2-27",
-            "pinalH-R2-42",
-            "pinalH-R2-48"
-          ],
           "used_only_passed": true
         },
-        "job_ids": {
-          "pinalH-R2-03": "ncbiblast-R20261209-130121-0933-52803643-p1m",
-          "pinalH-R2-08": "ncbiblast-R20261209-130139-0084-42746835-p1m"
+        "superseded": {
+          "spot_check_n_2_record_retracted": true,
+          "note": "见 retracted_claims"
         },
-        "doc": "docs/37-pdia-h3-independent-recompute.md"
+        "doc": "docs/38-pdia-h3-full-recompute.md"
       }
     }
   ]
