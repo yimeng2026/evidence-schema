@@ -55,9 +55,10 @@
         },
         {
           "criterion": "机制性反证（negative control）",
-          "what_they_did": "改变发色团形成所需关键残基后，荧光信号随之消失",
+          "what_they_did": "【一手不支持，已降级】校方报道称「改变发色团关键残基后荧光消失」；SI 全文检索 loss of fluorescence / no fluorescence / without the TYG 均 0 命中。一手给出的是反向操作：TYG 模体经 PyMOL 人工嫁接后 pinalGFP-g 才发光。",
           "why_it_matters": "把「有信号」与「按该机制产生信号」区分开——这是我们 MCIA 反复要求却常拿不到的东西",
-          "verified_from": "secondary_official"
+          "verified_from": "secondary_only",
+          "note": "第三次栽在「拿二手解读当一手证据」，见 retracted_claims 与 PDIA run 2"
         },
         {
           "criterion": "报告筛选分母而非只报命中",
@@ -148,10 +149,9 @@
         "「1.7 倍」的比较基准、重复次数与误差口径未在二手来源中给出"
       ],
       "open_verification_items": [
-        "取正文/SI：pinalH02 的重复次数、误差棒与统计口径（1.7 倍效应量）",
-        "取正文/SI：H5 机制反证（发色团残基突变→荧光消失）是否真的在论文中报告，还是仅见于校方报道",
-        "取正文/SI：是否存在打乱序列/检索近邻对照（PDIA-H4）",
-        "取审稿报告：评测口径的争议点（ProTrek 阈值 15 的依据等）"
+        "H1：每提示生成数（N_prompt）在 SI 中不存在，需作者/仓库确认",
+        "H3：用 Table 6 的同一性数值做独立复算（下载 UniRef100 子集实跑 mmseqs）",
+        "H4：确认是否存在未发表的随机序列对照"
       ],
       "non_goals": [
         "不把 Pinal 当作我们的竞争对象（不同维度：能力主张 vs 判据主张）",
@@ -273,9 +273,42 @@
         "code": "Apache-2.0 公开；权重公开；在线服务公开"
       },
       "secondary_source_errors_found": [
-        "公开解读称 GFP 为 15/11，一手为 29 候选",
-        "公开解读称激发 440 nm，一手为 460 nm"
-      ]
+        "公开解读称激发波长 440 nm；一手为 lambda_ex = 460 nm / lambda_em = 510 nm（SI p5、Extended Data）"
+      ],
+      "retracted_claims": [
+        {
+          "claim": "我曾登记「公开解读写 GFP 15 选 11 是二手错误，一手为 29 候选」",
+          "status": "retracted",
+          "reason": "SI 显示两条路线并存：自主设计路线 29 选 1（Extended Data），人工嫁接路线 1,000 → 15 → 11 可溶 → 1 活性（SI p4-5）。「15/11」并非误报，我的那条断言本身错了。",
+          "evidence": "SI p4: 'An initial pool of 1,000 GFP candidate sequences ...'; SI p5: '15 distinct candidates ... 11 of the 15 proteins (73%) expressed in a soluble form'",
+          "corrected_at": "2026-12-09"
+        }
+      ],
+      "autonomy_caveat": {
+        "finding": "最亮眼的 GFP 结果来自**人工嫁接路线**（TYG 用 PyMOL 引入），纯自主设计路线为 29 选 1；作者对此完全透明（「complementing the autonomous design」）。",
+        "risk": "引用方（含我们此前的做法）易把嫁接结果读成模型自主能力",
+        "proposed_criterion": "PDIA-H6：按路线分别报告漏斗，禁止跨路线合并命中率"
+      },
+      "novelty_definition": {
+        "sequence_novel": "highest sequence identity to UniRef100 < 0.3 (mmseqs easy-search)",
+        "structural_novel": "highest query-normalized TM-score vs PDB < 0.5 (foldseek easy-search)",
+        "screening_divergence_threshold": "< 60% identity（候选筛选发散度，与新颖性定义不同）",
+        "quality_filter_before_analysis": "ESMFold pLDDT > 70 且 ProTrek > 10",
+        "table": "Supplementary Table 6 逐个列出已验证活性设计对 Swiss-Prot / UniRef100 的同一性"
+      },
+      "pdia_run2": {
+        "verdicts": {
+          "H1": "INSUFFICIENT",
+          "H2": "PASS",
+          "H3": "PASS",
+          "H4": "not_tested",
+          "H5": "not_tested"
+        },
+        "criteria_unchanged": true,
+        "no_kill": true,
+        "level_after_run": "machine_checked"
+      },
+      "supplementary_source": "41586_2026_11205_MOESM1_ESM.pdf (36 pages, 108,199 extracted chars), downloaded 2026-12-09, size verified 27,961,371 bytes"
     }
   ]
 }
