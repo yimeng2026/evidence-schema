@@ -308,7 +308,50 @@
         "no_kill": true,
         "level_after_run": "machine_checked"
       },
-      "supplementary_source": "41586_2026_11205_MOESM1_ESM.pdf (36 pages, 108,199 extracted chars), downloaded 2026-12-09, size verified 27,961,371 bytes"
+      "supplementary_source": "41586_2026_11205_MOESM1_ESM.pdf (36 pages, 108,199 extracted chars), downloaded 2026-12-09, size verified 27,961,371 bytes",
+      "h3_independent_recompute": {
+        "date": "2026-12-09",
+        "method": "EBI NCBI BLASTp vs uniref100 (authors: MMseqs2 GPU commit 1668032 vs UniRef100 25_01)",
+        "spot_check_n": 2,
+        "results": {
+          "pinalH-R2-03": {
+            "theirs_pct": 66.7,
+            "ours_pct": 66.9,
+            "our_hit": "UniRef100_UPI000532ED80 (GcvH, Dickeya undicola)"
+          },
+          "pinalH-R2-08": {
+            "theirs_pct": 68.5,
+            "ours_pct": 67.7,
+            "our_hit": "UniRef100_Q8D7G6 (GCSH_VIBVU, Vibrio vulnificus)"
+          }
+        },
+        "max_delta_pp": 0.8,
+        "conclusion": "authors' reported UniRef100 identities reproduce within 1 pp under a different tool and database release",
+        "audit_finding": "both recomputed identities are far above the paper's own 0.3 sequence-novelty threshold, so validated active designs are close homologs; novelty must not be read across routes (proposed PDIA-H6)",
+        "extraction_self_check": {
+          "rule": "len(amino_acid) == len(3Di token sequence)",
+          "pass": 37,
+          "total": 47,
+          "excluded": [
+            "pinalH-R2-04",
+            "pinalH-R2-07",
+            "pinalH-R2-09",
+            "pinalH-R2-10",
+            "pinalH-R2-13",
+            "pinalH-R2-16",
+            "pinalH-R2-22",
+            "pinalH-R2-27",
+            "pinalH-R2-42",
+            "pinalH-R2-48"
+          ],
+          "used_only_passed": true
+        },
+        "job_ids": {
+          "pinalH-R2-03": "ncbiblast-R20261209-130121-0933-52803643-p1m",
+          "pinalH-R2-08": "ncbiblast-R20261209-130139-0084-42746835-p1m"
+        },
+        "doc": "docs/37-pdia-h3-independent-recompute.md"
+      }
     }
   ]
 }
