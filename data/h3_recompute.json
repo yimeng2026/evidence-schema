@@ -1,0 +1,108 @@
+{
+  "protocol": {
+    "source": "SI Supplementary Table 15 (pages 33-36), split by pdfplumber x-coordinates",
+    "self_check": "len(amino_acid) == len(structure_token) (3Di is 1:1 with residues)",
+    "self_check_pass": 37,
+    "self_check_total": 47,
+    "excluded": [
+      "pinalH-R2-04",
+      "pinalH-R2-07",
+      "pinalH-R2-09",
+      "pinalH-R2-10",
+      "pinalH-R2-13",
+      "pinalH-R2-16",
+      "pinalH-R2-22",
+      "pinalH-R2-27",
+      "pinalH-R2-42",
+      "pinalH-R2-48"
+    ],
+    "search": "EBI NCBI BLASTp REST, database=uniref100, matrix=BLOSUM62, exp=1e-5, alignments=20",
+    "authors_used": "MMseqs2 GPU build commit 1668032 vs UniRef100 release 25_01",
+    "job_ids": {
+      "pinalH-R2-03": "ncbiblast-R20261209-130121-0933-52803643-p1m",
+      "pinalH-R2-08": "ncbiblast-R20261209-130139-0084-42746835-p1m"
+    }
+  },
+  "results": {
+    "pinalH-R2-03": {
+      "top": [
+        66.9,
+        "UniRef100_UPI000532ED80",
+        "135",
+        "glycine cleavage system protein GcvH n=1 Tax=Dickeya undicola TaxID=1577887 RepID=UPI000532ED80"
+      ],
+      "n_rows": 20,
+      "all_identities": [
+        66.9,
+        66.2,
+        66.2,
+        66.2,
+        66.9,
+        66.9,
+        66.9,
+        66.9,
+        66.9,
+        66.2,
+        66.2,
+        66.2,
+        66.2,
+        65.1,
+        65.4,
+        65.4,
+        65.4,
+        64.6,
+        65.1,
+        65.1
+      ]
+    },
+    "pinalH-R2-08": {
+      "top": [
+        67.7,
+        "UniRef100_Q8D7G6",
+        "126",
+        "Glycine cleavage system H protein n=2 Tax=Vibrio vulnificus TaxID=672 RepID=GCSH_VIBVU"
+      ],
+      "n_rows": 20,
+      "all_identities": [
+        67.7,
+        66.1,
+        65.3,
+        65.3,
+        66.1,
+        66.9,
+        64.5,
+        66.1,
+        65.3,
+        66.1,
+        65.3,
+        65.3,
+        65.3,
+        64.5,
+        62.9,
+        62.9,
+        62.9,
+        62.9,
+        64.5,
+        66.9
+      ]
+    }
+  },
+  "authors_table14_subset": {
+    "pinalH-R2-03": [
+      "A0A9X2J1U6",
+      66.7
+    ],
+    "pinalH-R2-08": [
+      "UPI0019D4CC84",
+      68.5
+    ]
+  },
+  "reading": "both recomputed identities (66.9%, 67.7%) are far above the paper's own sequence-novelty threshold of 0.3 -> validated active H-protein designs are close homologs, not sequence-novel; novelty claims live in the quality-filtered generation pool, not in the validated hits",
+  "verdict_effect": {
+    "H3": "PASS",
+    "independently_recomputed": true,
+    "spot_check_n": 2,
+    "max_delta_pp": 0.8,
+    "limit": "2 of 49 designs; 10 extraction records failed the self-check"
+  }
+}
