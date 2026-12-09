@@ -1,0 +1,47 @@
+{
+  "criterion": "PDIA-H6",
+  "version": "v2",
+  "added": "2026-12-09",
+  "prospective_only": true,
+  "pinal_status": "not_assessed_under_v1",
+  "requires": [
+    "enumerate design routes",
+    "per-route funnel",
+    "route attribution for every named success case",
+    "no cross-route aggregation of hit rates or effect sizes"
+  ],
+  "verdicts": {
+    "PASS": "routes enumerable, per-route funnels present, every named success attributed",
+    "KILL": "headline success came from a human-engineered route but is presented/read as autonomous model capability, with no route attribution",
+    "INSUFFICIENT": "routes not separable",
+    "not_assessed_under_v1": "criterion postdates the audit"
+  },
+  "evidence_for_proposal": {
+    "gfp_routes": {
+      "autonomous": {
+        "screened": 29,
+        "hit": 1
+      },
+      "grafted": {
+        "pool": 1000,
+        "selected": 15,
+        "soluble": 11,
+        "active": 1
+      },
+      "quote": "the essential Thr65-Tyr66-Gly67 (TYG) motif was manually engineered into the homologous positions using PyMOL"
+    },
+    "h_protein_novelty": {
+      "our_recompute_n": 34,
+      "our_identity_range_pct": [
+        53.5,
+        76.6
+      ],
+      "their_threshold": 0.3,
+      "above_threshold": 34
+    }
+  },
+  "relation_to_other_criteria": {
+    "H1": "denominators exist; H6: denominators are per route",
+    "H4": "capability gain vs capability attribution - orthogonal"
+  }
+}
