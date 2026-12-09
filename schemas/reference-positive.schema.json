@@ -169,8 +169,106 @@
         },
         "provenance": {
           "type": "object"
+        },
+        "primary_source_extraction": {
+          "type": "object",
+          "description": "Verbatim quotes taken from the primary source, each with the field it evidences and where it was found (abstract / figure caption / availability statement).",
+          "required": [
+            "retrieved",
+            "source",
+            "visibility_caveat",
+            "verbatim"
+          ],
+          "properties": {
+            "retrieved": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "visibility_caveat": {
+              "type": "string"
+            },
+            "verbatim": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "quote",
+                  "where"
+                ],
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "where": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "conflict_resolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "flag",
+              "status",
+              "resolution",
+              "evidence"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "resolved",
+                  "partially_resolved",
+                  "unresolved"
+                ]
+              },
+              "resolution": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "availability_boundaries": {
+          "type": "object"
+        },
+        "level_change_reason": {
+          "type": "string"
+        },
+        "secondary_source_errors_found": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "first_author": {
+          "type": "string"
+        },
+        "author_count": {
+          "type": "integer"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
-      }
+      },
+      "additionalProperties": false
     }
   }
 }
