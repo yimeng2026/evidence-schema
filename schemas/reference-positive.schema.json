@@ -74,7 +74,8 @@
         },
         "doi": {
           "type": "string",
-          "pattern": "^\\d{2}\\.\\d{4,9}/.+\\..+$"
+          "pattern": "^\\d{2}\\.\\d{4,9}/\\S+$",
+          "description": "DOI as `narnn/suffix`; the suffix need not contain a dot (e.g. Nature DOIs look like 10.1038/s41586-026-11205-z). An earlier draft required a dot in the suffix and rejected our own record."
         },
         "publication_date": {
           "type": "string"
