@@ -117,8 +117,10 @@
                   "primary_api",
                   "primary_paper",
                   "secondary_official",
-                  "press"
-                ]
+                  "press",
+                  "secondary_only"
+                ],
+                "description": "secondary_only = the claim appears only in secondary descriptions and could NOT be located in the primary source (distinct from secondary_official, which is an official-but-secondary description that the primary corroborates)."
               }
             }
           }
