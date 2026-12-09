@@ -266,6 +266,31 @@
           "items": {
             "type": "string"
           }
+        },
+        "retracted_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim",
+              "status",
+              "reason",
+              "evidence",
+              "corrected_at"
+            ]
+          }
+        },
+        "autonomy_caveat": {
+          "type": "object"
+        },
+        "novelty_definition": {
+          "type": "object"
+        },
+        "pdia_run2": {
+          "type": "object"
+        },
+        "supplementary_source": {
+          "type": "string"
         }
       },
       "additionalProperties": false
