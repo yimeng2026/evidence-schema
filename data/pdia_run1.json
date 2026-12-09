@@ -1,0 +1,124 @@
+{
+  "run": "PDIA run 1",
+  "date": "2026-12-09",
+  "criteria_frozen_at": "2026-12-09 (docs/34-pdia-preregistration.md, PR #47)",
+  "materials_used": "Nature 文章页可见部分：摘要 + 图注/扩展数据图注 + Data/Code availability + 参考文献 + 审稿信息（正文 Results/Discussion 叙述为订阅内容，不可见）",
+  "verdicts": {
+    "H1": "INSUFFICIENT",
+    "H2": "INSUFFICIENT",
+    "H3": "INSUFFICIENT",
+    "H4": "not_tested",
+    "H5": "not_tested"
+  },
+  "detail": {
+    "H1": {
+      "criterion": "PDIA-H1 命中率分母披露",
+      "verdict": "INSUFFICIENT",
+      "why": "四类任务中，只有 ADH 给到 `generated → 中间筛选 → assayed → hit` 的完整链条；GFP / PETase / H 蛋白在**可见一手材料**（摘要与图注）中缺少最早一级（提示数与生成总数）。按冻结判据，任一级缺失且 SI 尚未核对 ⇒ 只能 `INSUFFICIENT`。",
+      "kill_trigger_checked": "KILL 条件是「用命中率直接表述模型能力」。摘要的写法是 「experimentally observed the intended function in each case」（命中率事实）与「increased product titre by 1.7-fold」（效应量）**分开表述**，未触发 KILL。",
+      "funnel": {
+        "GFP": {
+          "N_prompt": null,
+          "N_generated": null,
+          "N_screened": 29,
+          "N_assayed": 29,
+          "N_hit": 1,
+          "source_quote": "the selection of 29 candidates for experimental validation",
+          "missing_levels": [
+            "N_prompt",
+            "N_generated"
+          ]
+        },
+        "PETase": {
+          "N_prompt": null,
+          "N_generated": null,
+          "N_screened": 94,
+          "N_assayed": 94,
+          "N_hit": 1,
+          "source_quote": "yielding 2,416 sequences. The top 94 candidates ... a single standout variant, pinalPETase36",
+          "missing_levels": [
+            "N_prompt",
+            "N_generated"
+          ],
+          "intermediate": 2416
+        },
+        "ADH": {
+          "N_prompt": null,
+          "N_generated": 2500,
+          "N_screened": 8,
+          "N_assayed": 8,
+          "N_hit": 5,
+          "source_quote": "From an initial library of 2,500 generated sequences, 1,639 candidates passing the feasibility filters ... 1,000 sequences were randomly retained ... eight diverse candidates ... five successfully validated",
+          "missing_levels": [
+            "N_prompt"
+          ],
+          "intermediates": [
+            1639,
+            1000
+          ]
+        },
+        "H_protein": {
+          "N_prompt": null,
+          "N_generated": null,
+          "N_screened": 20,
+          "N_assayed": 14,
+          "N_hit": 5,
+          "source_quote": "20 highly ranked candidates ... Initial activity screening of 14 soluble Pinal-designed H-proteins ... identifying five sequences with experimentally confirmed activity",
+          "missing_levels": [
+            "N_prompt",
+            "N_generated"
+          ]
+        }
+      }
+    },
+    "H2": {
+      "criterion": "PDIA-H2 文本配对循环监督",
+      "verdict": "INSUFFICIENT",
+      "permanent": true,
+      "why": "作者原文：「these full-scale training resources were provided only under confidential access for editorial and peer review assessment … will not be publicly released in full」。标注生成模型与评测器（ProTrek）的来源关系无法由第三方核验 ⇒ 按判据只能 `INSUFFICIENT`，**永久不得输出 KILL**。",
+      "note": "ProTrek 在参考文献中被引用（Truong & Bepler 2025），说明它是**外部**模型而非作者自研评测器；这降低了「既造标签又当考官」的严重度，但不构成 PASS（PASS 需要独立评价通道且分开报告）。"
+    },
+    "H3": {
+      "criterion": "PDIA-H3 结构新颖性判据可复算性",
+      "verdict": "INSUFFICIENT",
+      "why": "三要素**齐备且参照库公开**：UniRef100（序列相似性分析）、阈值 <60% sequence identity to known homologs、结构置信 ESMFold pLDDT > 80 / PAE < 7，3Di token 由 Foldseek 编码。但 PASS 还要求「第三方能实际复算出 novel 子集占比」，而这需要设计序列清单（在 SI 中，正在获取）。故本轮记 `INSUFFICIENT` 而非 `PASS`。",
+      "elements": {
+        "reference_db": "UniRef100 (public)",
+        "threshold": "<60% sequence identity",
+        "structure_filters": "ESMFold pLDDT > 80, PAE < 7",
+        "structural_encoding": "Foldseek 3Di tokens"
+      },
+      "blocker": "designed-sequence list (SI)"
+    },
+    "H4": {
+      "criterion": "PDIA-H4 匹配零与检索基线",
+      "verdict": "not_tested",
+      "why": "可见一手材料中未出现「打乱/随机序列对照」或「同提示检索天然近邻对照」。按判据明确规定：作者没做对照时**只记 `not_tested`，不得判负**——「没做对照」是信息缺口，不是反证。",
+      "searched_terms": [
+        "shuffled",
+        "random sequence",
+        "scrambled",
+        "retrieval baseline",
+        "nearest neighbor"
+      ]
+    },
+    "H5": {
+      "criterion": "PDIA-H5 机制性反证存在性",
+      "verdict": "not_tested",
+      "why": "校方报道提到「改变发色团形成所需关键残基后荧光消失」，但在可见一手材料中未出现该实验（`chromophore` 仅见于参考文献标题，图注里给的是光谱与多聚体/MSA 比较）。因此该反证目前属 `secondary_only`，不得据此判 PASS，也不得据此判负。",
+      "what_primary_does_show": "pinalGFP 与 avGFP 的激发/发射光谱（λ_ex 460 nm / λ_em 510 nm）比较、尺寸排阻洗脱体积反映的寡聚状态差异、pinalGFP 相对 avGFP 与 esmGFP-b8 的序列差异"
+    }
+  },
+  "overall": {
+    "any_kill": false,
+    "any_pass": false,
+    "consequence": "按 §2 的裁决规则：出现 INSUFFICIENT ⇒ **维持当前等级且不得上调**。registry 中 `RP-PINAL-2026` 保持 `machine_checked`，`kind` 保持 `reference_positive`（一手数字本身已核验，只是判据未走完）。",
+    "explicit_non_conclusion": "本轮**没有**得出「宣称不成立」的任何结论；五个判据里三个是数据可得性问题、两个是「未测」。"
+  },
+  "next": [
+    "SI 到手后重跑 H1（补 N_generated / N_prompt）与 H3（用设计序列清单实算 novel 占比）",
+    "在 SI/正文中检索 H4 的对照是否存在",
+    "核对 H5 的发色团残基实验是否在正文/SI 报告；若是，判 PASS，若仅见于校方报道，永久 secondary_only",
+    "读公开的审稿报告，看评测口径（ProTrek > 15 阈值依据等）有无争议"
+  ]
+}
