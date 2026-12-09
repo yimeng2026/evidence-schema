@@ -1,0 +1,96 @@
+{
+  "run": "PDIA run 2",
+  "date": "2026-12-09",
+  "materials": "41586_2026_11205_MOESM1_ESM.pdf (36 pages, 108,199 extracted chars), downloaded 2026-12-09, size verified 27,961,371 bytes",
+  "criteria_file": "docs/34-pdia-preregistration.md (frozen; unchanged by this run)",
+  "verdicts": {
+    "H1": "INSUFFICIENT",
+    "H2": "PASS",
+    "H3": "PASS",
+    "H4": "not_tested",
+    "H5": "not_tested"
+  },
+  "detail": {
+    "H1": {
+      "verdict": "INSUFFICIENT",
+      "why": "漏斗比 run 1 完整得多，但**最前一级 N_prompt 在 SI 全文检索中仍不存在**（`per prompt`、`K = 50` 均 0 命中），故按冻结判据仍只能 INSUFFICIENT。**没有因为数据变多就放宽判据。**",
+      "funnel_now": {
+        "GFP_autonomous": {
+          "screened": 29,
+          "hit": 1
+        },
+        "GFP_grafted": {
+          "generated_pool": 1000,
+          "selected": 15,
+          "soluble": 11,
+          "active": 1,
+          "note": "pinalGFP-g，TYG 为人工嫁接"
+        },
+        "PETase": {
+          "filtered": 2416,
+          "top": 94,
+          "active": 1
+        },
+        "ADH": {
+          "generated": 2500,
+          "feasibility": 1639,
+          "randomly_retained": 1000,
+          "tested": 8,
+          "validated": 5
+        },
+        "H_protein_main": {
+          "ranked": 20,
+          "soluble": 14,
+          "active": 5
+        },
+        "H_protein_second_assay": {
+          "synthesized": 98,
+          "soluble": 86,
+          "measurable_glycine": 49,
+          "outperforming_native": "over 20"
+        },
+        "diversity_pool": "n = 2,500 generated proteins per method"
+      },
+      "replication_disclosed": "mean ± s.d. (n = 3 independent reactions)（GFP 定量荧光，p14）；three biological replicates（可溶表达，p13）"
+    },
+    "H2": {
+      "verdict": "PASS",
+      "flags": [
+        "metric_entangled"
+      ],
+      "why": "判据要求「存在独立于合成标注的评价通道，且分开报告」——**满足**：功能由湿实验直接验证，与计算基准（Fig.2 / Supp. Fig.3）分开呈现。因此判 PASS。但 SI p6 明确写道训练数据的多样性主要来自 **ProTrek-based retrieval**，而「text-protein alignment」这一子指标又用 **ProTrek score** 计算 ⇒ **同一工具既参与构造训练分布、又充当评分器**，故必须带 `metric_entangled` 旗标：「功能匹配度优于基线」这句话属**指标内部**证据，不能当作独立证据使用。",
+      "verbatim": "LLM-based rewriting ... The major source of ... diversity in the synthetic corpus comes from ProTrek-based retrieval"
+    },
+    "H3": {
+      "verdict": "PASS",
+      "why": "三要素齐备且**给出可直接复算的命令与阈值**：`mmseqs easy-search input.fasta uniref100 result.m8 tmp --gpu 1`，sequence-novel 阈值 identity < 0.3；`foldseek easy-search input_dir pdb ... --tmscore-threshold 0.0`，structural-novel 阈值 query-normalized TM-score < 0.5；并且 Supplementary Table 6 逐个列出已验证活性设计对 Swiss-Prot / UniRef100 的同一性。",
+      "anti_inflation": "分析前先做质量过滤（pLDDT > 70 且 ProTrek > 10），作者明确说明这是为了「not artificially inflated by poorly folded or functionally irrelevant sequences」",
+      "correction": "run 1 里我把「< 60% identity」当作新颖性阈值——那其实是**候选筛选的发散度门槛**（H 蛋白/GFP 筛选）；新颖性定义是 **< 30% identity vs UniRef100**。两个阈值角色不同。"
+    },
+    "H4": {
+      "verdict": "not_tested",
+      "why": "SI 全文检索 `shuffled / scrambled / random sequence` 均 0 命中 ⇒ 无匹配零对照；有 `baseline` 但那是**竞品模型 ProDVa**，不是随机/检索零。按冻结判据：作者没做对照时只记 not_tested，**不判负**。",
+      "authors_own_disclosure": "ProDVa 比本工作晚约九个月，作者主动说明纳入理由（informative recent baseline）",
+      "note": "ProDVa 本身是「动态检索蛋白片段」的模型，因此它同时是**检索基线的替身**——与生成式方法对照，这一点在后续审计中值得单独一条判据。"
+    },
+    "H5": {
+      "verdict": "not_tested",
+      "why": "一手 SI 中**不存在**发色团残基突变导致荧光消失的实验（`loss of fluorescence` / `no fluorescence` / `without the TYG` 全 0 命中）。存在的是**反向的机制操作**：把 TYG 模体用 PyMOL **人工嫁接**进 Pinal 生成的 β-barrel 支架后获得荧光（pinalGFP-g），作者自己写明这是「complementing the autonomous design」。",
+      "consequence_for_registry": "我把「机制性反证」列为该工作证据结构的一条优点，**那是从校方报道继承的，一手材料不支持** —— 已降级。",
+      "new_finding": "最亮眼的 GFP 结果（11/15 可溶、达 esmGFP 50% 强度）来自**人工嫁接路线**，而纯自主设计路线是 29 选 1。作者对此完全透明，但引用方（含我们）不能把嫁接结果说成纯模型能力。"
+    }
+  },
+  "overall": {
+    "any_kill": false,
+    "passes": [
+      "H2",
+      "H3"
+    ],
+    "consequence": "两条判据 PASS（H2 带 `metric_entangled` 旗标），三条未达判据但**均未判负**。按 §2：无 KILL ⇒ 不降级；但 H1/H4/H5 仍是数据缺口，因此 registry 等级维持 `machine_checked`，不上调。"
+  },
+  "next": [
+    "H1：向作者/仓库确认每提示生成数（N_prompt）",
+    "H3：用 Table 6 的同一性数值做一次独立核对（可下载 UniRef100 子集实跑 mmseqs）",
+    "新增判据草案：把「人工嫁接/人工干预成分在成功案例中的占比」列为 H6（本次暴露的空白）"
+  ]
+}
