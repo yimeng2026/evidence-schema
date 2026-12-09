@@ -67,3 +67,8 @@
  "above_their_30pct_novelty_threshold": 34
 }
 ```
+
+
+## 复算补记（同日）
+剩余 3 条（`pinalH-R2-30 / -43 / -45`）在重试时 EBI 服务不可达（连续 ConnectTimeout），
+**未强行用旧结果或估算补齐**，因此最终数字保持 **n=34 / 37**，3 条记为未完成。
