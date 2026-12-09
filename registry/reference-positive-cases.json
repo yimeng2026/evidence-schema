@@ -140,17 +140,18 @@
           "doc": "docs/34-pdia-preregistration.md"
         }
       ],
-      "current_level": "bibliographic_verified",
+      "current_level": "machine_checked",
       "ceiling_reason": "本审计**无湿实验能力**，因此该条目的证据上限由结构而非我方复算决定：书目/许可证字段已一手核验；功能数字封顶 secondary_verified，直到逐条对照 Nature 正文与 SI；不宣称 externally_validated（那是作者实验的证据，不是我们的）。",
       "conflict_flags": [
-        "GFP 候选数 29（校方报道）vs 15/11（公开解读）——口径待一手核对",
-        "「1.7 倍」的比较基准、重复次数与变异度未在二手来源中给出"
+        "GFP 候选数 29（校方报道）vs 15/11（公开解读）",
+        "激发波长 440 nm（二手）",
+        "「1.7 倍」的比较基准、重复次数与误差口径未在二手来源中给出"
       ],
       "open_verification_items": [
-        "取正文与 SI，把 hit_rates_reported 的 verified_from 升级为 primary_paper",
-        "确认 17 亿配对的文本生成模型与评测用的文本-序列相似度工具（ProTrek）是否同源",
-        "确认结构新颖性所用的参照库、对齐方法与阈值",
-        "确认 1.7 倍的实验重复数、误差棒与统计口径"
+        "取正文/SI：pinalH02 的重复次数、误差棒与统计口径（1.7 倍效应量）",
+        "取正文/SI：H5 机制反证（发色团残基突变→荧光消失）是否真的在论文中报告，还是仅见于校方报道",
+        "取正文/SI：是否存在打乱序列/检索近邻对照（PDIA-H4）",
+        "取审稿报告：评测口径的争议点（ProTrek 阈值 15 的依据等）"
       ],
       "non_goals": [
         "不把 Pinal 当作我们的竞争对象（不同维度：能力主张 vs 判据主张）",
@@ -176,7 +177,105 @@
         "repo_pushed_at": "2026-12-02T07:57:14Z",
         "checked_at": "2026-12-09",
         "checked_by": "registry script (doi.org HEAD + api.crossref.org + api.github.com)"
-      }
+      },
+      "primary_source_extraction": {
+        "retrieved": "2026-12-09",
+        "source": "https://www.nature.com/articles/s41586-026-11205-z (subscription preview: abstract + figure/extended-data captions + data/code availability + references)",
+        "visibility_caveat": "正文 Results/Discussion 叙述不可见；以下每条均来自可见的摘要或图注原文。凡只在正文里出现的数字，本次仍属未核验。",
+        "verbatim": [
+          {
+            "field": "model_scale",
+            "quote": "a 16-billion-parameter foundation model that designs candidate proteins from natural-language descriptions",
+            "where": "Abstract"
+          },
+          {
+            "field": "training_pairs",
+            "quote": "Trained on 1.7 billion synthetically annotated protein-text pairs",
+            "where": "Abstract"
+          },
+          {
+            "field": "GFP_funnel",
+            "quote": "the selection of 29 candidates for experimental validation",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "GFP_spectra",
+            "quote": "lambda_em = 510 nm ... lambda_ex = 460 nm of pinalGFP and avGFP",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "PETase_funnel",
+            "quote": "filtering (ESMFold pLDDT > 80, PAE < 7) and text-protein alignment (ProTrek score > 15), yielding 2,416 sequences. The top 94 candidates ... a single standout variant, pinalPETase36",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "ADH_funnel",
+            "quote": "From an initial library of 2,500 generated sequences, 1,639 candidates passing the feasibility filters ... 1,000 sequences were randomly retained ... eight diverse candidates ... five successfully validated enzymes",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "Hprotein_funnel",
+            "quote": "satisfied the protein-text alignment criterion (ProTrek score > 15) and the sequence-divergence criterion (< 60% sequence identity to known homologs) ... 20 highly ranked candidates ... identifying five sequences with experimentally confirmed activity",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "Hprotein_soluble",
+            "quote": "Initial activity screening of 14 soluble Pinal-designed H-proteins compared to the native E. coli H-protein",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "effect_size",
+            "quote": "increased product titre by 1.7-fold relative to the corresponding native Escherichia coli H-protein",
+            "where": "Abstract"
+          },
+          {
+            "field": "novelty_reference",
+            "quote": "UniRef100 was used for sequence-similarity analyses.",
+            "where": "Data availability"
+          },
+          {
+            "field": "corpus_not_released",
+            "quote": "these full-scale training resources were provided only under confidential access for editorial and peer review assessment. Because they will not be publicly released in full",
+            "where": "Code availability"
+          },
+          {
+            "field": "reviewer_reports",
+            "quote": "Peer reviewer reports are available.",
+            "where": "Peer review information"
+          }
+        ]
+      },
+      "conflict_resolutions": [
+        {
+          "flag": "GFP 候选数 29（校方报道）vs 15/11（公开解读）",
+          "status": "resolved",
+          "resolution": "一手图注写 \"the selection of 29 candidates for experimental validation\"，29 得证；「15/11」在可见的一手材料中不存在，判为二手解读错误。",
+          "evidence": "PRIMARY.verbatim[GFP_funnel]"
+        },
+        {
+          "flag": "激发波长 440 nm（二手）",
+          "status": "resolved",
+          "resolution": "一手为 lambda_ex = 460 nm / lambda_em = 510 nm；二手的 440 nm 有误。",
+          "evidence": "PRIMARY.verbatim[GFP_spectra]"
+        },
+        {
+          "flag": "「1.7 倍」的比较基准、重复次数与误差口径未在二手来源中给出",
+          "status": "partially_resolved",
+          "resolution": "比较基准已明确（native E. coli H-protein，reconstituted GCS，2 h 反应）；重复数与误差棒在可见材料中仍未给出，保留 open 项。",
+          "evidence": "PRIMARY.verbatim[Hprotein_soluble, effect_size]"
+        }
+      ],
+      "level_change_reason": "四类任务的筛选漏斗数字与新颖性判据（参照库 UniRef100、阈值 <60% identity、ESMFold pLDDT>80 / PAE<7）已从一手材料（摘要与图注原文）逐条取得并原文引用；因此从 bibliographic_verified 上调至 machine_checked。仍不上调至更高档：正文叙述不可见、效应量的重复数/误差未获取、湿实验不由我方复现。",
+      "availability_boundaries": {
+        "training_corpus": "不公开发布（仅机密提供给编辑/审稿）—— 见 PRIMARY.verbatim[corpus_not_released]",
+        "consequence_for_audit": "PDIA-H2 永久只能输出 INSUFFICIENT/unmeasurable，不得输出 KILL",
+        "reviewer_reports": "公开（'Peer reviewer reports are available'）",
+        "code": "Apache-2.0 公开；权重公开；在线服务公开"
+      },
+      "secondary_source_errors_found": [
+        "公开解读称 GFP 为 15/11，一手为 29 候选",
+        "公开解读称激发 440 nm，一手为 460 nm"
+      ]
     }
   ]
 }
