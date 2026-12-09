@@ -1,0 +1,182 @@
+{
+  "$schema": "./schemas/reference-positive.schema.json",
+  "registry": "reference-positive-cases",
+  "purpose": "正面参照样本：本 registry 不只登记被质疑的断点（incompleteness-breakpoints.json），也登记**证据结构合格**的外部工作，作为「合格证据长什么样」的可核对锚点。SID 要求工具既能判过界、也能放行清白，否则它只是控诉清单。",
+  "source_repo": "TOE-SYLVA / RIA",
+  "audit_date": "2026-12-09",
+  "doctrine": "10.5281/zenodo.24777433 (TOE-SYLVA 旗舰)；RIA 总纲 10.5281/zenodo.24912321；SID v1.1c",
+  "verdicts": [
+    "reference_positive",
+    "reference_positive_pending_primary_check",
+    "withdrawn"
+  ],
+  "level_legend": {
+    "bibliographic_verified": "书目与许可证字段已用一手 API 核验",
+    "machine_checked": "数字取自作者自报并经本地重算",
+    "externally_validated": "有独立湿实验/前瞻盲对照"
+  },
+  "cases": [
+    {
+      "id": "RP-PINAL-2026",
+      "kind": "reference_positive",
+      "title": "Programmable design of functional proteins from natural language (Pinal)",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11205-z",
+      "publication_date": "2026-10-21",
+      "first_author": "Dai, F.",
+      "author_count": 33,
+      "groups": [
+        "西湖大学（原发杰、刘建明）",
+        "香港科技大学（广州）（卢泓远）",
+        "中国科学院深圳先进技术研究院（司同）"
+      ],
+      "license": "Apache-2.0",
+      "artifacts": {
+        "code": "https://github.com/westlake-repl/Denovo-Pinal",
+        "weights": "https://huggingface.co/westlake-repl/Pinal",
+        "web_service": "https://www.denovo-pinal.com/"
+      },
+      "claim_summary": "以自然语言功能描述为输入，经「文本→结构 token→序列」两阶段生成候选蛋白；四类功能任务（GFP / PETase / ADH / H 蛋白）均有湿实验验证的功能命中。",
+      "method_sketch": {
+        "stages": [
+          "T2struct：文本→Foldseek 结构 token",
+          "SaProt-T：结构 token + 文本→氨基酸序列"
+        ],
+        "params": "约 16B（T2struct-15.5B + SaProt 760M）",
+        "training_pairs": "约 17 亿「蛋白–文本」配对，覆盖约 1.35 亿条序列",
+        "pair_provenance": "文本描述由大模型自动标注生成（自 Swiss-Prot 扩至 TrEMBL/AFDB）"
+      },
+      "evidence_structure": [
+        {
+          "criterion": "正交功能类别（非单一指标刷分）",
+          "what_they_did": "四类任务分属荧光成像 / 塑料降解 / 生物催化 / 多酶体系协同",
+          "why_it_matters": "单一指标可被过拟合，跨类别命中难以同时伪造",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "机制性反证（negative control）",
+          "what_they_did": "改变发色团形成所需关键残基后，荧光信号随之消失",
+          "why_it_matters": "把「有信号」与「按该机制产生信号」区分开——这是我们 MCIA 反复要求却常拿不到的东西",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "报告筛选分母而非只报命中",
+          "what_they_did": "给出候选数与命中数（如 H 蛋白 20 测试→14 可溶→5 有活性）",
+          "why_it_matters": "命中率与模型能力是两件事；有分母才能算 PPV/基率",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "作者主动标注局限",
+          "what_they_did": "声明细粒度定量性质（如荧光波长）控制不佳，计算筛选不能替代湿实验",
+          "why_it_matters": "限定宣称边界正是 F1/F6 类过度宣称的反例",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "可复现入口开放",
+          "what_they_did": "代码 Apache-2.0、权重公开、在线服务、三行推理示例",
+          "why_it_matters": "第三方审计的前提是能独立取到输入与产物",
+          "verified_from": "primary_api",
+          "note": "许可证与仓库状态由 GitHub API 实测；DOI 与期刊由 doi.org/Crossref 实测"
+        }
+      ],
+      "hit_rates_reported": {
+        "note": "以下数字取自**二手官方来源**（港科大广州官方报道、公开解读），尚未逐条对照 Nature 正文与 SI。按本项目规矩，未经一手核对的数字不得进入结论。",
+        "GFP": {
+          "candidates_screened": 29,
+          "fluorescent_hits": 1,
+          "conflict": "另有公开解读写「15 选 11 可溶」，与 29→1 口径不一致，待一手核对"
+        },
+        "PETase": {
+          "named_design": "pinalPETase36",
+          "assays": [
+            "模型酯类底物水解",
+            "固体 PET",
+            "降解产物化学检测",
+            "SEM 表面刻蚀"
+          ]
+        },
+        "ADH": {
+          "active_hits": 5,
+          "subfamilies": 3,
+          "note": "提示中未限定亚家族或链长，检验同一需求下的不同分子解"
+        },
+        "H_protein": {
+          "tested": 20,
+          "soluble": 14,
+          "active_in_reconstituted_system": 5,
+          "best": "pinalH02，甘氨酸 11.1 mM = 天然大肠杆菌 H 蛋白的 1.7 倍",
+          "note": "作者注明来自初轮设计筛选、未经迭代优化"
+        }
+      },
+      "self_stated_limitations": [
+        "细粒度/定量化性质（如荧光发射波长）控制仍有限",
+        "计算筛选无法完全替代真实催化活性与反应性能测定",
+        "不代表每次生成的序列都一定有效"
+      ],
+      "audit_hooks": [
+        {
+          "id": "PDIA-H1",
+          "name": "命中率分母披露",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H2",
+          "name": "文本配对循环监督",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H3",
+          "name": "结构新颖性判据可复算性",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H4",
+          "name": "匹配零与检索基线",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H5",
+          "name": "机制性反证存在性",
+          "doc": "docs/34-pdia-preregistration.md"
+        }
+      ],
+      "current_level": "bibliographic_verified",
+      "ceiling_reason": "本审计**无湿实验能力**，因此该条目的证据上限由结构而非我方复算决定：书目/许可证字段已一手核验；功能数字封顶 secondary_verified，直到逐条对照 Nature 正文与 SI；不宣称 externally_validated（那是作者实验的证据，不是我们的）。",
+      "conflict_flags": [
+        "GFP 候选数 29（校方报道）vs 15/11（公开解读）——口径待一手核对",
+        "「1.7 倍」的比较基准、重复次数与变异度未在二手来源中给出"
+      ],
+      "open_verification_items": [
+        "取正文与 SI，把 hit_rates_reported 的 verified_from 升级为 primary_paper",
+        "确认 17 亿配对的文本生成模型与评测用的文本-序列相似度工具（ProTrek）是否同源",
+        "确认结构新颖性所用的参照库、对齐方法与阈值",
+        "确认 1.7 倍的实验重复数、误差棒与统计口径"
+      ],
+      "non_goals": [
+        "不把 Pinal 当作我们的竞争对象（不同维度：能力主张 vs 判据主张）",
+        "不复制其文字/图表；其概念插图由第三方用图像模型生成，亦不得复用",
+        "不复现其湿实验（无此能力，也不假装有）"
+      ],
+      "provenance": {
+        "doi_status": 200,
+        "doi_resolved": "https://www.nature.com/articles/s41586-026-11205-z",
+        "crossref_title": "Programmable design of functional proteins from natural language",
+        "crossref_container": "Nature",
+        "crossref_published": [
+          [
+            2026,
+            10,
+            21
+          ]
+        ],
+        "crossref_authors_n": 33,
+        "crossref_first_author": "Dai",
+        "repo_license_spdx": "Apache-2.0",
+        "repo_full_name": "westlake-repl/Denovo-Pinal",
+        "repo_pushed_at": "2026-12-02T07:57:14Z",
+        "checked_at": "2026-12-09",
+        "checked_by": "registry script (doi.org HEAD + api.crossref.org + api.github.com)"
+      }
+    }
+  ]
+}
