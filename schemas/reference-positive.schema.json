@@ -293,6 +293,10 @@
         },
         "supplementary_source": {
           "type": "string"
+        },
+        "h3_independent_recompute": {
+          "type": "object",
+          "description": "Our own recomputation of the reported sequence identities, with the tool substitution and the extraction self-check that gated it."
         }
       },
       "additionalProperties": false
