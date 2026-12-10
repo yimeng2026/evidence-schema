@@ -268,12 +268,12 @@ structure SuspicionCertificate where
 
 | 语料级事实 | 数值 | 测法 |
 |---|---|---|
-| `.lean` 文件总数（拆分前） | 142,037 | 递归枚举 |
+| `.lean` 文件总数 | **22,453**（3,173,765 行） | TOE-SYLVA @ `dfc8b037475d0487c2966b3afd03f0c473cb9f10`（tarball sha256 `ec75fd8d…424b23c`） 的 tarball 枚举 |
 | 其中含 `import Mathlib` | 138,843（**97.75%**） | 文本扫描 |
 | 不依赖 Mathlib 的独立文件 | 3,172，其中 **3,158 是空文件** | 扫描 + 分类 |
 | 含定理且非纯 Mathlib 依赖的文件 | **8**，**8/8 编译失败** | 真跑 lean/lake |
 | 配好 mathlib 缓存的 CI 真编译门 | **`RESULT pass=0 fail=7`**，`lake build` → `build failed` | GitHub Actions 实测 |
-| 语料标记总量 | 41,947 `sorry` / 223 `admit` / 263 axiom·opaque / 43 native_decide | 扫描 |
+| 语料标记总量 | 代码区 **571 `sorry` / 200 `admit` / 0 `axiom` / 0 `opaque` / 35 `native_decide`**（词级 5,749 / 223 / 0 / 0 / 43） | TOE-SYLVA @ `dfc8b037475d0487c2966b3afd03f0c473cb9f10`（tarball sha256 `ec75fd8d…424b23c`），剥注释与字符串后统计；**旧值 41,947 与 263 已撤回**（取自含 vendored Mathlib 的本地杂树），见 PR #55 |
 
 **关键不对称（F7 的教科书实例）**：同一仓库里旧的 `Core Sorry Audit` 与 `Lean Core Build (four targets)`
 两个作业**一直是绿的**——前者只做 grep 式 `sorry` 计数，后者只构建四个目标。
@@ -423,9 +423,9 @@ generated ──▶ executed ──▶ machine_checked ──▶ numerically_rep
 | **VEA**（变异效应审计，`sylva-vea`） | ProteinGym / ESM 类「预测变异效应」宣称 | **217 assays × 64 模型 = 13,888 对全量对账**：mean\|Δ\| = **0.000251**，max 0.000500，**100% < 1e-3**（我重算与其自报一致），覆盖 64/95 模型；ClinVar **7.75M** 单基因分类 SNV，错义 π = **0.332**，VUS **90.8%**；PPV 随基率崩塌（π=1–2% 时 0.055–0.105） | 数值层面 **machine_checked**；「临床可用」层面 **F8 + F5′**（可用性由基率决定，不由模型决定）→ **Under Suspicion** |
 | **SVA**（剪接变异审计，`sylva-sva`） | SpliceAI 类「剪接致病性」宣称 | GENCODE v44 **527,765** 剪接位点 × ClinVar **1,104,528** 内含子 SNV；π：canonical **0.9936** / proximal 0.0232 / deep 0.0041；±2 位点 **91.13% [0.9095, 0.9131]** 为致病；GT/AG 自检 **149/150 = 0.9933**；CI-SpliceAI 集（1,316）SpliceAI−B1 **Δ = +0.182**；SPiP（**99,616**，π = 0.0193）**仅位置基线 AUC 0.9712 > SpliceAI 0.9520** | **F8 直接命中**：在真实基率下，深度学习模型输给一个位置特征。该敏感性已作为 `qualifier` 回落写进每条记录 |
 | **VCIA**（虚拟细胞审计，`flora-vcell-audit`） | CellGemma 等「理解基因扰动」宣称 | 32/32 点估计优于 mean-shift（24/32 稳健）；19 对手 19/19、方法族 13/19（Table A.9 12/12 列校验）。**G1 基因特异性三轮改判**：n=6 PASS（**已撤回**，有利子集）→ n=20 KILL(null)（**已限定**：85% 靶点被截断废掉）→ **G1b n=14 终判 `INSUFFICIENT`**（正确 ρ = **0.43**；内核自报 1.00 源于 F7 判据缺陷） | G1 维度记为 **`unmeasurable_with_generation_readout`**：**既不成立也未被证伪**。这是 SID 迄今最干净的 F7 案例——它**先骗过我，再骗过逐位吻合的复核脚本** |
-| **编译基线**（`sylva-compile-baseline`） | 「形式化已被机器验证」宣称 | 见 §6.1：真编译门 **pass=0 fail=7**，而旧 grep 式作业全绿；语料 142,037 文件 | **F7**：绿色 CI ≠ 被编译验证。真门已入 CI |
+| **编译基线**（`sylva-compile-baseline`） | 「形式化已被机器验证」宣称 | 见 §6.1：真编译门 **pass=0 fail=7**，而旧 grep 式作业全绿；语料 22,453 文件 | **F7**：绿色 CI ≠ 被编译验证。真门已入 CI |
 
-**四条的共同形状**：把宣称换成**可数的分母**（13,888 对 / 527,765 位点 / 1,104,528 变异 / 142,037 文件 / 14–20 靶点对）之后，
+**四条的共同形状**：把宣称换成**可数的分母**（13,888 对 / 527,765 位点 / 1,104,528 变异 / 22,453 文件 / 14–20 靶点对）之后，
 结论要么**缩水成平凡基线**（SVA 的位置特征、VEA 的基率决定 PPV），要么**暴露仪器失明**（VCIA 截断、TOE 绿 CI）。
 **这就是 F8 与 F7 的联合作用，也是 v1.1 把它们写成正式失败模式的原因。**
 
