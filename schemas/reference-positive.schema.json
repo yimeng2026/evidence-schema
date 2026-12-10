@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reference-positive-cases",
+  "description": "证据结构合格的外部工作登记表。与 incompleteness-breakpoints.json 相对：后者登记被质疑的断点，本表登记可放行的清白样本。SID 要求审计工具既能判过界也能放行清白。",
+  "type": "object",
+  "required": [
+    "registry",
+    "audit_date",
+    "doctrine",
+    "cases"
+  ],
+  "properties": {
+    "registry": {
+      "type": "string"
+    },
+    "source_repo": {
+      "type": "string"
+    },
+    "audit_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "doctrine": {
+      "type": "string"
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "level_legend": {
+      "type": "object"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "doi",
+        "current_level",
+        "evidence_structure",
+        "conflict_flags",
+        "open_verification_items",
+        "non_goals",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^RP-[A-Za-z0-9_-]+$"
+        },
+        "kind": {
+          "enum": [
+            "reference_positive",
+            "reference_positive_pending_primary_check",
+            "withdrawn"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^\\d{2}\\.\\d{4,9}/\\S+$",
+          "description": "DOI as `narnn/suffix`; the suffix need not contain a dot (e.g. Nature DOIs look like 10.1038/s41586-026-11205-z). An earlier draft required a dot in the suffix and rejected our own record."
+        },
+        "publication_date": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "object"
+        },
+        "method_sketch": {
+          "type": "object"
+        },
+        "claim_summary": {
+          "type": "string"
+        },
+        "evidence_structure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "criterion",
+              "what_they_did",
+              "why_it_matters",
+              "verified_from"
+            ],
+            "properties": {
+              "criterion": {
+                "type": "string"
+              },
+              "what_they_did": {
+                "type": "string"
+              },
+              "why_it_matters": {
+                "type": "string"
+              },
+              "verified_from": {
+                "enum": [
+                  "primary_api",
+                  "primary_paper",
+                  "secondary_official",
+                  "press",
+                  "secondary_only"
+                ],
+                "description": "secondary_only = the claim appears only in secondary descriptions and could NOT be located in the primary source (distinct from secondary_official, which is an official-but-secondary description that the primary corroborates)."
+              }
+            }
+          }
+        },
+        "hit_rates_reported": {
+          "type": "object"
+        },
+        "self_stated_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audit_hooks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "doc"
+            ]
+          }
+        },
+        "current_level": {
+          "type": "string"
+        },
+        "ceiling_reason": {
+          "type": "string"
+        },
+        "conflict_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_verification_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "primary_source_extraction": {
+          "type": "object",
+          "description": "Verbatim quotes taken from the primary source, each with the field it evidences and where it was found (abstract / figure caption / availability statement).",
+          "required": [
+            "retrieved",
+            "source",
+            "visibility_caveat",
+            "verbatim"
+          ],
+          "properties": {
+            "retrieved": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "visibility_caveat": {
+              "type": "string"
+            },
+            "verbatim": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "quote",
+                  "where"
+                ],
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "where": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "conflict_resolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "flag",
+              "status",
+              "resolution",
+              "evidence"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "resolved",
+                  "partially_resolved",
+                  "unresolved"
+                ]
+              },
+              "resolution": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "availability_boundaries": {
+          "type": "object"
+        },
+        "level_change_reason": {
+          "type": "string"
+        },
+        "secondary_source_errors_found": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "first_author": {
+          "type": "string"
+        },
+        "author_count": {
+          "type": "integer"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retracted_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim",
+              "status",
+              "reason",
+              "evidence",
+              "corrected_at"
+            ]
+          }
+        },
+        "autonomy_caveat": {
+          "type": "object"
+        },
+        "novelty_definition": {
+          "type": "object"
+        },
+        "pdia_run2": {
+          "type": "object"
+        },
+        "supplementary_source": {
+          "type": "string"
+        },
+        "h3_independent_recompute": {
+          "type": "object",
+          "description": "Our own recomputation of the reported sequence identities, with the tool substitution and the extraction self-check that gated it."
+        },
+        "self_verified_counts": {
+          "type": "object"
+        },
+        "ci_status": {
+          "type": "object"
+        },
+        "audit_infrastructure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assurance_layer_mapping": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

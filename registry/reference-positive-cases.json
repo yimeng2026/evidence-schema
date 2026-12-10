@@ -1,0 +1,524 @@
+{
+  "$schema": "./schemas/reference-positive.schema.json",
+  "registry": "reference-positive-cases",
+  "purpose": "正面参照样本：本 registry 不只登记被质疑的断点（incompleteness-breakpoints.json），也登记**证据结构合格**的外部工作，作为「合格证据长什么样」的可核对锚点。SID 要求工具既能判过界、也能放行清白，否则它只是控诉清单。",
+  "source_repo": "TOE-SYLVA / RIA",
+  "audit_date": "2026-12-10",
+  "doctrine": "10.5281/zenodo.24777433 (TOE-SYLVA 旗舰)；RIA 总纲 10.5281/zenodo.24912321；SID v1.1c",
+  "verdicts": [
+    "reference_positive",
+    "reference_positive_pending_primary_check",
+    "withdrawn"
+  ],
+  "level_legend": {
+    "bibliographic_verified": "书目与许可证字段已用一手 API 核验",
+    "machine_checked": "数字取自作者自报并经本地重算",
+    "externally_validated": "有独立湿实验/前瞻盲对照"
+  },
+  "cases": [
+    {
+      "id": "RP-PINAL-2026",
+      "kind": "reference_positive",
+      "title": "Programmable design of functional proteins from natural language (Pinal)",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11205-z",
+      "publication_date": "2026-10-21",
+      "first_author": "Dai, F.",
+      "author_count": 33,
+      "groups": [
+        "西湖大学（原发杰、刘建明）",
+        "香港科技大学（广州）（卢泓远）",
+        "中国科学院深圳先进技术研究院（司同）"
+      ],
+      "license": "Apache-2.0",
+      "artifacts": {
+        "code": "https://github.com/westlake-repl/Denovo-Pinal",
+        "weights": "https://huggingface.co/westlake-repl/Pinal",
+        "web_service": "https://www.denovo-pinal.com/"
+      },
+      "claim_summary": "以自然语言功能描述为输入，经「文本→结构 token→序列」两阶段生成候选蛋白；四类功能任务（GFP / PETase / ADH / H 蛋白）均有湿实验验证的功能命中。",
+      "method_sketch": {
+        "stages": [
+          "T2struct：文本→Foldseek 结构 token",
+          "SaProt-T：结构 token + 文本→氨基酸序列"
+        ],
+        "params": "约 16B（T2struct-15.5B + SaProt 760M）",
+        "training_pairs": "约 17 亿「蛋白–文本」配对，覆盖约 1.35 亿条序列",
+        "pair_provenance": "文本描述由大模型自动标注生成（自 Swiss-Prot 扩至 TrEMBL/AFDB）"
+      },
+      "evidence_structure": [
+        {
+          "criterion": "正交功能类别（非单一指标刷分）",
+          "what_they_did": "四类任务分属荧光成像 / 塑料降解 / 生物催化 / 多酶体系协同",
+          "why_it_matters": "单一指标可被过拟合，跨类别命中难以同时伪造",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "机制性反证（negative control）",
+          "what_they_did": "【一手不支持，已降级】校方报道称「改变发色团关键残基后荧光消失」；SI 全文检索 loss of fluorescence / no fluorescence / without the TYG 均 0 命中。一手给出的是反向操作：TYG 模体经 PyMOL 人工嫁接后 pinalGFP-g 才发光。",
+          "why_it_matters": "把「有信号」与「按该机制产生信号」区分开——这是我们 MCIA 反复要求却常拿不到的东西",
+          "verified_from": "secondary_only",
+          "note": "第三次栽在「拿二手解读当一手证据」，见 retracted_claims 与 PDIA run 2"
+        },
+        {
+          "criterion": "报告筛选分母而非只报命中",
+          "what_they_did": "给出候选数与命中数（如 H 蛋白 20 测试→14 可溶→5 有活性）",
+          "why_it_matters": "命中率与模型能力是两件事；有分母才能算 PPV/基率",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "作者主动标注局限",
+          "what_they_did": "声明细粒度定量性质（如荧光波长）控制不佳，计算筛选不能替代湿实验",
+          "why_it_matters": "限定宣称边界正是 F1/F6 类过度宣称的反例",
+          "verified_from": "secondary_official"
+        },
+        {
+          "criterion": "可复现入口开放",
+          "what_they_did": "代码 Apache-2.0、权重公开、在线服务、三行推理示例",
+          "why_it_matters": "第三方审计的前提是能独立取到输入与产物",
+          "verified_from": "primary_api",
+          "note": "许可证与仓库状态由 GitHub API 实测；DOI 与期刊由 doi.org/Crossref 实测"
+        }
+      ],
+      "hit_rates_reported": {
+        "note": "以下数字取自**二手官方来源**（港科大广州官方报道、公开解读），尚未逐条对照 Nature 正文与 SI。按本项目规矩，未经一手核对的数字不得进入结论。",
+        "GFP": {
+          "candidates_screened": 29,
+          "fluorescent_hits": 1,
+          "conflict": "另有公开解读写「15 选 11 可溶」，与 29→1 口径不一致，待一手核对"
+        },
+        "PETase": {
+          "named_design": "pinalPETase36",
+          "assays": [
+            "模型酯类底物水解",
+            "固体 PET",
+            "降解产物化学检测",
+            "SEM 表面刻蚀"
+          ]
+        },
+        "ADH": {
+          "active_hits": 5,
+          "subfamilies": 3,
+          "note": "提示中未限定亚家族或链长，检验同一需求下的不同分子解"
+        },
+        "H_protein": {
+          "tested": 20,
+          "soluble": 14,
+          "active_in_reconstituted_system": 5,
+          "best": "pinalH02，甘氨酸 11.1 mM = 天然大肠杆菌 H 蛋白的 1.7 倍",
+          "note": "作者注明来自初轮设计筛选、未经迭代优化"
+        }
+      },
+      "self_stated_limitations": [
+        "细粒度/定量化性质（如荧光发射波长）控制仍有限",
+        "计算筛选无法完全替代真实催化活性与反应性能测定",
+        "不代表每次生成的序列都一定有效"
+      ],
+      "audit_hooks": [
+        {
+          "id": "PDIA-H1",
+          "name": "命中率分母披露",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H2",
+          "name": "文本配对循环监督",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H3",
+          "name": "结构新颖性判据可复算性",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H4",
+          "name": "匹配零与检索基线",
+          "doc": "docs/34-pdia-preregistration.md"
+        },
+        {
+          "id": "PDIA-H5",
+          "name": "机制性反证存在性",
+          "doc": "docs/34-pdia-preregistration.md"
+        }
+      ],
+      "current_level": "machine_checked",
+      "ceiling_reason": "本审计**无湿实验能力**，因此该条目的证据上限由结构而非我方复算决定：书目/许可证字段已一手核验；功能数字封顶 secondary_verified，直到逐条对照 Nature 正文与 SI；不宣称 externally_validated（那是作者实验的证据，不是我们的）。",
+      "conflict_flags": [
+        "GFP 候选数 29（校方报道）vs 15/11（公开解读）",
+        "激发波长 440 nm（二手）",
+        "「1.7 倍」的比较基准、重复次数与误差口径未在二手来源中给出"
+      ],
+      "open_verification_items": [
+        "H1：每提示生成数（N_prompt）在 SI 中不存在，需作者/仓库确认",
+        "H3：用 Table 6 的同一性数值做独立复算（下载 UniRef100 子集实跑 mmseqs）",
+        "H4：确认是否存在未发表的随机序列对照"
+      ],
+      "non_goals": [
+        "不把 Pinal 当作我们的竞争对象（不同维度：能力主张 vs 判据主张）",
+        "不复制其文字/图表；其概念插图由第三方用图像模型生成，亦不得复用",
+        "不复现其湿实验（无此能力，也不假装有）"
+      ],
+      "provenance": {
+        "doi_status": 200,
+        "doi_resolved": "https://www.nature.com/articles/s41586-026-11205-z",
+        "crossref_title": "Programmable design of functional proteins from natural language",
+        "crossref_container": "Nature",
+        "crossref_published": [
+          [
+            2026,
+            10,
+            21
+          ]
+        ],
+        "crossref_authors_n": 33,
+        "crossref_first_author": "Dai",
+        "repo_license_spdx": "Apache-2.0",
+        "repo_full_name": "westlake-repl/Denovo-Pinal",
+        "repo_pushed_at": "2026-12-02T07:57:14Z",
+        "checked_at": "2026-12-09",
+        "checked_by": "registry script (doi.org HEAD + api.crossref.org + api.github.com)"
+      },
+      "primary_source_extraction": {
+        "retrieved": "2026-12-09",
+        "source": "https://www.nature.com/articles/s41586-026-11205-z (subscription preview: abstract + figure/extended-data captions + data/code availability + references)",
+        "visibility_caveat": "正文 Results/Discussion 叙述不可见；以下每条均来自可见的摘要或图注原文。凡只在正文里出现的数字，本次仍属未核验。",
+        "verbatim": [
+          {
+            "field": "model_scale",
+            "quote": "a 16-billion-parameter foundation model that designs candidate proteins from natural-language descriptions",
+            "where": "Abstract"
+          },
+          {
+            "field": "training_pairs",
+            "quote": "Trained on 1.7 billion synthetically annotated protein-text pairs",
+            "where": "Abstract"
+          },
+          {
+            "field": "GFP_funnel",
+            "quote": "the selection of 29 candidates for experimental validation",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "GFP_spectra",
+            "quote": "lambda_em = 510 nm ... lambda_ex = 460 nm of pinalGFP and avGFP",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "PETase_funnel",
+            "quote": "filtering (ESMFold pLDDT > 80, PAE < 7) and text-protein alignment (ProTrek score > 15), yielding 2,416 sequences. The top 94 candidates ... a single standout variant, pinalPETase36",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "ADH_funnel",
+            "quote": "From an initial library of 2,500 generated sequences, 1,639 candidates passing the feasibility filters ... 1,000 sequences were randomly retained ... eight diverse candidates ... five successfully validated enzymes",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "Hprotein_funnel",
+            "quote": "satisfied the protein-text alignment criterion (ProTrek score > 15) and the sequence-divergence criterion (< 60% sequence identity to known homologs) ... 20 highly ranked candidates ... identifying five sequences with experimentally confirmed activity",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "Hprotein_soluble",
+            "quote": "Initial activity screening of 14 soluble Pinal-designed H-proteins compared to the native E. coli H-protein",
+            "where": "Extended data caption"
+          },
+          {
+            "field": "effect_size",
+            "quote": "increased product titre by 1.7-fold relative to the corresponding native Escherichia coli H-protein",
+            "where": "Abstract"
+          },
+          {
+            "field": "novelty_reference",
+            "quote": "UniRef100 was used for sequence-similarity analyses.",
+            "where": "Data availability"
+          },
+          {
+            "field": "corpus_not_released",
+            "quote": "these full-scale training resources were provided only under confidential access for editorial and peer review assessment. Because they will not be publicly released in full",
+            "where": "Code availability"
+          },
+          {
+            "field": "reviewer_reports",
+            "quote": "Peer reviewer reports are available.",
+            "where": "Peer review information"
+          }
+        ]
+      },
+      "conflict_resolutions": [
+        {
+          "flag": "GFP 候选数 29（校方报道）vs 15/11（公开解读）",
+          "status": "resolved",
+          "resolution": "一手图注写 \"the selection of 29 candidates for experimental validation\"，29 得证；「15/11」在可见的一手材料中不存在，判为二手解读错误。",
+          "evidence": "PRIMARY.verbatim[GFP_funnel]"
+        },
+        {
+          "flag": "激发波长 440 nm（二手）",
+          "status": "resolved",
+          "resolution": "一手为 lambda_ex = 460 nm / lambda_em = 510 nm；二手的 440 nm 有误。",
+          "evidence": "PRIMARY.verbatim[GFP_spectra]"
+        },
+        {
+          "flag": "「1.7 倍」的比较基准、重复次数与误差口径未在二手来源中给出",
+          "status": "partially_resolved",
+          "resolution": "比较基准已明确（native E. coli H-protein，reconstituted GCS，2 h 反应）；重复数与误差棒在可见材料中仍未给出，保留 open 项。",
+          "evidence": "PRIMARY.verbatim[Hprotein_soluble, effect_size]"
+        }
+      ],
+      "level_change_reason": "四类任务的筛选漏斗数字与新颖性判据（参照库 UniRef100、阈值 <60% identity、ESMFold pLDDT>80 / PAE<7）已从一手材料（摘要与图注原文）逐条取得并原文引用；因此从 bibliographic_verified 上调至 machine_checked。仍不上调至更高档：正文叙述不可见、效应量的重复数/误差未获取、湿实验不由我方复现。",
+      "availability_boundaries": {
+        "training_corpus": "不公开发布（仅机密提供给编辑/审稿）—— 见 PRIMARY.verbatim[corpus_not_released]",
+        "consequence_for_audit": "PDIA-H2 永久只能输出 INSUFFICIENT/unmeasurable，不得输出 KILL",
+        "reviewer_reports": "公开（'Peer reviewer reports are available'）",
+        "code": "Apache-2.0 公开；权重公开；在线服务公开"
+      },
+      "secondary_source_errors_found": [
+        "公开解读称激发波长 440 nm；一手为 lambda_ex = 460 nm / lambda_em = 510 nm（SI p5、Extended Data）"
+      ],
+      "retracted_claims": [
+        {
+          "claim": "我曾登记「公开解读写 GFP 15 选 11 是二手错误，一手为 29 候选」",
+          "status": "retracted",
+          "reason": "SI 显示两条路线并存：自主设计路线 29 选 1（Extended Data），人工嫁接路线 1,000 → 15 → 11 可溶 → 1 活性（SI p4-5）。「15/11」并非误报，我的那条断言本身错了。",
+          "evidence": "SI p4: 'An initial pool of 1,000 GFP candidate sequences ...'; SI p5: '15 distinct candidates ... 11 of the 15 proteins (73%) expressed in a soluble form'",
+          "corrected_at": "2026-12-09"
+        },
+        {
+          "claim": "PR #51 的对照表：pinalH-R2-03 作者 66.7% vs 我们 66.9%（Δ0.2 pp），以及「换工具换库版本偏差在 1 pp 内 ⇒ 数字可信」",
+          "status": "retracted",
+          "reason": "66.7% 取自 Table 14 的 **Swiss-Prot 列**，作者 UniRef100 列实为 69.5% ⇒ Δ 2.6 pp（串列）。且「<1 pp」是由 n=2 抽样得出的量级性结论；n=34 全量复算为中位 0.8 pp、p90 3.7 pp、最大 11.8 pp（94% 在 5 pp 内）。",
+          "evidence": "data/h3_full_recompute.json（34 条逐条对照与统计）",
+          "corrected_at": "2026-12-09"
+        }
+      ],
+      "autonomy_caveat": {
+        "finding": "最亮眼的 GFP 结果来自**人工嫁接路线**（TYG 用 PyMOL 引入），纯自主设计路线为 29 选 1；作者对此完全透明（「complementing the autonomous design」）。",
+        "risk": "引用方（含我们此前的做法）易把嫁接结果读成模型自主能力",
+        "proposed_criterion": "PDIA-H6：按路线分别报告漏斗，禁止跨路线合并命中率"
+      },
+      "novelty_definition": {
+        "sequence_novel": "highest sequence identity to UniRef100 < 0.3 (mmseqs easy-search)",
+        "structural_novel": "highest query-normalized TM-score vs PDB < 0.5 (foldseek easy-search)",
+        "screening_divergence_threshold": "< 60% identity（候选筛选发散度，与新颖性定义不同）",
+        "quality_filter_before_analysis": "ESMFold pLDDT > 70 且 ProTrek > 10",
+        "table": "Supplementary Table 6 逐个列出已验证活性设计对 Swiss-Prot / UniRef100 的同一性"
+      },
+      "pdia_run2": {
+        "verdicts": {
+          "H1": "INSUFFICIENT",
+          "H2": "PASS",
+          "H3": "PASS",
+          "H4": "not_tested",
+          "H5": "not_tested"
+        },
+        "criteria_unchanged": true,
+        "no_kill": true,
+        "level_after_run": "machine_checked"
+      },
+      "supplementary_source": "41586_2026_11205_MOESM1_ESM.pdf (36 pages, 108,199 extracted chars), downloaded 2026-12-09, size verified 27,961,371 bytes",
+      "h3_independent_recompute": {
+        "date": "2026-12-09",
+        "method": "EBI NCBI BLASTp vs uniref100 (authors: MMseqs2 GPU commit 1668032 vs UniRef100 25_01)",
+        "n_completed": 34,
+        "n_attempted": 37,
+        "n_not_returned": 3,
+        "delta_pp": {
+          "min": 0.0,
+          "median": 0.8,
+          "p90": 3.7,
+          "max": 11.8
+        },
+        "within_5pp": 32,
+        "within_2pp": 24,
+        "our_identity_range_pct": [
+          53.5,
+          76.6
+        ],
+        "above_30pct_novelty_threshold": 34,
+        "conclusion": "authors' UniRef100 identities reproduce in the same magnitude (94% within 5 pp, median 0.8 pp) but are sensitive to tool and database release (p90 3.7 pp, max 11.8 pp)",
+        "audit_finding": "every recomputed identity (min 53.5%) is far above the paper's own 0.3 sequence-novelty threshold -> none of the experimentally validated active H-protein designs is sequence-novel; novelty lives in the quality-filtered generation pool, not in the validated hits (basis for proposed PDIA-H6)",
+        "extraction_self_check": {
+          "rule": "len(amino_acid) == len(3Di token sequence)",
+          "pass": 37,
+          "total": 47,
+          "used_only_passed": true
+        },
+        "superseded": {
+          "spot_check_n_2_record_retracted": true,
+          "note": "见 retracted_claims"
+        },
+        "doc": "docs/38-pdia-h3-full-recompute.md"
+      }
+    },
+    {
+      "id": "RP-SW-LEAN-2026",
+      "kind": "reference_positive",
+      "title": "Axioms for physical reasoning: codifying the Seiberg--Witten solution in Lean",
+      "venue": "arXiv (hep-th, cs.LO) - preprint, no DOI/journal ref recorded by arXiv API",
+      "doi": "10.48550/arXiv.2607.06379",
+      "publication_date": "2026-07-07",
+      "first_author": "Michael R. Douglas",
+      "author_count": 1,
+      "license": "Apache-2.0",
+      "artifacts": {
+        "arxiv": "https://arxiv.org/abs/2607.06379v1",
+        "code": "https://github.com/mrdouglasny/seiberg-witten"
+      },
+      "claim_summary": "把不存在严格证明的物理论证（N=2 SU(2) 超杨-Mills 的 Seiberg-Witten 解，亏格一）用 Lean 4 形式化：物理输入以**具名 postulate（H0-H7）与字典转写**进入定理类型，不作为公理；信任基 = Lean 三个逻辑公理 + 一份短的具名经典数学清单，并由 golden `#print axioms` 证书逐定理跟踪。高亏格 SU(N) 明确写为「公理化骨架 + 留作未来工作」。",
+      "evidence_structure": [
+        {
+          "criterion": "把'证不了'与'假设了什么'分开，且假设可枚举",
+          "what_they_did": "物理输入作为具名 H0-H7 谓词进入定理类型；信任基可用 #print axioms 打印",
+          "why_it_matters": "这正是 SID 对 Metric/Indicator/Normative 分层要求做到的可审计形式",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "sorry-free 是可核对的，而不是口号",
+          "what_they_did": "32 个 .lean / 9,293 行中，代码区 sorry 出现 0 次",
+          "why_it_matters": "与 TOE-SYLVA 形成直接对照：该仓库 @ dfc8b03747 实测代码区 571 处 sorry + 200 处 admit（词级 5,749），且包从未构建成功（CI 实测 pass=0 fail=7）。原先引用的 41,947 已撤回，见 evidence-schema PR #55",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "公理清单短且具名",
+          "what_they_did": "代码区真实 axiom 声明 8 个：AX_elliptic_inversion、AX_thrice_punctured_uniformization、AX_picard_lefschetz_local、AX_jacobi_quartic、AX_theta3_ne_zero、AX_developing_map_rigidity、periodRigidityAxiom、localMonodromy",
+          "why_it_matters": "可逐条追问'这条经典数学事实凭什么假设'，而不是把结论塞进不透明公理",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "自带审计文档（自我审计的基础设施）",
+          "what_they_did": "仓库含 AXIOM_AUDIT.md、BUILD.md 与 audit/ 目录：FAITHFULNESS.md、FIDELITY_REVIEW.md、PROOF_STATUS.md、DIFFICULT_POINTS.md、REVIEWER.md、CORRESPONDENCE_INDEX.md、numerical/",
+          "why_it_matters": "把'哪里最难、谁审过、数值对照怎么做'写成可引用文件，等价于我们的 registry/breakpoints 做法",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "主动限定宣称边界",
+          "what_they_did": "摘要与 README 明确：高亏格 SU(N) 只是公理化骨架、留作未来工作；并声明'读者可以不信 SW 数学、只评估形式化方法'",
+          "why_it_matters": "这是 SID-F1/SID-F6（虚构 / 无归属公理发明）的反面做法：未证部分逐条标 (NOT VERIFIED)、给文献出处、并把高亏格写成骨架而非成果",
+          "verified_from": "primary_api"
+        }
+      ],
+      "self_verified_counts": {
+        "lean_files": 32,
+        "total_lean_lines": 9293,
+        "sorry_in_code": 0,
+        "sorry_word_matches_rejected_as_prose": 7,
+        "admit_in_code": 0,
+        "postulate_command_in_code": 0,
+        "axiom_declarations": 8,
+        "print_axioms_occurrences": 103,
+        "native_decide_uses": 0,
+        "toolchain": "leanprover/lean4:v4.30.0",
+        "checked_at": "2026-12-10",
+        "golden_trace_axioms_observed": 6,
+        "axioms_declared": 8,
+        "golden_trace_bytes": 12177,
+        "golden_trace_lines": 233,
+        "axiom_audit_md_bytes": 19312
+      },
+      "ci_status": {
+        "github_actions_workflow_files": 0,
+        "actions_runs_total": 0,
+        "consequence": "'sorry-free 且在 pin 住的 Mathlib 上可编译'这一说法**没有 CI 背书**；我们能核对的是 sorry/axiom 计数，**编译通过与否尚未由我们复现**（需要拉取 Mathlib 后本地或 CI 构建）"
+      },
+      "audit_infrastructure": [
+        "audit/ARCHIVED.md",
+        "audit/CORRESPONDENCE_INDEX.md",
+        "audit/DIFFICULT_POINTS.md",
+        "audit/FAITHFULNESS.md",
+        "audit/FIDELITY_REVIEW.md",
+        "audit/PERIOD_LAYER_DISCHARGE.md",
+        "audit/PROOF_STATUS.md",
+        "audit/REVIEWER.md",
+        "audit/RIEMANN_PERIODS_SCOPE.md",
+        "audit/numerical/README.md",
+        "AXIOM_AUDIT.md",
+        "BUILD.md"
+      ],
+      "current_level": "machine_checked",
+      "ceiling_reason": "书目、许可证、代码区 sorry/admit/postulate/axiom 计数、#print axioms 出现次数、golden trace 的存在与内容、逐条公理声明现场的文献引用与 (NOT VERIFIED) 标注、以及其对外部约定集的遵循，均由我们一手核对（machine_checked）；但『可编译』未由我们复现（无 CI），数学/物理忠实度属同行判断范围，故不上调。",
+      "conflict_flags": [
+        "已解决（原 flag：README 称物理 never as axioms 而源码确有 8 个 axiom 声明）：该仓库自身的 AXIOM_AUDIT.md 明确说明——物理内容全部以具名谓词/结构 H0–H7 作为定理类型中的假设，原文「no physical `axiom` exists anywhere in the development」，且最后一个物理公理 `SameSWMonodromy` 已于 2026-07-04 降级为定义；保留的 axiom 自述为经典数学 + 一条 higher-rank 周期几何输入 periodRigidityAxiom（标注 future-work debt）。8 条声明现场逐条核对：均带文献引用（Whittaker–Watson、Forster、Ahlfors、Diamond–Shurman、SW hep-th/9407087）并显式标 (NOT VERIFIED)。→ 主张与代码一致，且主动标注未证，属加分项。",
+        "新发现（范围限制，非矛盾）：golden trace audit/axiom-report.txt（12,177 字节 / 233 行）只覆盖 headline / matter / beta / spine 结果族；8 条已声明 axiom 中仅 6 条出现在证书内，localMonodromy 与 AX_picard_lefschetz_local 不在驱动脚本 audit/axiom_report.lean 的 #print axioms 名单里。⇒ 逐定理信任基证书非穷尽；依赖 IsSymplectic (localMonodromy _) 的下游结果不在证书可见范围。应作为改进建议，而非判为虚假宣称。",
+        "符号冲突（已消歧）：外部约定集 math-commons/formalization-assurance 自用 F1=错对象、F2=空虚/错述；SID §4 的 F1=虚构、F2=前提偷渡。同码异义。新规：引用我方失败码一律 SID-F1…SID-F8，引用该 hub 一律 FA-F1/FA-F2，裸 F1 视为不合格引用。",
+        "保留的自我更正记录：第一版用朴素词统计得 sorry-free VIOLATED，实为文档串中「no `sorry`」措辞所致；改为注释/字符串感知的代码区统计后为 0。",
+        "保留的自我更正记录：首次查仓库时把 GitHub API 的 403（限流）误判为『仓库不存在』，带 token 重试后确认存在。",
+        "流程失误（本条专记）：上一提交 a1d10dffe0 实为近乎空操作——`case = fix(case)` 使名字重新绑定到副本，后续写入未落入 reg，只有 audit_date 生效；当时校验报 0 errors 属假绿。已改为就地修改 + 推送后回读断言。"
+      ],
+      "open_verification_items": [
+        "在 pin 住的 Mathlib（toolchain leanprover/lean4:v4.30.0）上实际构建，验证 sorry-free 且无 error——该仓库无 CI（workflow 文件 0、Actions runs 0），此点目前仅由作者自述",
+        "核对 audit/FAITHFULNESS.md 与 FIDELITY_REVIEW.md 的主张与其代码是否一致",
+        "确认 audit/numerical/ 数值 oracle 的独立性与可复现性",
+        "建议其把 golden trace 扩到全部 8 条 axiom（补 localMonodromy / AX_picard_lefschetz_local 下游）",
+        "判定 periodRigidityAxiom：自称 recognized classical period geometry，但是否真属经典数学、而非把 SW 周期几何存在性整体假设，需数学同行评审（headline 唯一承重假设）"
+      ],
+      "non_goals": [
+        "不评价 Seiberg-Witten 物理本身的真伪",
+        "不把它与 TOE-SYLVA 作「谁厉害」比较：前者是可审计的形式化实践，后者是被审计对象",
+        "不复制其文本或图表"
+      ],
+      "provenance": {
+        "arxiv_api": {
+          "id": "2607.06379v1",
+          "published": "2026-07-07T15:18:50Z",
+          "categories": [
+            "hep-th",
+            "cs.LO"
+          ],
+          "authors": 1,
+          "doi_from_page": "10.48550/arXiv.2607.06379",
+          "comments": "18 pages; companion github repo mrdouglasny/seiberg-witten"
+        },
+        "github_api": {
+          "full_name": "mrdouglasny/seiberg-witten",
+          "license_spdx": "Apache-2.0",
+          "language": "Lean",
+          "pushed_at": "2026-10-30T13:24:27Z",
+          "files": 100
+        },
+        "checked_by": "arXiv Atom API + GitHub contents API + 代码区注释感知统计脚本",
+        "checked_at": "2026-12-10"
+      },
+      "assurance_layer_mapping": {
+        "external_standard": "https://github.com/math-commons/formalization-assurance",
+        "standard_verified_present": true,
+        "hub_files": 24,
+        "hub_artifacts": [
+          "AXIOM_AUDIT_FORMAT.md",
+          "VETTING.md",
+          "VERIFICATION_VALIDATION.md",
+          "FIDELITY_REVIEW.md",
+          "FORMALIZATION_YAML.md",
+          "NUMERICAL_VALIDATION.md",
+          "CORRESPONDENCE_INDEX.md",
+          "COMPARATOR.md",
+          "OBJECT_CONTRACTS.md",
+          "PALOMAR_REGISTRY.md",
+          "ADOPTION.md",
+          "OPEN_QUESTIONS.md",
+          "DESIGN_RECORDS.md",
+          "templates/sorry-allowlist.txt",
+          ".github/workflows/assure.yml"
+        ],
+        "hub_layers": {
+          "verification": "lake build + #print axioms, CI-pinned",
+          "assumption_review": "文献 + 跨模型 vetting + 自审，逐公理持久记录",
+          "validation": "informal↔formal 忠实度 + acceptance ladder（非空虚）"
+        },
+        "project_side_evidence": [
+          "AXIOM_AUDIT.md (19,312 chars, top-level as the hub requires)",
+          "audit/axiom-report.txt (generated)",
+          "audit/axiom_report.lean + audit/gen_axiom_report.sh [--check]",
+          "audit/PROOF_STATUS.md",
+          "audit/FAITHFULNESS.md",
+          "audit/FIDELITY_REVIEW.md",
+          "audit/DIFFICULT_POINTS.md",
+          "audit/REVIEWER.md",
+          "audit/CORRESPONDENCE_INDEX.md",
+          "audit/numerical/"
+        ],
+        "hub_mode_claim": "自述 forward-chaining，主保障物为 CORRESPONDENCE_INDEX 而非 axiom audit",
+        "consequence_for_us": "RIA/SID 的形式化保障分层并非首创；相关『首次提出』表述须撤回，改为『与该约定集一致并扩展至跨域与第三方判决』。详见 evidence-schema docs/formalization-assurance-alignment.md（PR #54）"
+      }
+    }
+  ]
+}
