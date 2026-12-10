@@ -53,6 +53,21 @@
       "regenerator": "tools/provenance_check.py --recount",
       "generated_on": "2026-12-10",
       "bytes": 13038
+    },
+    {
+      "id": "toe-sylva-axiom-audit",
+      "path": "reports/toe-sylva-axiom-audit-dfc8b03747.json",
+      "sha256": "a3fb0dc933d0dbd1fa644aea61d3357cee04b3b9e97825abdc09f20c564548e7",
+      "bytes": 12676,
+      "subject": "yimeng2026/TOE-SYLVA",
+      "commit": "dfc8b037475d0487c2966b3afd03f0c473cb9f10",
+      "acquisition": "same pinned archive as toe-sylva-markers",
+      "acquisition_sha256": "d4a594af43daf66128764f2b37407be3e176a9882c8ae7046cf103b454210db9",
+      "anchor_kind": "manifest_root",
+      "method": "line comments, block comments and string bodies stripped before matching; re.M on all anchored patterns",
+      "scope": "22452 .lean files <=2MB",
+      "regenerator": "tools/provenance_check.py --recount",
+      "generated_on": "2026-12-10"
     }
   ]
 }
