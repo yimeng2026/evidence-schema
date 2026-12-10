@@ -3,7 +3,7 @@
   "registry": "reference-positive-cases",
   "purpose": "正面参照样本：本 registry 不只登记被质疑的断点（incompleteness-breakpoints.json），也登记**证据结构合格**的外部工作，作为「合格证据长什么样」的可核对锚点。SID 要求工具既能判过界、也能放行清白，否则它只是控诉清单。",
   "source_repo": "TOE-SYLVA / RIA",
-  "audit_date": "2026-12-09",
+  "audit_date": "2026-12-10",
   "doctrine": "10.5281/zenodo.24777433 (TOE-SYLVA 旗舰)；RIA 总纲 10.5281/zenodo.24912321；SID v1.1c",
   "verdicts": [
     "reference_positive",
@@ -348,6 +348,125 @@
           "note": "见 retracted_claims"
         },
         "doc": "docs/38-pdia-h3-full-recompute.md"
+      }
+    },
+    {
+      "id": "RP-SW-LEAN-2026",
+      "kind": "reference_positive",
+      "title": "Axioms for physical reasoning: codifying the Seiberg--Witten solution in Lean",
+      "venue": "arXiv (hep-th, cs.LO) - preprint, no DOI/journal ref recorded by arXiv API",
+      "doi": "10.48550/arXiv.2607.06379",
+      "publication_date": "2026-07-07",
+      "first_author": "Michael R. Douglas",
+      "author_count": 1,
+      "license": "Apache-2.0",
+      "artifacts": {
+        "arxiv": "https://arxiv.org/abs/2607.06379v1",
+        "code": "https://github.com/mrdouglasny/seiberg-witten"
+      },
+      "claim_summary": "把不存在严格证明的物理论证（N=2 SU(2) 超杨-Mills 的 Seiberg-Witten 解，亏格一）用 Lean 4 形式化：物理输入以**具名 postulate（H0-H7）与字典转写**进入定理类型，不作为公理；信任基 = Lean 三个逻辑公理 + 一份短的具名经典数学清单，并由 golden `#print axioms` 证书逐定理跟踪。高亏格 SU(N) 明确写为「公理化骨架 + 留作未来工作」。",
+      "evidence_structure": [
+        {
+          "criterion": "把'证不了'与'假设了什么'分开，且假设可枚举",
+          "what_they_did": "物理输入作为具名 H0-H7 谓词进入定理类型；信任基可用 #print axioms 打印",
+          "why_it_matters": "这正是 SID 对 Metric/Indicator/Normative 分层要求做到的可审计形式",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "sorry-free 是可核对的，而不是口号",
+          "what_they_did": "32 个 .lean / 9,293 行中，代码区 sorry 出现 0 次",
+          "why_it_matters": "与 TOE-SYLVA 形成直接对照：那边 41,947 处 sorry、包从未构建成功",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "公理清单短且具名",
+          "what_they_did": "代码区真实 axiom 声明 8 个：AX_elliptic_inversion、AX_thrice_punctured_uniformization、AX_picard_lefschetz_local、AX_jacobi_quartic、AX_theta3_ne_zero、AX_developing_map_rigidity、periodRigidityAxiom、localMonodromy",
+          "why_it_matters": "可逐条追问'这条经典数学事实凭什么假设'，而不是把结论塞进不透明公理",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "自带审计文档（自我审计的基础设施）",
+          "what_they_did": "仓库含 AXIOM_AUDIT.md、BUILD.md 与 audit/ 目录：FAITHFULNESS.md、FIDELITY_REVIEW.md、PROOF_STATUS.md、DIFFICULT_POINTS.md、REVIEWER.md、CORRESPONDENCE_INDEX.md、numerical/",
+          "why_it_matters": "把'哪里最难、谁审过、数值对照怎么做'写成可引用文件，等价于我们的 registry/breakpoints 做法",
+          "verified_from": "primary_api"
+        },
+        {
+          "criterion": "主动限定宣称边界",
+          "what_they_did": "摘要与 README 明确：高亏格 SU(N) 只是公理化骨架、留作未来工作；并声明'读者可以不信 SW 数学、只评估形式化方法'",
+          "why_it_matters": "这是 F1/F6（虚构/无归属公理发明）的反面做法",
+          "verified_from": "primary_api"
+        }
+      ],
+      "self_verified_counts": {
+        "lean_files": 32,
+        "total_lean_lines": 9293,
+        "sorry_in_code": 0,
+        "sorry_word_matches_rejected_as_prose": 7,
+        "admit_in_code": 0,
+        "postulate_command_in_code": 0,
+        "axiom_declarations": 8,
+        "print_axioms_occurrences": 103,
+        "native_decide_uses": 0,
+        "toolchain": "leanprover/lean4:v4.30.0",
+        "checked_at": "2026-12-10"
+      },
+      "ci_status": {
+        "github_actions_workflow_files": 0,
+        "actions_runs_total": 0,
+        "consequence": "'sorry-free 且在 pin 住的 Mathlib 上可编译'这一说法**没有 CI 背书**；我们能核对的是 sorry/axiom 计数，**编译通过与否尚未由我们复现**（需要拉取 Mathlib 后本地或 CI 构建）"
+      },
+      "audit_infrastructure": [
+        "audit/ARCHIVED.md",
+        "audit/CORRESPONDENCE_INDEX.md",
+        "audit/DIFFICULT_POINTS.md",
+        "audit/FAITHFULNESS.md",
+        "audit/FIDELITY_REVIEW.md",
+        "audit/PERIOD_LAYER_DISCHARGE.md",
+        "audit/PROOF_STATUS.md",
+        "audit/REVIEWER.md",
+        "audit/RIEMANN_PERIODS_SCOPE.md",
+        "audit/numerical/README.md",
+        "AXIOM_AUDIT.md",
+        "BUILD.md"
+      ],
+      "current_level": "machine_checked",
+      "ceiling_reason": "书目、许可证、代码区 sorry/admit/postulate/axiom 计数、#print axioms 出现次数均由我们直接从一手仓库计算（machine_checked）；但'可编译'未经我们复现，且无 CI 记录，故不上调；物理忠实度（faithfulness）属作者论证，非我们可验证范围。",
+      "conflict_flags": [
+        "README 称物理'never as axioms'，但代码区确有 8 个 axiom 声明——按 README 自述这些应是'经典数学'而非物理假设；此归属需逐条核对（尚未完成）",
+        "我第一版用朴素词统计得出 'sorry-free VIOLATED'，实为文档串中'no `sorry`'措辞所致；改为代码区统计后为 0（该更正已记录）"
+      ],
+      "open_verification_items": [
+        "逐条判定 8 个 axiom 是否都属于'经典数学'清单，有无物理假设混入",
+        "在 pin 住的 Mathlib 上实际构建，验证 sorry-free 且无 error",
+        "核对 audit/FAITHFULNESS.md 与 FIDELITY_REVIEW.md 的主张是否与其代码一致",
+        "确认数值 oracle（audit/numerical/）的独立性与可复现性"
+      ],
+      "non_goals": [
+        "不评价 Seiberg-Witten 物理本身的真伪",
+        "不把它与 TOE-SYLVA 作'谁厉害'比较：前者是可审计的形式化实践，后者是被审计对象",
+        "不复制其文本或图表"
+      ],
+      "provenance": {
+        "arxiv_api": {
+          "id": "2607.06379v1",
+          "published": "2026-07-07T15:18:50Z",
+          "categories": [
+            "hep-th",
+            "cs.LO"
+          ],
+          "authors": 1,
+          "doi_from_page": "10.48550/arXiv.2607.06379",
+          "comments": "18 pages; companion github repo mrdouglasny/seiberg-witten"
+        },
+        "github_api": {
+          "full_name": "mrdouglasny/seiberg-witten",
+          "license_spdx": "Apache-2.0",
+          "language": "Lean",
+          "pushed_at": "2026-10-30T13:24:27Z",
+          "files": 100
+        },
+        "checked_by": "arXiv Atom API + GitHub contents API + 代码区注释感知统计脚本",
+        "checked_at": "2026-12-10"
       }
     }
   ]
