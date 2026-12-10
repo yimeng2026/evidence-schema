@@ -88,7 +88,7 @@ SID-F6（无归属公理发明）与 hub 的 assumption review 关注点一致�
 | 顶层审计文档 | 被审项目须在仓库根放 `AXIOM_AUDIT.md`（或 RIA 等价物），而非藏在 `docs/` | 已写入本文件，需进 SID 检查表 |
 | 同 commit 刷新，防漂移 | RIA 的 recompute-on-refutation 规则已同向；补一条「审计落后于代码 = 独立扣分项」 | 待写入 |
 | 逐假设 vetting 记录（模型+版本+逐字 prompt+回复） | 直接对齐我们「LLM 辅助审计须留原始 prompt」的既有要求；采纳其目录约定 `audit/vetting/` | 已对齐 |
-| `sorry-allowlist.txt`：把未证债务显式列成清单 | TOE-SYLVA 的 41,947 处 `sorry` 至今**没有**任何 allowlist；这本身就是 F7 类证据 | 已作为审计发现保留 |
+| `sorry-allowlist.txt`：把未证债务显式列成清单 | TOE-SYLVA 的 571 处代码区 `sorry`（词级 5,749）至今**没有**任何 allowlist；原先引用的 41,947 已按 evidence-schema PR #55 撤回——那是含 vendored Mathlib 的本地杂树统计；这本身就是 F7 类证据 | 已作为审计发现保留 |
 | 前向/后向链区分脊柱文档 | RIA 判据应随被审对象类型切换主证据文档，而非一律要求 axiom audit | 待写入 PDIA v2 说明 |
 
 ## 4. RIA 剩下的、确实不属于该 hub 的部分
