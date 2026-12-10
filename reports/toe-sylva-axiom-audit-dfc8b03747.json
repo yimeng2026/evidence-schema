@@ -206,8 +206,9 @@
       "claim": "P != NP is assumed, then used to derive 'SAT not in P'",
       "file": "sylva_formalization/SylvaFormalization/archive/v5_4x/SAT_CookLevin_v5_42.lean",
       "lines": "707-715",
-      "text": "axiom P_neq_NP :\n  ¬ (∃ {α : Type} [Inhabited α] (L : DecisionProblem α), InNP L ∧ InP L → False)\ntheorem SAT_not_in_P :\n  ¬ InP (fun (φ : CNFFormula) => IsSatisfiable φ) := by\n  by_contra h\n  have hP_eq_NP := SAT_in_P_implies_P_eq_NP h\n  exact P_neq_NP hP_eq_NP",
-      "note": "SAT_in_P_implies_P_eq_NP is itself declared both as axiom and as theorem across files"
+      "text": "axiom P_neq_NP :\n  ¬ (∀ {α : Type} [Inhabited α] (L : DecisionProblem α), InNP L → InP L)\ntheorem SAT_not_in_P :\n  ¬ InP (fun (φ : CNFFormula) => IsSatisfiable φ) := by\n  by_contra h\n  have hP_eq_NP := SAT_in_P_implies_P_eq_NP h\n  exact P_neq_NP hP_eq_NP",
+      "note": "SAT_in_P_implies_P_eq_NP is itself declared both as axiom and as theorem across files",
+      "source_check": "copied verbatim from SAT_CookLevin_v5_42.lean L707-708; an earlier draft of this record mis-quoted it with ∃"
     },
     {
       "claim": "Hodge conjecture asserted for EVERY pure Hodge structure via a vacuous premise",
