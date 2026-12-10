@@ -260,5 +260,32 @@
     "result": "13/13 self-reports are accurate: those files contain 0 code-region sorry",
     "hypothesis_that_failed": "I first suspected the flags were fabricated. Resolving each filePath and counting code-region sorry disproved it (0 contradictions). Recorded so the wrong guess is not silently dropped.",
     "real_gap": "the dashboard's healthScore/zeroSorry measures verification only. Module04_InformationGeometry_v5_42.lean reports ZERO SORRY / health 95 while declaring 6 axioms (partialTraceA/B and their positivity/trace properties) - sound textbook facts, but the trust base is invisible to the metric. This is exactly the assurance layer the formalization-assurance conventions call 'assumption review'."
+  },
+  "object_provenance_vs_mathlib": {
+    "mathlib_pinned_rev": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+    "mathlib_describe": "v4.29.0",
+    "toolchain": "leanprover/lean4:v4.29.0",
+    "checkout_matches_pin_verified": true,
+    "axioms_mentioning_corpus_only_notions": 186,
+    "axioms_with_no_mathlib_identifier": 115,
+    "scanned": 260,
+    "mathlib_has_no": {
+      "NP_completeness_formalization": true,
+      "NavierStokes": true,
+      "YangMillsMassGap": true,
+      "BSD": true
+    },
+    "mathlib_has": [
+      "riemannZeta (175 occurrences / 15 files)",
+      "EllipticCurve (45/16)",
+      "entropy (121/7)",
+      "WeierstrassCurve",
+      "Hopf algebras (210/8)"
+    ],
+    "corpus_shadows_mathlib_name": [
+      "riemannZeta"
+    ],
+    "fairness_note": "inventing definitions is legitimate here - Mathlib v4.29.0 contains no NP-completeness/NS/YM/BSD formalisation; the defect is postulating the central claims (e.g. Cook-Levin, a 1971 theorem) as axioms, and reasoning about look-alike objects such as a locally defined riemannZeta.",
+    "csv_artifact": "reports/toe-sylva-axioms-mathlib-provenance-dfc8b03747.csv"
   }
 }
