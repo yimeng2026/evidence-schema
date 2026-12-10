@@ -27,7 +27,7 @@
 
 ```lean
 axiom P_neq_NP :
-  ¬ (∃ {α : Type} [Inhabited α] (L : DecisionProblem α), InNP L ∧ ¬ InP L)
+  ¬ (∀ {α : Type} [Inhabited α] (L : DecisionProblem α), InNP L → InP L)
 
 theorem SAT_not_in_P :
   ¬ InP (fun (φ : CNFFormula) => IsSatisfiable φ) := by
