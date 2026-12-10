@@ -138,3 +138,12 @@ evidence-schema/
 ## 许可证
 
 [MIT](LICENSE)。上游格式的版权归其各自作者所有；本仓库只采用格式定义与字段语义，不复制实现。详见 [NOTICE.md](NOTICE.md)。
+
+## 🔗 关联项目
+
+| 项目 | 关系 |
+|---|---|
+| [garden-fcf](https://github.com/yimeng2026/garden-fcf) | FCF schema 来源 |
+| [garden-index](https://github.com/yimeng2026/garden-index) | 目录交叉核对 |
+
+**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
