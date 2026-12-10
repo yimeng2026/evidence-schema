@@ -297,6 +297,18 @@
         "h3_independent_recompute": {
           "type": "object",
           "description": "Our own recomputation of the reported sequence identities, with the tool substitution and the extraction self-check that gated it."
+        },
+        "self_verified_counts": {
+          "type": "object"
+        },
+        "ci_status": {
+          "type": "object"
+        },
+        "audit_infrastructure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
