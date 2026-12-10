@@ -203,36 +203,61 @@
   },
   "verbatim_cases": [
     {
+      "claim": "P != NP is assumed, then used to derive 'SAT not in P'",
       "file": "sylva_formalization/SylvaFormalization/archive/v5_4x/SAT_CookLevin_v5_42.lean",
       "lines": "707-715",
-      "text": "axiom P_neq_NP : ¬(∃ α [Inhabited α] (L : DecisionProblem α), InNP L ∧ ¬InP L)\ntheorem SAT_not_in_P : ¬InP (fun (φ : CNFFormula) => IsSatisfiable φ) := by\n  by_contra h\n  have hP_eq_NP := SAT_in_P_implies_P_eq_NP h\n  exact P_neq_NP hP_eq_NP",
-      "reading": "the Millennium-grade claim 'SAT is not in P' is derived from an axiom that asserts P != NP; the conclusion is present in the assumption list"
+      "text": "axiom P_neq_NP :\n  ¬ (∃ {α : Type} [Inhabited α] (L : DecisionProblem α), InNP L ∧ InP L → False)\ntheorem SAT_not_in_P :\n  ¬ InP (fun (φ : CNFFormula) => IsSatisfiable φ) := by\n  by_contra h\n  have hP_eq_NP := SAT_in_P_implies_P_eq_NP h\n  exact P_neq_NP hP_eq_NP",
+      "note": "SAT_in_P_implies_P_eq_NP is itself declared both as axiom and as theorem across files"
     },
     {
-      "file": "sylva_formalization/SylvaFormalization/archive/v5_4x/SAT_CookLevin_v5_42.lean",
-      "lines": "372-383",
-      "text": "axiom CookLevin : IsNPComplete (fun (φ : CNFFormula) => IsSatisfiable φ)\ntheorem CookLevin_split : InNP … ∧ IsNPHard … := by\n  have h : IsNPComplete … := CookLevin\n  exact ⟨h.1, h.2⟩",
-      "reading": "a theorem that IS provable in principle (Cook-Levin, 1971) is assumed as an axiom and then merely split"
-    },
-    {
-      "file": "sylva_formalization/SylvaFormalization/Computability/CookLevin.lean",
-      "lines": "112-152",
-      "text": "axiom CookLevinReduction {α} [Inhabited α] (L : DecisionProblem α) (hL : InNP L) : ∃ f : List α -> CNFFormula, IsPolynomialTimeComputable f ∧ …\ntheorem cook_levin : …",
-      "reading": "the reduction itself is postulated; the 'theorem' downstream inherits it"
-    },
-    {
-      "file": "releases/src/Complexity.lean",
-      "lines": "axiom yang_mills_mass_gap_axiom",
-      "text": "axiom yang_mills_mass_gap_axiom : ∀ (Delta : ℝ), Delta > 0 → MassGap → Delta",
-      "reading": "the mass-gap statement is postulated and used by `mass_gap_numerical`"
-    },
-    {
+      "claim": "Hodge conjecture asserted for EVERY pure Hodge structure via a vacuous premise",
       "file": "releases/src/Hodge.lean",
-      "lines": "axiom hodge_conjecture_axiom (n p : ℕ) (H : PureHodgeStructure (2 * p))",
-      "text": "axiom hodge_conjecture_axiom …",
-      "reading": "Hodge conjecture postulated"
+      "lines": "483-484",
+      "text": "axiom hodge_conjecture_axiom (n p : ℕ) (H : PureHodgeStructure (2 * p))\n    (h_arises : ∃ (X : Scheme), True) : HodgeConjecture H p",
+      "note": "the classical conjecture requires the class to be algebraic; here the hypothesis body is literally True, so it carries no content and the axiom states the conclusion outright"
+    },
+    {
+      "claim": "Navier-Stokes global regularity (Millennium #4-adjacent) postulated in 7 files",
+      "file": "releases/src/NavierStokes.lean",
+      "lines": "444 + def at 414",
+      "text": "def GlobalRegularity : Prop :=\n  ∀ (u0 : SpatialDomain → SpatialDomain), ContDiff ℝ 2 u0 → …\naxiom sylva_ns_regularity : GlobalRegularity",
+      "note": "same identifier in archive/sylva_complete, MillenniumProblems/, NavierStokes, _DEEP_COMPLETED, _REVISED, academic/desktop_zip_extracted"
+    },
+    {
+      "claim": "Yang-Mills mass gap: axiom is weaker than the theorem that follows it",
+      "file": "releases/src/Complexity.lean",
+      "lines": "958-1000",
+      "text": "axiom yang_mills_mass_gap_axiom : ∃ (Delta : ℝ), Delta > 0 ∧ MassGap ≥ Delta\ntheorem mass_gap_numerical : MassGap ≥ 1.5 := by\n  -- STATUS: … Unprovable from current definitions … 置信度：0.02\n  try … all_goals try { sorry }\n  sorry",
+      "note": "fairness: the file DISCLOSES the debt (comments say it is unprovable from the axiom and the proof ends in sorry). The defect is in any external claim of completion, not here."
     }
   ],
   "generated_on": "2026-12-10",
-  "derived_from": "same pinned archive as reports/toe-sylva-markers-dfc8b03747.json"
+  "derived_from": "same pinned archive as reports/toe-sylva-markers-dfc8b03747.json",
+  "classification_by_statement": {
+    "known_theorem_assumed": 24,
+    "unclassified": 127,
+    "math_existence_or_bound": 62,
+    "physics_postulate": 37,
+    "famous_open_problem": 10
+  },
+  "classification_note": "Classes assigned by matching the STATEMENT text (not the identifier), against: famous open problems / results already known theorems / physics postulates / math existence-or-bound helpers. 'unclassified' means none of those patterns fired; spot-checking shows they are mostly technical helper assumptions (e.g. partialTraceB_PosSemidef), i.e. sound-but-unproven textbook facts.",
+  "count_reconciliation": {
+    "raw_line_matches_including_comments": 263,
+    "code_region_after_stripping_comments": 260,
+    "difference_lines": [
+      "sylva_formalization/SylvaFormalization/NumberTheory/Entanglement* L19 (inside block comment)",
+      "sylva_formalization/SylvaFormalization/StandardModel/Lagrangian* L41 (inside comment)",
+      "sylva_formalization/SylvaFormalization/archive/v5_4x/SYLVA* L5 (inside comment)"
+    ],
+    "conclusion": "the historical '263' figure was an un-comment-stripped line count; the true code-region count is 260. Both numbers are explained, neither is fabricated."
+  },
+  "self_report_audit": {
+    "site": "sylva_formalization/SylvaFormalization/archive/v5_4x/SYLVA_ProjectMeta_v5_44.lean",
+    "structure": "structure EvaluatedModuleStats with field zeroSorry : Bool; 13 literal records",
+    "zeroSorry_true_records": 13,
+    "checked_against_source": true,
+    "result": "13/13 self-reports are accurate: those files contain 0 code-region sorry",
+    "hypothesis_that_failed": "I first suspected the flags were fabricated. Resolving each filePath and counting code-region sorry disproved it (0 contradictions). Recorded so the wrong guess is not silently dropped.",
+    "real_gap": "the dashboard's healthScore/zeroSorry measures verification only. Module04_InformationGeometry_v5_42.lean reports ZERO SORRY / health 95 while declaring 6 axioms (partialTraceA/B and their positivity/trace properties) - sound textbook facts, but the trust base is invisible to the metric. This is exactly the assurance layer the formalization-assurance conventions call 'assumption review'."
+  }
 }
