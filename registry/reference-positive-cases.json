@@ -393,7 +393,7 @@
         {
           "criterion": "主动限定宣称边界",
           "what_they_did": "摘要与 README 明确：高亏格 SU(N) 只是公理化骨架、留作未来工作；并声明'读者可以不信 SW 数学、只评估形式化方法'",
-          "why_it_matters": "这是 F1/F6（虚构/无归属公理发明）的反面做法",
+          "why_it_matters": "这是 SID-F1/SID-F6（虚构 / 无归属公理发明）的反面做法：未证部分逐条标 (NOT VERIFIED)、给文献出处、并把高亏格写成骨架而非成果",
           "verified_from": "primary_api"
         }
       ],
@@ -408,7 +408,12 @@
         "print_axioms_occurrences": 103,
         "native_decide_uses": 0,
         "toolchain": "leanprover/lean4:v4.30.0",
-        "checked_at": "2026-12-10"
+        "checked_at": "2026-12-10",
+        "golden_trace_axioms_observed": 6,
+        "axioms_declared": 8,
+        "golden_trace_bytes": 12177,
+        "golden_trace_lines": 233,
+        "axiom_audit_md_bytes": 19312
       },
       "ci_status": {
         "github_actions_workflow_files": 0,
@@ -430,20 +435,25 @@
         "BUILD.md"
       ],
       "current_level": "machine_checked",
-      "ceiling_reason": "书目、许可证、代码区 sorry/admit/postulate/axiom 计数、#print axioms 出现次数均由我们直接从一手仓库计算（machine_checked）；但'可编译'未经我们复现，且无 CI 记录，故不上调；物理忠实度（faithfulness）属作者论证，非我们可验证范围。",
+      "ceiling_reason": "书目、许可证、代码区 sorry/admit/postulate/axiom 计数、#print axioms 出现次数、golden trace 的存在与内容、逐条公理声明现场的文献引用与 (NOT VERIFIED) 标注、以及其对外部约定集的遵循，均由我们一手核对（machine_checked）；但『可编译』未由我们复现（无 CI），数学/物理忠实度属同行判断范围，故不上调。",
       "conflict_flags": [
-        "README 称物理'never as axioms'，但代码区确有 8 个 axiom 声明——按 README 自述这些应是'经典数学'而非物理假设；此归属需逐条核对（尚未完成）",
-        "我第一版用朴素词统计得出 'sorry-free VIOLATED'，实为文档串中'no `sorry`'措辞所致；改为代码区统计后为 0（该更正已记录）"
+        "已解决（原 flag：README 称物理 never as axioms 而源码确有 8 个 axiom 声明）：该仓库自身的 AXIOM_AUDIT.md 明确说明——物理内容全部以具名谓词/结构 H0–H7 作为定理类型中的假设，原文「no physical `axiom` exists anywhere in the development」，且最后一个物理公理 `SameSWMonodromy` 已于 2026-07-04 降级为定义；保留的 axiom 自述为经典数学 + 一条 higher-rank 周期几何输入 periodRigidityAxiom（标注 future-work debt）。8 条声明现场逐条核对：均带文献引用（Whittaker–Watson、Forster、Ahlfors、Diamond–Shurman、SW hep-th/9407087）并显式标 (NOT VERIFIED)。→ 主张与代码一致，且主动标注未证，属加分项。",
+        "新发现（范围限制，非矛盾）：golden trace audit/axiom-report.txt（12,177 字节 / 233 行）只覆盖 headline / matter / beta / spine 结果族；8 条已声明 axiom 中仅 6 条出现在证书内，localMonodromy 与 AX_picard_lefschetz_local 不在驱动脚本 audit/axiom_report.lean 的 #print axioms 名单里。⇒ 逐定理信任基证书非穷尽；依赖 IsSymplectic (localMonodromy _) 的下游结果不在证书可见范围。应作为改进建议，而非判为虚假宣称。",
+        "符号冲突（已消歧）：外部约定集 math-commons/formalization-assurance 自用 F1=错对象、F2=空虚/错述；SID §4 的 F1=虚构、F2=前提偷渡。同码异义。新规：引用我方失败码一律 SID-F1…SID-F8，引用该 hub 一律 FA-F1/FA-F2，裸 F1 视为不合格引用。",
+        "保留的自我更正记录：第一版用朴素词统计得 sorry-free VIOLATED，实为文档串中「no `sorry`」措辞所致；改为注释/字符串感知的代码区统计后为 0。",
+        "保留的自我更正记录：首次查仓库时把 GitHub API 的 403（限流）误判为『仓库不存在』，带 token 重试后确认存在。",
+        "流程失误（本条专记）：上一提交 a1d10dffe0 实为近乎空操作——`case = fix(case)` 使名字重新绑定到副本，后续写入未落入 reg，只有 audit_date 生效；当时校验报 0 errors 属假绿。已改为就地修改 + 推送后回读断言。"
       ],
       "open_verification_items": [
-        "逐条判定 8 个 axiom 是否都属于'经典数学'清单，有无物理假设混入",
-        "在 pin 住的 Mathlib 上实际构建，验证 sorry-free 且无 error",
-        "核对 audit/FAITHFULNESS.md 与 FIDELITY_REVIEW.md 的主张是否与其代码一致",
-        "确认数值 oracle（audit/numerical/）的独立性与可复现性"
+        "在 pin 住的 Mathlib（toolchain leanprover/lean4:v4.30.0）上实际构建，验证 sorry-free 且无 error——该仓库无 CI（workflow 文件 0、Actions runs 0），此点目前仅由作者自述",
+        "核对 audit/FAITHFULNESS.md 与 FIDELITY_REVIEW.md 的主张与其代码是否一致",
+        "确认 audit/numerical/ 数值 oracle 的独立性与可复现性",
+        "建议其把 golden trace 扩到全部 8 条 axiom（补 localMonodromy / AX_picard_lefschetz_local 下游）",
+        "判定 periodRigidityAxiom：自称 recognized classical period geometry，但是否真属经典数学、而非把 SW 周期几何存在性整体假设，需数学同行评审（headline 唯一承重假设）"
       ],
       "non_goals": [
         "不评价 Seiberg-Witten 物理本身的真伪",
-        "不把它与 TOE-SYLVA 作'谁厉害'比较：前者是可审计的形式化实践，后者是被审计对象",
+        "不把它与 TOE-SYLVA 作「谁厉害」比较：前者是可审计的形式化实践，后者是被审计对象",
         "不复制其文本或图表"
       ],
       "provenance": {
@@ -467,6 +477,47 @@
         },
         "checked_by": "arXiv Atom API + GitHub contents API + 代码区注释感知统计脚本",
         "checked_at": "2026-12-10"
+      },
+      "assurance_layer_mapping": {
+        "external_standard": "https://github.com/math-commons/formalization-assurance",
+        "standard_verified_present": true,
+        "hub_files": 24,
+        "hub_artifacts": [
+          "AXIOM_AUDIT_FORMAT.md",
+          "VETTING.md",
+          "VERIFICATION_VALIDATION.md",
+          "FIDELITY_REVIEW.md",
+          "FORMALIZATION_YAML.md",
+          "NUMERICAL_VALIDATION.md",
+          "CORRESPONDENCE_INDEX.md",
+          "COMPARATOR.md",
+          "OBJECT_CONTRACTS.md",
+          "PALOMAR_REGISTRY.md",
+          "ADOPTION.md",
+          "OPEN_QUESTIONS.md",
+          "DESIGN_RECORDS.md",
+          "templates/sorry-allowlist.txt",
+          ".github/workflows/assure.yml"
+        ],
+        "hub_layers": {
+          "verification": "lake build + #print axioms, CI-pinned",
+          "assumption_review": "文献 + 跨模型 vetting + 自审，逐公理持久记录",
+          "validation": "informal↔formal 忠实度 + acceptance ladder（非空虚）"
+        },
+        "project_side_evidence": [
+          "AXIOM_AUDIT.md (19,312 chars, top-level as the hub requires)",
+          "audit/axiom-report.txt (generated)",
+          "audit/axiom_report.lean + audit/gen_axiom_report.sh [--check]",
+          "audit/PROOF_STATUS.md",
+          "audit/FAITHFULNESS.md",
+          "audit/FIDELITY_REVIEW.md",
+          "audit/DIFFICULT_POINTS.md",
+          "audit/REVIEWER.md",
+          "audit/CORRESPONDENCE_INDEX.md",
+          "audit/numerical/"
+        ],
+        "hub_mode_claim": "自述 forward-chaining，主保障物为 CORRESPONDENCE_INDEX 而非 axiom audit",
+        "consequence_for_us": "RIA/SID 的形式化保障分层并非首创；相关『首次提出』表述须撤回，改为『与该约定集一致并扩展至跨域与第三方判决』。详见 evidence-schema docs/formalization-assurance-alignment.md（PR #54）"
       }
     }
   ]
