@@ -68,8 +68,57 @@ SAT∉P"，而是**以公理形态把答案写进前提**。对应 **SID-F2（�
   公理仅 8 条且全部具名为经典数学、并有 `#print axioms` 证书；这边 260 条公理、
   51 个身份冲突、无任何 kernel 证书。**差别不是风格，而是可否审计。**
 
-## 5. 待办
+## 6. 逐条分类（按陈述文本，不按标识符）
 
-1. 逐条判定 260 条公理中，哪些是"引理级局部假设"、哪些是"著名未解命题/定理的冒充"；
+| 类别 | 条数 |
+|---|---|
+| 著名未解问题/ Millennium 相关 | **10** |
+| 已知定理被当作公理（Cook–Levin、NP 完全性、Beale–Kato–Majda、Leray–Hopf、P⊆NP…） | **24** |
+| 物理假设（Berry/Chern/TKNN/instanton/EPR/规范场…） | **37** |
+| 数学存在性/上界类辅助假设 | **62** |
+| 未归类（抽查为技术辅助公理，如 `partialTraceB_PosSemidef`：可靠但未证） | **127** |
+
+分桶依据是对**陈述正文**做模式匹配，避免"名字像"就归类。
+
+## 7. 263 与 260 的差额已彻底解释
+
+同一 commit 的归档里：
+- **未剥注释**的行首匹配 = **263**
+- **剥注释后**代码区 = **260**
+- 差异恰为 3 行，且都在块注释内（`NumberTheory/Entanglement* L19`、`StandardModel/Lagrangian* L41`、
+  `archive/v5_4x/SYLVA* L5`，内容如 `axiom postulate {α : Sort _} : α` 这类说明文字）
+
+⇒ 历史上流传的"263"并非乱填，而是**口径不同**（含注释）。本审计两个数都记，并注明口径。
+
+## 8. 四条逐字案例
+
+1. **P≠NP 入公理再推出 SAT∉P**（`archive/v5_4x/SAT_CookLevin_v5_42.lean` L707–715）——见 §2。
+2. **Hodge 猜想的空虚前提**（`releases/src/Hodge.lean` L483）：
+   `(h_arises : ∃ (X : Scheme), True)` —— 经典猜想要求类来自代数闭链；此处前提体就是 `True`，
+   不携带任何内容，于是公理直接宣称"任意 `(2p,p)` 纯 Hodge 结构都满足 Hodge 猜想"。
+3. **Navier–Stokes 全局正则性**：`def GlobalRegularity : Prop := ∀ u0, …` 之后
+   `axiom sylva_ns_regularity : GlobalRegularity`，同名公理出现在 **7 个文件**（含 `archive/`、
+   `releases/src/`、`MillenniumProblems/`）。
+4. **Yang–Mills 质量间隙**：`axiom yang_mills_mass_gap_axiom : ∃ (Delta : ℝ), Delta > 0 ∧ MassGap ≥ Delta`，
+   其后 `theorem mass_gap_numerical : MassGap ≥ 1.5` 以 `sorry` 收尾，且注释自陈
+   "Unprovable from current definitions … 置信度：0.02"。
+   **公平起见**：债务是**公开承认**的，问题不在该文件，而在任何对外"已完成"的表述。
+
+## 9. 自报健康度审计（含我一个被证伪的猜测）
+
+`archive/v5_4x/SYLVA_ProjectMeta_v5_44.lean` 有 13 条 `zeroSorry := true`。
+我最初怀疑这是伪造的绿灯，**逐条解析 `filePath` 并统计代码区 sorry 后被推翻：13/13 属实**
+（那些文件确实 0 sorry）。错猜保留在此，不作静默删除。
+
+真正的缺口是**指标层次**：该仪表只测"有没有 sorry"（verification），
+不测"假设是什么"（assumption review）。例如 `Module04_InformationGeometry_v5_42.lean`
+报 `ZERO SORRY ✓ / health 95`，同时声明 **6 条公理**
+（`partialTraceA/B` 及其正性、保迹性质）——这些是可靠但未证的教科书事实，
+**在健康分里完全不可见**。这正是 `formalization-assurance` 三层模型要分开处理的对象。
+
+## 10. 待办（更新）
+
+
+1. ~~逐条判定 260 条公理~~ **已完成**（见 §6 分类与 §8 逐字案例）；余下是把 10 + 24 两类整理成可提交清单；
 2. 若能修复语法/构建，用 kernel 的 `#print axioms` 复核真实依赖（文本引用 ≠ kernel 依赖）；
 3. 把 51 个身份冲突整理成可提交的 issue 清单（对外需授权）。
