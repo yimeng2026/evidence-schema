@@ -29,6 +29,7 @@
 - 取法：`GET /repos/.../tarball/<sha>`，**116,373,879 字节**，
   `sha256 = ec75fd8dd5a56c270bb25d715a3f12a17463ba2b9b23ffffa5aff9fd7424b23c`
 - 范围：tarball 内全部 `.lean` = **22,453** 个（与语法普查的 22,177 一致，差额为 >2MB 跳过与后续提交）
+- 规模与密度（同一 tarball 实测）：`.lean` **22,453** 个、总行数 **3,173,765**、行首声明（theorem/lemma/example/def/structure/… 且非注释行）**648,670** 条 —— 此前宣称的 `142,037 文件` 与 `26,892,120 声明` 均含 vendored Mathlib，后者**虚高约 41 倍**
 - 仪器：逐词 `\b<marker>\b` 统计（WORD），以及**剥离 `--` 行注释、`/- -/` 块注释与字符串体之后**
   的代码区统计（CODE-REGION）。抽样验尸确认分类正确：代码区命中确为
   `sorry` / `all_goals try { sorry }`，被排除者确为
@@ -43,9 +44,7 @@
 | `native_decide` | 43 | **35** | 43 |
 
 代码区 `sorry` 的目录分布：`sylva_complete` 249、`SylvaFormalization` 174、`src` 66、
-`archive` 8，其余为零星；**且仓库自身把同一形式化重复存放在
-`archive/`、`releases/src/`、`sylva_formalization/…/archive/` 等多份副本中**
-（例：`Complexity.lean` 至少 4 份），因此"全库文件数/声明数"类总量指标本身带有重复计数。
+`archive` 8，其余为零星；**且仓库内存在重复副本**：22,453 个 `.lean` 中 **66 个基名重复、多出 94 份**（实测 `NavierStokes.lean` ×5、`NumericalZeros.lean` ×3、`BSD.lean` ×3、`Complexity.lean` ×2 分别位于 `archive/sylva_complete/` 与 `releases/src/`），因此"全库文件数/声明数"类总量指标本身带有重复计数。
 
 ## 4. 结论如何改变
 
