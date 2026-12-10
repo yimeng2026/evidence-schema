@@ -309,6 +309,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "assurance_layer_mapping": {
+          "type": "object"
         }
       },
       "additionalProperties": false
