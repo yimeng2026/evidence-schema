@@ -1,0 +1,332 @@
+{
+  "subject": "yimeng2026/TOE-SYLVA",
+  "commit": "dfc8b037475d0487c2966b3afd03f0c473cb9f10",
+  "branch": "main",
+  "acquisition": "GET /repos/yimeng2026/TOE-SYLVA/tarball/<sha>",
+  "tarball_bytes": 116373879,
+  "tarball_sha256": "ec75fd8dd5a56c270bb25d715a3f12a17463ba2b9b23ffffa5aff9fd7424b23c",
+  "scope": {
+    "lean_files": 22453,
+    "skipped_over_2MB": 1,
+    "lean_bytes": 118397609
+  },
+  "instrument": "word-boundary regex over (a) whole text and (b) code regions after stripping -- line comments, /- -/ block comments and string bodies",
+  "markers": {
+    "word": {
+      "sorry": 5749,
+      "admit": 223,
+      "axiom_decl": 0,
+      "opaque_decl": 0,
+      "native_decide": 43,
+      "classical_star": 0
+    },
+    "code_region": {
+      "sorry": 571,
+      "admit": 200,
+      "axiom_decl": 0,
+      "opaque_decl": 0,
+      "native_decide": 35,
+      "classical_star": 0
+    }
+  },
+  "code_region_sorry_by_dir": {
+    "archive": 8,
+    "desktop_zip_extracted": 0,
+    "sylva_complete": 249,
+    "Main.lean": 0,
+    "SylvaConsumer.lean": 0,
+    "SylvaConsumer": 0,
+    "66_beyond_standard_model.lean": 0,
+    "nl2lean": 0,
+    "AI辅助证明_系列": 6,
+    "SYLVA_comprehensive_survey": 3,
+    "algebraic_topology": 3,
+    "category_theory_tqft": 2,
+    "computational_complexity": 3,
+    "condensed_matter": 2,
+    "differential_geometry_gr": 1,
+    "dynamical_systems_chaos": 3,
+    "enumerative_geometry": 3,
+    "four_forces_unification": 2,
+    "information_theory": 3,
+    "langlands_program": 3,
+    "millennium_papers": 1,
+    "noncommutative_geometry": 3,
+    "p_adic_hodge_theory": 3,
+    "particle_physics_standard_model": 1,
+    "positive_characteristic_resolution": 3,
+    "qec_ftqc": 6,
+    "quantum_field_theory": 2,
+    "quantum_gravity": 3,
+    "random_matrix_theory": 3,
+    "room_temp_sc": 3,
+    "statistical_learning": 3,
+    "topo_quantum_internet": 3,
+    "数学基础强化_系列": 0,
+    "mojibake": 0,
+    "examples": 0,
+    "quarantine": 5,
+    "src": 66,
+    "test": 0,
+    "SylvaFormalization.lean": 0,
+    "SylvaFormalization": 174,
+    "SylvaTest.lean": 0,
+    "SylvaTestSuite.lean": 0,
+    "SylvaTestSuiteComplete.lean": 0,
+    "SylvaTestSuiteComplete_filled.lean": 0,
+    "Test.lean": 0,
+    "Test_amputated.lean": 1,
+    "VerificationTests.lean": 0,
+    "sylva_test.lean": 0,
+    "tutorials": 0,
+    "Synthesis.lean": 0
+  },
+  "files_with_debt_top": [
+    [
+      "archive/sylva_complete/Complexity.lean",
+      42,
+      1,
+      0
+    ],
+    [
+      "archive/sylva_complete/archive/SylvaInfrastructure_simplified.lean",
+      31,
+      0,
+      0
+    ],
+    [
+      "academic/archive/Complexity_amputated.lean_archived_2026_06_10.lean",
+      3,
+      23,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/Complexity_amputated.lean",
+      3,
+      23,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/Complexity_legacy.lean",
+      26,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/NumericalZeros.lean",
+      22,
+      0,
+      0
+    ],
+    [
+      "releases/src/Complexity.lean",
+      22,
+      0,
+      0
+    ],
+    [
+      "releases/src/NavierStokes.lean",
+      20,
+      0,
+      0
+    ],
+    [
+      "releases/src/NumericalZeros.lean",
+      18,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/EntropyGapSpectral_amputated.lean",
+      0,
+      18,
+      0
+    ],
+    [
+      "archive/sylva_complete/RazborovSmolensky.lean",
+      17,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/Basic_amputated.lean",
+      17,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/EmergentMath.lean",
+      16,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/BSD_amputated.lean",
+      15,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/archive/Hodge_filled.lean",
+      14,
+      0,
+      0
+    ],
+    [
+      "framework/66_beyond_standard_model.lean",
+      0,
+      14,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/FourForcesUnification_amputated.lean",
+      3,
+      11,
+      0
+    ],
+    [
+      "archive/sylva_complete/Superconductivity_Symmetry_Classification.lean",
+      13,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/BSD_Rank_amputated.lean",
+      0,
+      13,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/Basic_original_amputated.lean",
+      13,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/SylvaExamples.lean",
+      12,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/EntropyGapSpectral.lean",
+      11,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/Hodge_filled.lean",
+      11,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/CookLevin_theorem.lean",
+      10,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/archive/RiemannHypothesis_filled.lean",
+      10,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/RiemannHypothesis_filled.lean",
+      10,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/SAIPFillTest_amputated.lean",
+      10,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/TOE_SYLVA_Solutions/TOE_SYLVA_axiom_to_theorem_batch1.lean",
+      0,
+      9,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/ZetaVerifier_amputated.lean",
+      9,
+      0,
+      0
+    ],
+    [
+      "archive/sylva_complete/Superconductivity_Material_Derivation.lean",
+      8,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/TOE_SYLVA_Solutions/TOE_SYLVA_axiom_to_theorem_batch2.lean",
+      0,
+      8,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/CookLevin_theorem_amputated.lean",
+      8,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/tutorials/04_proving_techniques/ProvingTechniques_amputated.lean",
+      0,
+      8,
+      0
+    ],
+    [
+      "archive/sylva_complete/archive/LocalGlobal_fixed.lean",
+      7,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/archive/EllipticCurveReduction_amputated.lean",
+      0,
+      7,
+      0
+    ],
+    [
+      "papers/AI辅助证明_系列/verify_scripts/erdos124/fc_124.lean",
+      6,
+      0,
+      0
+    ],
+    [
+      "papers/qec_ftqc/QEC_FTQC_Formalization.lean",
+      6,
+      0,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/TOE_SYLVA_Solutions/NumberTheory_KnownResults.lean",
+      0,
+      6,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/TOE_SYLVA_Solutions/SYLVADynamics_ConservationLaws.lean",
+      0,
+      6,
+      0
+    ],
+    [
+      "sylva_formalization/SylvaFormalization/Tutorial/SylvaExamples.lean",
+      6,
+      0,
+      0
+    ]
+  ],
+  "supersedes": {
+    "claim": "41,947 sorry / 223 admit / 263 axiom-or-opaque / 43 native_decide",
+    "why_invalid": "computed over a local mixed tree (C:\\mwtmp\\gh\\slim and two siblings) that is not a commit-pinned snapshot of the repo and includes vendored Mathlib; three trees gave three different values"
+  },
+  "generated_on": "2026-12-10",
+  "tool_sha256_local": "639d589cbeb9cf8b1328c6b72b4d21f588c46ffb854a617e72d200d7be807892"
+}
