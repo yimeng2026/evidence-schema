@@ -1,0 +1,49 @@
+{
+  "subject": "mrdouglasny/seiberg-witten",
+  "commit": "57293619a0d508fb8d46a40aadcf8954b53bdd3e",
+  "acquisition": "GitHub contents API (GET /repos/.../contents/<path>?ref=<sha>) per file",
+  "scope": {
+    "lean_files": 32,
+    "total_lean_lines": 9293,
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "license_spdx": "Apache-2.0",
+    "repo_files": 100
+  },
+  "method": "word-boundary regex over whole text (WORD) and over code regions after stripping -- line comments, /- -/ block comments and string bodies (CODE-REGION)",
+  "markers": {
+    "sorry_word": 8,
+    "sorry_code_region": 0,
+    "admit_code_region": 0,
+    "postulate_command_code_region": 0,
+    "axiom_declarations": 8,
+    "axiom_names": [
+      "AX_developing_map_rigidity",
+      "AX_elliptic_inversion",
+      "AX_jacobi_quartic",
+      "AX_picard_lefschetz_local",
+      "AX_theta3_ne_zero",
+      "AX_thrice_punctured_uniformization",
+      "localMonodromy",
+      "periodRigidityAxiom"
+    ],
+    "print_axioms_occurrences": 103,
+    "native_decide": 0
+  },
+  "prose_matches_rejected": 7,
+  "golden_trace": {
+    "upstream_path": "audit/axiom-report.txt",
+    "bytes": 12410,
+    "sha256": "2a870f7fc50b3543a45e3841475fa168a0ea16f69741463284675575e1f1ea84",
+    "lines": 234,
+    "distinct_nonstandard_axioms_observed": 6,
+    "coverage_note": "driver audit/axiom_report.lean lists headline/matter/beta/spine results only; localMonodromy and AX_picard_lefschetz_local do not appear, so the certificate is not exhaustive"
+  },
+  "axiom_audit_md_bytes": 19312,
+  "ci": {
+    "workflow_files": 0,
+    "actions_runs_total": 0,
+    "consequence": "'compiles on pinned Mathlib' is NOT reproduced by us; level stays machine_checked"
+  },
+  "generated_on": "2026-12-10",
+  "supersedes_note": "first pass used naive word counts and reported sorry-free as VIOLATED; corrected by the comment-aware instrument"
+}

@@ -1,0 +1,26 @@
+name: provenance
+
+on:
+  push:
+    paths: ['reports/**', 'registry/**', 'docs/**', 'tools/provenance_check.py', '.github/workflows/provenance.yml']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      recount:
+        description: 'also re-derive TOE-SYLVA markers from the pinned commit (network)'
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: verify pinned artifacts
+        run: python tools/provenance_check.py
+      - name: recount against the pinned commit
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.recount }}
+        run: python tools/provenance_check.py --recount

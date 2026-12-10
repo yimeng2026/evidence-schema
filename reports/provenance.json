@@ -1,0 +1,41 @@
+{
+  "policy": "Every count used as verdict evidence must appear in this index with the provenance 4-tuple {commit, artifact sha256, method, scope}. Numbers without an entry are hand-authored and must not support a verdict. Regenerate artifacts with the named tool; never edit counts by hand.",
+  "artifacts": [
+    {
+      "id": "toe-sylva-markers",
+      "path": "reports/toe-sylva-markers-dfc8b03747.json",
+      "sha256": "492a8c0d6422b32d51031ef79e9223610a85bb4aba592cf027c6e993062224e2",
+      "bytes": 7359,
+      "subject": "yimeng2026/TOE-SYLVA",
+      "commit": "dfc8b037475d0487c2966b3afd03f0c473cb9f10",
+      "acquisition": "GET /repos/yimeng2026/TOE-SYLVA/tarball/<sha>",
+      "acquisition_sha256": "ec75fd8dd5a56c270bb25d715a3f12a17463ba2b9b23ffffa5aff9fd7424b23c",
+      "method": "word-boundary regex, whole text vs code regions after stripping comments and string bodies",
+      "scope": "22453 .lean files, 118.4 MB (files >2MB skipped: 1)",
+      "regenerator": "tools/provenance_check.py --recount",
+      "generated_on": "2026-12-10",
+      "supports": [
+        "docs/33-sid-doctrine-v1.1.md corpus marker table",
+        "docs/34-marker-provenance-correction.md",
+        "registry/reference-positive-cases.json RP-SW-LEAN-2026 comparison"
+      ]
+    },
+    {
+      "id": "seiberg-witten-verify",
+      "path": "reports/seiberg-witten-verify.json",
+      "sha256": "ed289f6829ea89fda97d3926d6c3eb570d53f7783037898a88119cea3cfa3b06",
+      "bytes": 1879,
+      "subject": "mrdouglasny/seiberg-witten",
+      "commit": "57293619a0d508fb8d46a40aadcf8954b53bdd3e",
+      "acquisition": "GitHub contents API per file (public repo)",
+      "acquisition_sha256": "n/a (per-file API payloads; upstream golden trace hashed separately)",
+      "method": "same comment/string-aware code-region instrument as toe-sylva-markers",
+      "scope": "32 .lean files, 9,293 lines, toolchain leanprover/lean4:v4.30.0",
+      "regenerator": "not automated upstream; instrument described in the artifact",
+      "generated_on": "2026-12-10",
+      "supports": [
+        "registry/reference-positive-cases.json RP-SW-LEAN-2026 self_verified_counts"
+      ]
+    }
+  ]
+}
