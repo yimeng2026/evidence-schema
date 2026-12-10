@@ -39,7 +39,7 @@
 |---|---|---|---|
 | `sorry` | 5,749 | **571** | 41,947 |
 | `admit` | 223 | **200** | 223 |
-| `axiom` 声明 | **0** | **0** | 263 |
+| `axiom` 声明 | 411 | **260**（83 文件 / 200 唯一名） | 263（数量级基本正确，见附录 A） |
 | `opaque` 声明 | **0** | **0** | （并入 263） |
 | `native_decide` | 43 | **35** | 43 |
 
@@ -77,3 +77,41 @@
 Zenodo 上已发布的 RIA 版本（v1.6–v1.8，含 DOI）正文带有 §1 的错误数字。
 Zenodo 记录不可删除，标准做法是**发布带勘误说明的新版本**并保留旧版本，
 concept DOI 不变。发布新版本属对外的不可逆动作，**待你明确同意后执行**。
+
+---
+
+## 附录 A（2026-12-10 二次更正）：`axiom` 数被我自己算成了 0
+
+本文 §3 表格原写 `axiom` 声明 **0**，据此宣称"263 个未验证假设"的旧指控不成立。
+**该结论错误，现予更正**：
+
+- 根因：首轮复算里 `^\s*(?:private\s+|protected\s+)?axiom\s+…` 这类**行首锚定**正则
+  **编译时漏了 `re.M`**，于是 `^` 只匹配整段文本的偏移 0，计数恒为 0。
+- 更正后（同一 pinned commit、同一份归档、仅修正正则）：
+  **`axiom` 声明 260 条，分布在 83 个文件，200 个唯一名字；`opaque` 仍为 0。**
+- 具名样本（逐字来自源码）：`axiom CookLevin`、`axiom CircuitSAT_is_NPComplete`、
+  `axiom yang_mills_mass_gap_axiom`、`axiom hodge_conjecture_axiom`、
+  `axiom BSD_known_rank_0`、`axiom FirstFourZerosRH`、`axiom beale_kato_majda_criterion`、
+  `axiom majorana_anticommutation`、`axiom ER_EPR`、`axiom BerryPhase_GaugeInvariance`。
+
+### 因此哪些结论成立、哪些不成立
+
+| 结论 | 状态 |
+|---|---|
+| `41,947 sorry`、`142,037 文件`、`26,892,120 声明` 属 Mathlib 污染，撤回 | **成立**（复算 571 / 22,453 / 648,670） |
+| `axiom = 0`，故"263 未验证假设"指控撤销 | **不成立**，撤销本条；真值 260，旧数 263 在数量级上基本正确 |
+| TOE-SYLVA 的核心问题是 SID-F7（占位 + 从未构建） | 成立 |
+| SID-F6（无归属公理发明）**重新列入**：把 Cook-Levin、NP 完全性、Yang–Mills 质量间隙、Hodge 猜想、BSD 已知秩、RH 前四个零点等**未证或归属存疑的命题直接写成 `axiom`** | **成立，且是本次最实质的发现** |
+
+### 制度性收获
+
+这条错误是**由我们自己新建的 CI 复算闸门抓出来的**：`--recount` 在 runner 上失败后查日志，
+发现 `axiom_decl committed=0 recomputed=260`。可见：
+1. 计数结论必须**枚举样本逐字核对**，不能只信一个总数；
+2. 锚定行首的正则一律显式 `re.M`，并在测试里放一个"第二行也能命中"的用例；
+3. 复算与既有产物不一致时，先假设**仪器错了**，而不是先怀疑对方。
+
+另记：GitHub 对同一 commit 生成的归档**字节随端点不同**（api `116,373,879 B / ec75fd8d…`，
+codeload `116,366,940 B / 3e2e7bee…`），故可复现性锚点改为
+**manifest root**（对 sorted(path, sha256(file)) 求哈希，两端一致：`d4a594af…`，26,223 个文件），
+归档 digest 降级为参考信息。

@@ -8,7 +8,10 @@
   "scope": {
     "lean_files": 22453,
     "skipped_over_2MB": 1,
-    "lean_bytes": 118397609
+    "lean_bytes": 118397609,
+    "lean_files_total": 22453,
+    "lean_files_le_2mb": 22452,
+    "bookkeeping_note": "lean_files counts every .lean member incl. the single >2MB file; marker counts are over the 22,452 files <=2MB"
   },
   "instrument": "word-boundary regex over (a) whole text and (b) code regions after stripping -- line comments, /- -/ block comments and string bodies",
   "markers": {
@@ -23,7 +26,7 @@
     "code_region": {
       "sorry": 571,
       "admit": 200,
-      "axiom_decl": 0,
+      "axiom_decl": 260,
       "opaque_decl": 0,
       "native_decide": 35,
       "classical_star": 0
@@ -328,5 +331,109 @@
     "why_invalid": "computed over a local mixed tree (C:\\mwtmp\\gh\\slim and two siblings) that is not a commit-pinned snapshot of the repo and includes vendored Mathlib; three trees gave three different values"
   },
   "generated_on": "2026-12-10",
-  "tool_sha256_local": "639d589cbeb9cf8b1328c6b72b4d21f588c46ffb854a617e72d200d7be807892"
+  "tool_sha256_local": "639d589cbeb9cf8b1328c6b72b4d21f588c46ffb854a617e72d200d7be807892",
+  "content_anchor": {
+    "kind": "manifest_root",
+    "definition": "sha256 over sorted lines of '<repo-relative path>\\0<sha256 of file bytes>' for every file in the archive of the pinned commit",
+    "value": "d4a594af43daf66128764f2b37407be3e176a9882c8ae7046cf103b454210db9",
+    "files_covered": 26223,
+    "verified_identical_across_endpoints": true
+  },
+  "tarball_sha256_note": "Informational only. GitHub regenerates tarballs, so the same commit yields different archive bytes depending on the endpoint (api.github.com vs codeload). Reproducibility must be asserted on the manifest root, not the archive digest.",
+  "archive_variants_observed": {
+    "api.github.com": {
+      "bytes": 116373879,
+      "sha256": "ec75fd8dd5a56c270bb25d715a3f12a17463ba2b9b23ffffa5aff9fd7424b23c"
+    },
+    "codeload": {
+      "bytes": 116366940,
+      "sha256": "3e2e7beee6873b3312d51bc1e51b62f275a7be6c8415113b9557f8b4fe9d0d86"
+    }
+  },
+  "recount_2026_12_10": {
+    "source": "codeload tar.gz",
+    "bytes": 116366940,
+    "manifest_root": "d4a594af43daf66128764f2b37407be3e176a9882c8ae7046cf103b454210db9",
+    "agrees_with_committed_counts": true
+  },
+  "axiom_detail": {
+    "files_with_axioms": 83,
+    "unique_axiom_names": 200,
+    "top_files": {
+      "sylva_formalization/SylvaFormalization/Computability/CNFEncoding.lean": 11,
+      "sylva_formalization/SylvaFormalization/Computability/PolynomialTime.lean": 11,
+      "sylva_formalization/SylvaFormalization/archive/BSD_Rank_amputated.lean": 11,
+      "archive/sylva_complete/NavierStokes.lean": 10,
+      "sylva_formalization/SylvaFormalization/archive/v5_4x/SelbergZeta_SpectralTheory_v5_42.lean": 10,
+      "academic/desktop_zip_extracted/04_NavierStokes_Formalization_Fixed.lean": 8,
+      "sylva_formalization/SylvaFormalization/MillenniumProblems/NavierStokes.lean": 8,
+      "sylva_formalization/SylvaFormalization/NavierStokes.lean": 7,
+      "sylva_formalization/SylvaFormalization/NavierStokes_DEEP_COMPLETED.lean": 7,
+      "sylva_formalization/SylvaFormalization/NavierStokes_REVISED.lean": 7,
+      "sylva_formalization/SylvaFormalization/SYLVA_Creativity.lean": 7,
+      "sylva_formalization/SylvaFormalization/SYLVA_Resilience.lean": 7
+    },
+    "sample_names": [
+      "AdaptiveResilienceImprovement",
+      "AgeOfUniverse_HubbleTime_relation",
+      "BSD_known_rank_0",
+      "BSD_known_rank_1",
+      "BerryConnection_AsPrincipalBundleConnection",
+      "BerryConnection_GaugeTransformationLaw",
+      "BerryCurvature_KuboFormula",
+      "BerryPhase_GaugeInvariance",
+      "BlackHoleInformation",
+      "BlochBasisCompleteness",
+      "BlochState.differentiable",
+      "BrillouinZone_IsTorus",
+      "BulkBoundaryCorrespondence2D",
+      "CNFEncodingPolynomialClauses",
+      "CNFEncodingPolynomialSize",
+      "CNFEncodingPolynomial_holds",
+      "CNFEncoding_completeness",
+      "CNFEncoding_soundness",
+      "ChernNumberInteger",
+      "CircuitSAT_is_NPComplete",
+      "CookLevin",
+      "CookLevinReduction",
+      "DensityOperatorLog",
+      "DensityOperatorTrace",
+      "ER_EPR",
+      "EcosystemResiliencePositive",
+      "FMO_classical_limit",
+      "FMO_quantum_advantage",
+      "FinancialContagionNonlinear",
+      "FirstChernNumber_Integrality"
+    ],
+    "notable_axioms": [
+      "BSD_known_rank_0",
+      "BSD_known_rank_1",
+      "BerryConnection_AsPrincipalBundleConnection",
+      "BerryConnection_GaugeTransformationLaw",
+      "BerryCurvature_KuboFormula",
+      "BerryPhase_GaugeInvariance",
+      "CircuitSAT_is_NPComplete",
+      "CookLevin",
+      "CookLevinReduction",
+      "ER_EPR",
+      "FirstFourZerosRH",
+      "NonAbelBerryConnection_AbelLimit",
+      "RH_statement",
+      "SATVerifierPolyTime",
+      "SAT_CircuitSAT_equivalent",
+      "SAT_in_NP",
+      "SAT_in_P_implies_P_eq_NP",
+      "SAT_is_NPComplete",
+      "StratifiedBerryPhaseTheorem",
+      "ThreeSAT_is_NPComplete",
+      "WeilExplicitFormula_Riemann",
+      "YangMillsHamiltonian",
+      "Z2BerryPhase",
+      "beale_kato_majda_criterion",
+      "exteriorDerivativeOfBerryConnection",
+      "fderiv_commute_Berry",
+      "majorana_anticommutation"
+    ]
+  },
+  "counting_bug_note": "The first recount reported axiom_decl=0 and opaque=0 because those patterns were compiled WITHOUT re.M, so '^' matched only the start of the whole text. Re-run with re.M gives axiom_decl=260 across 83 files. The earlier retraction of the '263 axioms' figure was therefore an over-correction: that figure was approximately correct (Mathlib itself declares almost no axioms). The 41,947 sorry / 142,037 files / 26,892,120 declarations retractions STAND (those were Mathlib-inflated)."
 }

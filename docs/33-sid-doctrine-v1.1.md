@@ -273,7 +273,7 @@ structure SuspicionCertificate where
 | 不依赖 Mathlib 的独立文件 | 3,172，其中 **3,158 是空文件** | 扫描 + 分类 |
 | 含定理且非纯 Mathlib 依赖的文件 | **8**，**8/8 编译失败** | 真跑 lean/lake |
 | 配好 mathlib 缓存的 CI 真编译门 | **`RESULT pass=0 fail=7`**，`lake build` → `build failed` | GitHub Actions 实测 |
-| 语料标记总量 | 代码区 **571 `sorry` / 200 `admit` / 0 `axiom` / 0 `opaque` / 35 `native_decide`**（词级 5,749 / 223 / 0 / 0 / 43） | TOE-SYLVA @ `dfc8b037475d0487c2966b3afd03f0c473cb9f10`（tarball sha256 `ec75fd8d…424b23c`），剥注释与字符串后统计；**旧值 41,947 与 263 已撤回**（取自含 vendored Mathlib 的本地杂树），见 PR #55 |
+| 语料标记总量 | 代码区 **571 `sorry` / 200 `admit` / 260 `axiom` / 0 `opaque` / 35 `native_decide`**（词级 5,749 / 223 / 411 / 0 / 43） | TOE-SYLVA @ `dfc8b037475d0487c2966b3afd03f0c473cb9f10`（tarball sha256 `ec75fd8d…424b23c`），剥注释与字符串后统计；**旧值 41,947 与 263 已撤回**（取自含 vendored Mathlib 的本地杂树），见 PR #55 |
 
 **关键不对称（F7 的教科书实例）**：同一仓库里旧的 `Core Sorry Audit` 与 `Lean Core Build (four targets)`
 两个作业**一直是绿的**——前者只做 grep 式 `sorry` 计数，后者只构建四个目标。
