@@ -122,3 +122,56 @@ SAT∉P"，而是**以公理形态把答案写进前提**。对应 **SID-F2（�
 1. ~~逐条判定 260 条公理~~ **已完成**（见 §6 分类与 §8 逐字案例）；余下是把 10 + 24 两类整理成可提交清单；
 2. 若能修复语法/构建，用 kernel 的 `#print axioms` 复核真实依赖（文本引用 ≠ kernel 依赖）；
 3. 把 51 个身份冲突整理成可提交的 issue 清单（对外需授权）。
+
+## 11. 对象来源分析（对照被钉住的 Mathlib）
+
+对照基准：`lakefile.lean` 中 `require mathlib ... @ 8a178386ffc0f5fef0b77738bb5449d50efeea95`，
+本地 `.lake/packages/mathlib` 的 `git rev-parse HEAD` 与该 rev **一致**，`git describe` 为 `v4.29.0`，
+工具链 `leanprover/lean4:v4.29.0`。扫描 7,871 个 `Mathlib/*.lean`，得 167,964 个声明标签。
+
+| 指标 | 值 |
+|---|---|
+| 公理陈述中至少出现一个「仅语料定义」的概念 | **186 / 260** |
+| 公理陈述里**没有任何**标识符见于 Mathlib | **115 / 260** |
+
+被检查的关键概念在 Mathlib 中的出现次数（字符串级）：
+
+| 概念名 | Mathlib | 结论 |
+|---|---|---|
+| `MassGap` / `massGap` | 0 / 0 | 语料自造 |
+| `HodgeConjecture` / `PureHodgeStructure` | 0 / 0 | 语料自造 |
+| `GlobalRegularity` | 0 | 语料自造 |
+| `PClass` / `NPClass` / `IsNPComplete` / `CNFFormula` | 0 | 语料自造 |
+| `ShortWeierstrassCurve` | 0 | 语料自造（Mathlib 有 `WeierstrassCurve`） |
+| `IsNontrivialZero` / `nontrivialZero` | 0 | 语料自造 |
+| `DensityMatrix` / `partialTrace` / `vonNeumannEntropy` | 0 | 语料自造 |
+| `npComplete`/`NPComplete`/`npHard`/`PolynomialTime`/`Cook`/`"P = NP"` | 0 | **Mathlib 无 NP 完全性形式化** |
+| `riemannZeta` | 175（15 文件） | Mathlib 有；**语料又自定义同名对象（遮蔽）** |
+| `EllipticCurve` | 45（16 文件） | Mathlib 有 |
+| `entropy` | 121（7 文件） | Mathlib 有（Shannon/二进制熵） |
+| `BSD`/`Birch`/`Navier`/`Beale`/`Majda`/`Leray` | 0 | Mathlib 无此理论 |
+
+### 公平表述
+
+自造定义**本身不是错**：Mathlib v4.29.0 里根本没有 NP 完全性、Navier–Stokes、Yang–Mills
+质量间隙、BSD 的形式化，语料若要做这些题目，必须自建词汇。
+问题在于**自建词汇之后把该领域的核心命题写成 `axiom`**：
+
+- `CNFFormula` / `IsNPComplete` 是自造的，但 Cook–Levin（1971）是**已证明的定理**；
+  把它写成 `axiom CookLevin` 而非证明，就不是"形式化"而是"假设"。
+- `riemannZeta` 在 Mathlib 已有权威定义（含函数方程、零点相关结果），
+  语料另立同名定义并据其宣称 RH 相关结论 ⇒ 结论只关于**替身对象**（FA-F1）。
+
+### 可执行的更正建议（按性价比）
+
+1. 删除语料自定义的 `riemannZeta`，改 `import Mathlib.NumberTheory.LSeries.RiemannZeta`；
+2. 用 Mathlib 的 `WeierstrassCurve` 替换 `ShortWeierstrassCurve`；
+3. 若要谈 NP 完全性，先向 Mathlib 提交 `PolynomialTime`/`NPComplete` 的**基础定义与 Cook–Levin 证明**
+   （或引用已形式化他的库），而不是 `axiom`；
+4. 对 186 条含自造谓词的公理逐条标注"是否等价于某已知定理"，形成可审查清单。
+
+### 方法边界
+
+名称级比对是**必要非充分**：不同名也可能数学等价（需人工/编译核验）；
+且由于该包**从未编译成功**，以上均非 kernel 事实。明细 CSV：
+`reports/toe-sylva-axioms-mathlib-provenance-dfc8b03747.csv`（260 行）。
