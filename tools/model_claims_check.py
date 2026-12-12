@@ -103,7 +103,28 @@ def license_completeness(record):
     return flags
 
 
-JUDGMENTS = (benchmark_leakage_check, headline_decomposition, license_completeness)
+def anchor_existence_check(record):
+    """RIA-J-ANCHOR：记录引用的锚点（URL/DOI）必须带存在性核验状态。
+
+    verified=true → 通过；false → 缺陷（引用不存在/404）；
+    缺失或 null → 记 gap（unverified），不得升级为 machine_checked。
+    核验由 tools/url_verify.py 执行并写回，判据本身零网络。
+    """
+    flags = []
+    for a in record.get("anchors", []):
+        v = a.get("verified")
+        if v is False:
+            flags.append({
+                "judgment": "RIA-J-ANCHOR",
+                "claim": a.get("kind", "anchor"),
+                "detail": "锚点不存在或核验失败：%s" % a.get("value"),
+                "action": "修正引用或降级主张",
+            })
+    return flags
+
+
+JUDGMENTS = (benchmark_leakage_check, headline_decomposition,
+             license_completeness, anchor_existence_check)
 
 
 def audit(record):

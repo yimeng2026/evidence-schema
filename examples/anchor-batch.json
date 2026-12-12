@@ -1,0 +1,71 @@
+{
+ "id": "BATCH-MODELCLAIMS-2026-12",
+ "product": "Sage-Med / RADAR / VCC anchors（人工锚定，待 url_verify 机器核验写回）",
+ "anchors": [
+  {
+   "kind": "arxiv",
+   "value": "arXiv:2611.34575",
+   "url": "https://arxiv.org/abs/2611.34575",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:46"
+  },
+  {
+   "kind": "hf",
+   "value": "Sage-Med/Sage-Med-Preview",
+   "url": "https://huggingface.co/Sage-Med/Sage-Med-Preview",
+   "http_status": 401,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:47"
+  },
+  {
+   "kind": "gh",
+   "value": "Sage-Med/Sage-Med-Preview",
+   "url": "https://github.com/Sage-Med/Sage-Med-Preview",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:48"
+  },
+  {
+   "kind": "doi",
+   "value": "10.1126/science.aec6129",
+   "url": "https://doi.org/10.1126/science.aec6129",
+   "http_status": 403,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:50"
+  },
+  {
+   "kind": "zenodo",
+   "value": "21271172",
+   "url": "https://zenodo.org/records/21271172",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:52"
+  },
+  {
+   "kind": "gh",
+   "value": "ArcInstitute/cell-eval",
+   "url": "https://github.com/ArcInstitute/cell-eval",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:53"
+  },
+  {
+   "kind": "gh",
+   "value": "Illumina/CellularAI",
+   "url": "https://github.com/Illumina/CellularAI",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T17:38:54"
+  },
+  {
+   "kind": "fake-hallucinated",
+   "value": "models/sagemed/sagemed-preview (提取层幻觉样例，必须 verified=false)",
+   "url": "https://huggingface.co/models/sagemed/sagemed-preview",
+   "http_status": 404,
+   "verified": false,
+   "checked_at": "2026-12-12T17:38:55"
+  }
+ ],
+ "claims": []
+}

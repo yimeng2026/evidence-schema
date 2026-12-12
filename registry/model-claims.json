@@ -52,6 +52,18 @@
         "expected": "PASSES"
       }
     }
+    {
+      "id": "RIA-J-ANCHOR",
+      "name": "anchor_existence_check",
+      "statement": "主张记录引用的锚点（URL/DOI）必须带存在性核验状态；核验失败=缺陷，未核验=不得升级证据级——直接源于本项目实测：双小模型共识提取仍编造了不存在的 HF/GitHub URL，模型共识不能替代存在性核验。",
+      "formal": "∃ anchor: verified=false ⇒ DEFECT；verified=null ⇒ gap(unverified)",
+      "severity": "defect / upgrade-block",
+      "anchor_case": {
+        "product": "evidence-schema 自测（2026-12-12）",
+        "facts": "claim_extract 双模型一致输出 models/sagemed/... 等不存在 URL；needs_review 为空——共识≠真，存在性必须机器核验",
+        "expected": "FIRES on verified=false"
+      }
+    }
   ],
   "honest_boundaries": [
     "判据作用于结构化主张记录（record），不猜测原文；记录由提取层或人工按 schema 建立，提取层可双模型互证（见 tools/claim_extract.py）",
