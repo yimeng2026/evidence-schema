@@ -51,7 +51,7 @@
         "facts": "GitHub 仓含 LICENSE（CC BY-NC-SA 4.0）+ THIRD_PARTY_LICENSES.md + Zenodo 归档 21271172",
         "expected": "PASSES"
       }
-    }
+    },
     {
       "id": "RIA-J-ANCHOR",
       "name": "anchor_existence_check",
@@ -63,11 +63,47 @@
         "facts": "claim_extract 双模型一致输出 models/sagemed/... 等不存在 URL；needs_review 为空——共识≠真，存在性必须机器核验",
         "expected": "FIRES on verified=false"
       }
+    },
+    {
+      "id": "RIA-J-JUDGECONFLICT",
+      "name": "judge_conflict",
+      "statement": "以 LLM-as-judge 评分、且同场对标其他模型者，裁判与被评模型不得同族（尤其同版本）；存在同源而未声明裁判独立性/隔离方案 ⇒ 缺陷。裁判为自家或同族模型时，自评偏好不可排除。",
+      "formal": "∃ j∈judges, m∈compared: family(j)=family(m) ∧ ¬judge_independence_declared ⇒ DEFECT",
+      "severity": "claim-downgrade: 结论标注 'judge-model-conflict-undeclared'",
+      "anchor_case": {
+        "product": "未来医生 MedGPT (Future Doctor, 2026-11 复杂肺癌实验)",
+        "facts": "三个 AI 裁判 GPT-5.5/Claude Opus 4.7/Gemini 3.1 Pro；同场对标 GPT-5.4/Claude Opus 4.7/Gemini 3.1 Pro——Claude、Gemini 裁判与被测同一版本，GPT 同族；公司未声明裁判独立性（Pandaily 2026-11-16 明确点出该缺陷）",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "Cell-Eval / 盲审+固定规则+人工复核且裁判与被测异族",
+        "facts": "裁判与被对标模型无家族重叠，或已披露裁判-被测隔离/异族裁判",
+        "expected": "PASSES"
+      }
+    },
+    {
+      "id": "RIA-J-ENDPOINT",
+      "name": "endpoint_surrogate",
+      "statement": "以'胜过人类医生'为标题主张者，必须声明测量终点是替代终点（书面方案得分/基准分）还是患者结局；测量替代终点却未声明即按缺陷处理——标题数字不得读作临床获益。",
+      "formal": "superior_to_humans ∧ endpoint.type='surrogate' ∧ ¬surrogate_declared ⇒ DEFECT",
+      "severity": "headline-must-declare-endpoint",
+      "anchor_case": {
+        "product": "未来医生 MedGPT (2026-11)",
+        "facts": "标题'88:12 战胜 250 名三甲医生'；研究团队承认'评估的是诊疗方案，而非方案实施后的患者结局'（书面方案得分，40 例未公开病例），标题未并列声明终点类型",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "前瞻性患者结局 RCT 或已声明 surrogate 的方案",
+        "facts": "终点为患者结局，或标题已并列'方案得分（非患者结局）'",
+        "expected": "PASSES"
+      }
     }
   ],
   "honest_boundaries": [
     "判据作用于结构化主张记录（record），不猜测原文；记录由提取层或人工按 schema 建立，提取层可双模型互证（见 tools/claim_extract.py）",
     "leakage_check 判定的是'是否声明筛查'，不是'是否存在泄漏'——前者可复算，后者需数据级审计",
-    "headline_decomposition 需要 ablation 数字（官方或复算给出）；无 ablation 数据时判据跳过并记录 gap"
+    "headline_decomposition 需要 ablation 数字（官方或复算给出）；无 ablation 数据时判据跳过并记录 gap",
+    "judge_conflict 依一手报道的裁判名单与被对标名单做家族归一，未知家族返回 None 不误报；终点/裁判名单未登记时判据不猜测，转 gap",
+    "MedGPT 案例锚点事实来自多源一手报道（腾讯新闻/智东西/Pandaily/VCBeat 2026-11）；数字均厂商自报、同行评审状态未明，判据只判'缺陷披露'不判'效果真伪'；NMPA 注册主张属可独立核验的监管锚，另列登记面分层"
   ]
 }

@@ -1,12 +1,24 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "model-claim record (input to RIA-J-BENCHLEAK / HEADLINE / LICENSE)",
+  "title": "model-claim record (input to RIA-J-BENCHLEAK / HEADLINE / LICENSE / ANCHOR / JUDGECONFLICT / ENDPOINT)",
   "type": "object",
   "required": ["id", "product", "claims"],
   "properties": {
     "id": {"type": "string"},
     "product": {"type": "string"},
     "source": {"type": "string", "description": "一手出处（arXiv/HF/GitHub/新闻带URL）"},
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "verified"],
+        "properties": {
+          "kind": {"type": "string"},
+          "value": {"type": "string"},
+          "verified": {"type": ["boolean", "null"], "description": "true/false=已核验存在/不存在；null=未核验(记 gap，不得升级)"}
+        }
+      }
+    },
     "release": {
       "type": "object",
       "properties": {
@@ -26,7 +38,10 @@
             "declared": {"type": "boolean"},
             "scope": {"type": "string", "description": "如 'private hospital data only' / 'public+private'"}
           }
-        }
+        },
+        "judges": {"type": "array", "items": {"type": "string"}, "description": "LLM-as-judge 裁判模型名"},
+        "compared_models": {"type": "array", "items": {"type": "string"}, "description": "同场对标/比较的模型名"},
+        "judge_independence_declared": {"type": "boolean", "default": false, "description": "是否已披露裁判-被测隔离或异族裁判"}
       }
     },
     "claims": {
@@ -38,6 +53,15 @@
         "properties": {
           "text": {"type": "string"},
           "headline": {"type": "boolean", "default": false},
+          "superior_to_humans": {"type": "boolean", "default": false, "description": "标题主张'胜过人类医生'"},
+          "endpoint": {
+            "type": ["object", "null"],
+            "properties": {
+              "type": {"type": ["string", "null"], "enum": ["surrogate", "patient_outcome", null], "description": "替代终点(方案得分/基准分) 还是患者结局"},
+              "measure": {"type": "string"},
+              "surrogate_declared": {"type": "boolean", "default": false, "description": "标题是否已声明该终点为替代终点"}
+            }
+          },
           "public_benchmark_avg": {
             "type": ["object", "null"],
             "properties": {

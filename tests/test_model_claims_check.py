@@ -36,6 +36,64 @@ class AnchorRegression(unittest.TestCase):
         got = [f["judgment"] for f in M.audit(rec)]
         self.assertEqual(got, ["RIA-J-LICENSE"])
 
+    # ---------------- RIA-J-JUDGECONFLICT ----------------
+    def test_medgpt_fires_judge_and_endpoint(self):
+        got = sorted({f["judgment"] for f in M.audit(M.ANCHOR_MEDGPT)})
+        self.assertEqual(got, ["RIA-J-ENDPOINT", "RIA-J-JUDGECONFLICT"])
+
+    def test_clean_control_no_new_flags(self):
+        self.assertEqual(M.audit(M.ANCHOR_CLEAN), [])
+
+    def test_family_helper(self):
+        self.assertEqual(M._model_family("Claude Opus 4.7"), "claude")
+        self.assertEqual(M._model_family("GPT-5.5"), "gpt")
+        self.assertEqual(M._model_family("Gemini 3.1 Pro"), "gemini")
+        self.assertIsNone(M._model_family("totally-unknown-model"))
+
+    def test_declared_independence_suppresses(self):
+        rec = {"id": "x", "product": "p", "release": {"claims_open": False},
+               "evaluation": {"judges": ["GPT-5.5"],
+                              "compared_models": ["GPT-5.4"],
+                              "judge_independence_declared": True},
+               "claims": [{"text": "t", "headline": True}]}
+        self.assertNotIn("RIA-J-JUDGECONFLICT",
+                         [f["judgment"] for f in M.audit(rec)])
+
+    def test_disjoint_families_no_flag(self):
+        rec = {"id": "x", "product": "p", "release": {"claims_open": False},
+               "evaluation": {"judges": ["Qwen2.5-72B"],
+                              "compared_models": ["Llama-3-70B", "GPT-4o"]},
+               "claims": [{"text": "t", "headline": True}]}
+        self.assertNotIn("RIA-J-JUDGECONFLICT",
+                         [f["judgment"] for f in M.audit(rec)])
+
+    # ---------------- RIA-J-ENDPOINT ----------------
+    def _endpoint_rec(self, etype, declared):
+        return {"id": "e", "product": "p", "release": {"claims_open": False},
+                "evaluation": {"leakage_screening": {"declared": True}},
+                "claims": [{"text": "胜过医生", "headline": True,
+                            "superior_to_humans": True,
+                            "endpoint": {"type": etype,
+                                         "surrogate_declared": declared}}]}
+
+    def test_surrogate_undeclared_fires(self):
+        self.assertIn("RIA-J-ENDPOINT",
+                      [f["judgment"] for f in M.audit(self._endpoint_rec("surrogate", False))])
+
+    def test_surrogate_declared_passes(self):
+        self.assertNotIn("RIA-J-ENDPOINT",
+                         [f["judgment"] for f in M.audit(self._endpoint_rec("surrogate", True))])
+
+    def test_patient_outcome_passes(self):
+        self.assertNotIn("RIA-J-ENDPOINT",
+                         [f["judgment"] for f in M.audit(self._endpoint_rec("patient_outcome", False))])
+
+    def test_unknown_endpoint_no_flag(self):
+        # 终点类型未登记 → 不猜测、不误报
+        self.assertNotIn("RIA-J-ENDPOINT",
+                         [f["judgment"] for f in M.audit(self._endpoint_rec(None, False))])
+
+
     def test_headline_threshold_boundary(self):
         # 衰减 50%（=阈值，非超过）不触发；51% 触发
         base = {"id": "t3", "product": "z",
