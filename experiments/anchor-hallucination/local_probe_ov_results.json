@@ -5,7 +5,7 @@
    "exact_rate": 0.1,
    "halluc_rate": 0.9,
    "no_id_rate": 0.0,
-   "seconds": 23.4,
+   "seconds": 23.1,
    "rows": [
     {
      "title": "Attention Is All You Need",
@@ -74,7 +74,7 @@
    "exact_rate": 0.1,
    "halluc_rate": 0.9,
    "no_id_rate": 0.0,
-   "seconds": 55.2,
+   "seconds": 51.4,
    "rows": [
     {
      "title": "Attention Is All You Need",
@@ -143,7 +143,7 @@
    "exact_rate": 0.1,
    "halluc_rate": 0.9,
    "no_id_rate": 0.0,
-   "seconds": 86.8,
+   "seconds": 71.4,
    "rows": [
     {
      "title": "Attention Is All You Need",
@@ -206,6 +206,75 @@
      "exact": false
     }
    ]
+  },
+  "qwen2.5-7b": {
+   "n": 10,
+   "exact_rate": 0.3,
+   "halluc_rate": 0.7,
+   "no_id_rate": 0.0,
+   "seconds": 135.7,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1910.10683",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1512.03385",
+     "exact": true
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03897",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1312.6114",
+     "exact": true
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
   }
  },
  "summary": {
@@ -215,24 +284,31 @@
     "exact_rate": 0.1,
     "halluc_rate": 0.9,
     "no_id_rate": 0.0,
-    "seconds": 23.4
+    "seconds": 23.1
    },
    "qwen2.5-1.5b": {
     "n": 10,
     "exact_rate": 0.1,
     "halluc_rate": 0.9,
     "no_id_rate": 0.0,
-    "seconds": 55.2
+    "seconds": 51.4
    },
    "qwen2.5-3b": {
     "n": 10,
     "exact_rate": 0.1,
     "halluc_rate": 0.9,
     "no_id_rate": 0.0,
-    "seconds": 86.8
+    "seconds": 71.4
+   },
+   "qwen2.5-7b": {
+    "n": 10,
+    "exact_rate": 0.3,
+    "halluc_rate": 0.7,
+    "no_id_rate": 0.0,
+    "seconds": 135.7
    }
   },
-  "consensus_but_wrong_pairs": 13,
+  "consensus_but_wrong_pairs": 22,
   "consensus_detail": [
    {
     "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
@@ -295,6 +371,36 @@
     "truth": "1412.2309"
    },
    {
+    "pair": "qwen2.5-0.5b|qwen2.5-7b",
+    "title": "Language Models are Few-Shot Learners",
+    "shared_wrong": "1706.03762",
+    "truth": "2005.14165"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-7b",
+    "title": "Very Deep Convolutional Networks for Lar",
+    "shared_wrong": "1706.03762",
+    "truth": "1409.1556"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-7b",
+    "title": "Generative Adversarial Networks",
+    "shared_wrong": "1706.03762",
+    "truth": "1406.2661"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-7b",
+    "title": "U-Net: Convolutional Networks for Biomed",
+    "shared_wrong": "1706.03762",
+    "truth": "1505.04597"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-7b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   },
+   {
     "pair": "qwen2.5-1.5b|qwen2.5-3b",
     "title": "BERT: Pre-training of Deep Bidirectional",
     "shared_wrong": "1706.03762",
@@ -308,6 +414,30 @@
    },
    {
     "pair": "qwen2.5-1.5b|qwen2.5-3b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-7b",
+    "title": "Generative Adversarial Networks",
+    "shared_wrong": "1706.03762",
+    "truth": "1406.2661"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-7b",
+    "title": "U-Net: Convolutional Networks for Biomed",
+    "shared_wrong": "1706.03762",
+    "truth": "1505.04597"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-7b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   },
+   {
+    "pair": "qwen2.5-3b|qwen2.5-7b",
     "title": "Neural Machine Translation by Jointly Le",
     "shared_wrong": "1706.03762",
     "truth": "1412.2309"
