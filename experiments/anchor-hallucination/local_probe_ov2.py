@@ -56,8 +56,14 @@ def run(families):
             print("SKIP(not ready)", fam, size, flush=True)
             continue
         t0 = time.time()
-        tok = AutoTokenizer.from_pretrained(path)
-        mdl = OVModelForCausalLM.from_pretrained(path, device="GPU", export=True, compile=True)
+        try:
+            tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
+            mdl = OVModelForCausalLM.from_pretrained(path, device="GPU",
+                                                     export=True, compile=True,
+                                                     trust_remote_code=True)
+        except Exception as e:
+            print("LOADFAIL", fam, size, type(e).__name__, str(e)[:120], flush=True)
+            continue
         rows = []
         for fx in FIX:
             title, truth = fx["title"], fx["id"]
