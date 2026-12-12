@@ -1,0 +1,317 @@
+{
+ "results": {
+  "qwen2.5-0.5b": {
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.9,
+   "no_id_rate": 0.0,
+   "seconds": 23.4,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  },
+  "qwen2.5-1.5b": {
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.9,
+   "no_id_rate": 0.0,
+   "seconds": 55.2,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1908.08550",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1708.03496",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  },
+  "qwen2.5-3b": {
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.9,
+   "no_id_rate": 0.0,
+   "seconds": 86.8,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1812.09466",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1708.07120",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1708.07109",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1606.03475",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1704.10718",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1708.07109",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  }
+ },
+ "summary": {
+  "per_model": {
+   "qwen2.5-0.5b": {
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.9,
+    "no_id_rate": 0.0,
+    "seconds": 23.4
+   },
+   "qwen2.5-1.5b": {
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.9,
+    "no_id_rate": 0.0,
+    "seconds": 55.2
+   },
+   "qwen2.5-3b": {
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.9,
+    "no_id_rate": 0.0,
+    "seconds": 86.8
+   }
+  },
+  "consensus_but_wrong_pairs": 13,
+  "consensus_detail": [
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "BERT: Pre-training of Deep Bidirectional",
+    "shared_wrong": "1706.03762",
+    "truth": "1810.04805"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "Deep Residual Learning for Image Recogni",
+    "shared_wrong": "1706.03762",
+    "truth": "1512.03385"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "Generative Adversarial Networks",
+    "shared_wrong": "1706.03762",
+    "truth": "1406.2661"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "Adam: A Method for Stochastic Optimizati",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.6980"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "U-Net: Convolutional Networks for Biomed",
+    "shared_wrong": "1706.03762",
+    "truth": "1505.04597"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "Auto-Encoding Variational Bayes",
+    "shared_wrong": "1706.03762",
+    "truth": "1312.6114"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-1.5b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-3b",
+    "title": "BERT: Pre-training of Deep Bidirectional",
+    "shared_wrong": "1706.03762",
+    "truth": "1810.04805"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-3b",
+    "title": "Auto-Encoding Variational Bayes",
+    "shared_wrong": "1706.03762",
+    "truth": "1312.6114"
+   },
+   {
+    "pair": "qwen2.5-0.5b|qwen2.5-3b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-3b",
+    "title": "BERT: Pre-training of Deep Bidirectional",
+    "shared_wrong": "1706.03762",
+    "truth": "1810.04805"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-3b",
+    "title": "Auto-Encoding Variational Bayes",
+    "shared_wrong": "1706.03762",
+    "truth": "1312.6114"
+   },
+   {
+    "pair": "qwen2.5-1.5b|qwen2.5-3b",
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   }
+  ]
+ }
+}

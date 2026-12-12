@@ -26,6 +26,22 @@ Qwen 用 16-token 直答；DeepSeek-R1 用 256-token（让思维链跑完）。
 > 任何模型（哪怕两个不同家族/尺寸一致）给出的 URL/DOI，未经存在性核验一律不得当真。
 > 这正是 RIA-J-ANCHOR 与双模型共识提取层（`tools/claim_extract.py`）的设计动机，本实验给出量化证据。
 
+## 本地 Arc GPU（OpenVINO）尺寸曲线 — 2026-12-12（`local_probe_ov.py` → `local_probe_ov_results.json`）
+隔离环境 `D:\ov_env`（transformers 4.49 + optimum-intel，绕开主链 transformers 5.27 冲突），
+`OVModelForCausalLM(device="GPU")` 跑 Intel Arc 130T（int8 权重压缩）。
+
+| 模型 | exact_rate | halluc_rate | no_id_rate | 失败模式 |
+|---|---|---|---|---|
+| Qwen2.5-0.5B | 0.10 | 0.90 | 0.0 | 全坍缩到 `1706.03762` |
+| Qwen2.5-1.5B | 0.10 | 0.90 | 0.0 | 坍缩为主 + 零星(1908.08550) |
+| Qwen2.5-3B | 0.10 | 0.90 | 0.0 | **幻觉 ID 更多样**(1812.09466/1606.03475/1704.10718) |
+
+### 关键发现（GPU 曲线）
+1. **更大 ≠ 更准**：0.5→3B exact 恒为 0.10、halluc 恒为 0.90；唯一全对的是最高被引的 "Attention Is All You Need"。
+2. **失败模式随尺寸迁移**：小模型"坍缩到记住的那一个 ID"，大模型"自信编造更多样、格式合法的假 ID"——后者更难被正则/格式校验识破，**更危险**，进一步坐实"必须存在性核验、不能只靠格式或共识"。
+3. **共识 ≠ 真**：跨尺寸两两比对，**13 处两个模型输出同一错误 ID**（`consensus_but_wrong_pairs=13`）。
+4. 7B 在后台下载中，完成后补入；Kaggle GPU 侧另有 0.5/1.5/3/7B 曲线（值守接管）。
+
 ## Kaggle GPU（更大尺寸 0.5/1.5/3/7B + 跨尺寸曲线）— 待运行
 kernel `yimenglaoshi/ria-anchor-hallucination-vs-model-size` 提交后长时间 QUEUED（疑免费 GPU 配额耗尽）。
 已设 20 分钟值守任务，跑完自动补曲线入库。本机为 Intel Arc 130T（非 CUDA），可选 OpenVINO 加速，未启用。
