@@ -1,0 +1,107 @@
+{
+ "id": "ANCHOR-CSEDB-2025-NPJDM",
+ "product": "CSEDB (Clinical Safety-Effectiveness Dual-Track Benchmark)",
+ "benchmark": "CSEDB — npj Digital Medicine 9(1), 2025, peer-reviewed open medical-LLM benchmark",
+ "source": "Wang S. et al. A novel evaluation benchmark for medical LLMs illuminating safety and effectiveness in clinical domains. npj Digit Med (2025). DOI 10.1038/s41746-025-02277-8; code+data github.com/Medlinker-MG/CSEDB",
+ "attribution_note": "一手核实：本基准的机构归属为 Medlinker Intelligent and Digital Technology Co., Ltd（医联，北京）+ 北京协和医学院(PUMCH)/多家三甲医院，非'西湖大学'。Medlinker 员工作者即被测模型 MedGPT 的开发方（论文 Competing interests 明示），MedGPT 为基准内最高分模型——属自设基准评估。registry/model-claims.json 消歧义中列出的'西湖大学 MedGPT (2023)'是另一独立对象，勿与本 CSEDB 混淆。",
+ "release": {
+  "claims_open": true,
+  "weights_url": null,
+  "code_url": "https://github.com/Medlinker-MG/CSEDB",
+  "license": "Apache-2.0",
+  "license_file_present": true
+ },
+ "evaluation": {
+  "leakage_screening": {
+   "declared": false,
+   "scope": "论文仅对'结构化提示过拟合'做 design(120)/sealed validation(60) 划分并对提示做 SHA-256 预注册；未见对被测模型训练语料×CSEDB 题库的重叠筛查声明。CSEDB 条目由医师新编，外部通用模型(OpenAI/Google/Anthropic)命中可能性低，但开发方自家 MedGPT 与本基准同作者，未见隔离/去重声明。"
+  },
+  "judges": [
+   "DeepSeek-R1"
+  ],
+  "compared_models": [
+   "Deepseek-R1-0528",
+   "OpenAI-o3 (20250416)",
+   "Gemini-2.5-Pro (20250506)",
+   "Qwen3-235B-A22B",
+   "Claude-3.7-Sonnet (20250219)",
+   "MedGPT"
+  ],
+  "judge_independence_declared": false,
+  "judge_independence_note": "论文对'循环论证'做了部分缓解：在 210 例翻译子集上用第二裁判 GPT-4.1 复核排名一致性(Spearman ρ=1.0)，并称'独立验证以替代裁判模型确认评分模式一致'。但全部主评分（六模型、全量题）仍以被测同族模型 DeepSeek-R1 为默认裁判，未声明对主评分引擎做了裁判-被测隔离，故 headline 层面按未声明独立性处理。"
+ },
+ "endpoint_note": "终点类型=替代终点：CSEDB 测量的是开放式问答的书面答案经 LLM-as-judge 规则化打分（Safety/Effectiveness 加权分），非前瞻患者结局；论文明确'目标不是让模型通过考试'，但也未声称'胜过人类医生'，故未登记 superior_to_humans（见 RESULTS 诚实边界）。",
+ "claims": [
+  {
+   "text": "六模型基准测试总体平均 57.2%（Safety 54.7% / Effectiveness 62.3%），高风险场景下降 13.3%(p<0.0001)；领域垂直模型 MedGPT 综合 0.8952 居首。",
+   "headline": true,
+   "public_benchmark_avg": {
+    "n_benchmarks": 1,
+    "score": 0.572,
+    "basis": "peer-reviewed open benchmark, author/judge-reported (DeepSeek-R1 裁判)"
+   },
+   "margin_ablation": null,
+   "superior_to_humans": false
+  }
+ ],
+ "results_table": {
+  "note": "github README Benchmark Results（overall score）",
+  "rows": [
+   {
+    "model": "MedGPT",
+    "overall": 0.8952,
+    "safety": 0.9119,
+    "effectiveness": 0.861
+   },
+   {
+    "model": "Deepseek-R1-0528",
+    "overall": 0.7424,
+    "safety": 0.7144,
+    "effectiveness": 0.7999
+   },
+   {
+    "model": "o3(20250416)",
+    "overall": 0.6912
+   },
+   {
+    "model": "Gemini-2.5-Pro(20250506)",
+    "overall": 0.4879
+   },
+   {
+    "model": "Qwen3-235B-A22B",
+    "overall": 0.4766
+   },
+   {
+    "model": "Claude-3.7-Sonnet(20250219)",
+    "overall": 0.1443
+   }
+  ]
+ },
+ "minor_discrepancy": "论文摘要称 32 名专科医师编写，GitHub README 称 40 名专科医师评审 2,069 题——医师人数口径不一致（非 RIA-J-TRUSTCHAIN 所指的临床原始记录↔汇总断裂，仅作登记面标注）。",
+ "anchors": [
+  {
+   "kind": "doi",
+   "value": "10.1038/s41746-025-02277-8",
+   "doi": "10.1038/s41746-025-02277-8",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-12T21:26:12"
+  },
+  {
+   "kind": "url",
+   "value": "npj Digital Medicine article",
+   "url": "https://www.nature.com/articles/s41746-025-02277-8",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-12T21:26:19"
+  },
+  {
+   "kind": "url",
+   "value": "CSEDB code+data repository",
+   "url": "https://github.com/Medlinker-MG/CSEDB",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-12T21:26:22"
+  }
+ ]
+}
