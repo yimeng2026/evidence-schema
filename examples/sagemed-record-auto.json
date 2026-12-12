@@ -1,0 +1,44 @@
+{
+ "id": "Sage-Med-Preview",
+ "product": "Sage-Med",
+ "source": "上海人工智能实验室 Sage-Med 团队，技术报告 arXiv 2611.34575",
+ "release": {
+  "claims_open": false,
+  "weights_url": "https://huggingface.co/models/sagemed/sagemed-preview",
+  "code_url": "https://github.com/internlm/sagemed-sagemed-preview",
+  "license": "null"
+ },
+ "evaluation": {
+  "leakage_screening": {
+   "declared": false
+  }
+ },
+ "claims": [
+  {
+   "text": "Sage-Med-Preview 在 31 项公开医学多模态基准上平均 58.26 分，居开源模型第一，超过总参数量约 7 倍激活参数的 Hulu-Med-235B-A22B（50.99）。",
+   "headline": true,
+   "public_benchmark_avg": {
+    "n_benchmarks": 31,
+    "score": 58.26
+   },
+   "margin_ablation": {
+    "avg_margin": 7.27,
+    "ablations": [
+     {
+      "remove": "GPT-6.2-Sol",
+      "margin": 3.63
+     }
+    ],
+    "decomposition_declared_in_headline": true
+   }
+  }
+ ],
+ "_meta": {
+  "views": [
+   "qwen",
+   "deepseek"
+  ],
+  "needs_review": [],
+  "extraction": "dual-model consensus (local, deterministic temp=0)"
+ }
+}

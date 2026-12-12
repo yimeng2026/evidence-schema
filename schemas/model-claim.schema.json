@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "model-claim record (input to RIA-J-BENCHLEAK / HEADLINE / LICENSE)",
+  "type": "object",
+  "required": ["id", "product", "claims"],
+  "properties": {
+    "id": {"type": "string"},
+    "product": {"type": "string"},
+    "source": {"type": "string", "description": "一手出处（arXiv/HF/GitHub/新闻带URL）"},
+    "release": {
+      "type": "object",
+      "properties": {
+        "claims_open": {"type": "boolean"},
+        "weights_url": {"type": ["string", "null"]},
+        "code_url": {"type": ["string", "null"]},
+        "license": {"type": ["string", "null"]},
+        "license_file_present": {"type": ["boolean", "null"]}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "leakage_screening": {
+          "type": "object",
+          "properties": {
+            "declared": {"type": "boolean"},
+            "scope": {"type": "string", "description": "如 'private hospital data only' / 'public+private'"}
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string"},
+          "headline": {"type": "boolean", "default": false},
+          "public_benchmark_avg": {
+            "type": ["object", "null"],
+            "properties": {
+              "n_benchmarks": {"type": "integer"},
+              "score": {"type": "number"},
+              "basis": {"type": "string"}
+            }
+          },
+          "margin_ablation": {
+            "type": ["object", "null"],
+            "properties": {
+              "avg_margin": {"type": "number"},
+              "ablations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["remove", "margin"],
+                  "properties": {
+                    "remove": {"type": "string"},
+                    "margin": {"type": "number"}
+                  }
+                }
+              },
+              "decomposition_declared_in_headline": {"type": "boolean", "default": false}
+            }
+          }
+        }
+      }
+    }
+  }
+}

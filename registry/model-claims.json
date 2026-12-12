@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "status": "Active",
+  "tool": "model_claims_check.py (Tier-1 deterministic claim-record judgments)",
+  "origin": "音乐线判据方法论迁移：每个审计发现固化为可回归的判据（score-universal-ir quality.py 同构）；触发案例为 2026-11/12 三个公开模型事件",
+  "judgments": [
+    {
+      "id": "RIA-J-BENCHLEAK",
+      "name": "benchmark_leakage_check",
+      "statement": "凡以公开基准均分作标题主张（headline）者，必须声明训练数据与该基准测试集的重叠筛查及范围；未声明即缺陷——标题数字建立在未排除的泄漏之上。",
+      "formal": "has_public_avg ∧ ¬leakage_screening.declared ⇒ DEFECT(downgrade)",
+      "severity": "claim-downgrade: headline 必须标注 'overlap-screening-undeclared'",
+      "anchor_case": {
+        "product": "Sage-Med-Preview (Shanghai AI Lab, arXiv 2611.34575)",
+        "facts": "31 项公开医学多模态基准平均 58.26 作开源第一标题；技术报告自述泄漏隔离仅覆盖医院私有数据，未检查训练数据与公开基准测试集重叠",
+        "expected": "FIRES"
+      }
+    },
+    {
+      "id": "RIA-J-HEADLINE",
+      "name": "headline_decomposition",
+      "statement": "标题均值领先若由少数任务驱动（剔除单任务组后领先幅度衰减超过阈值），标题必须并列分解数字；只报均值即缺陷。",
+      "formal": "∃ ablation: (1 − margin_without / margin_avg) > τ ∧ ¬decomposition_declared ⇒ DEFECT",
+      "threshold_default": 0.5,
+      "severity": "headline-must-include-decomposition",
+      "anchor_case": {
+        "product": "Sage-Med-Preview 私有 held-out 表",
+        "facts": "对 GPT-6.2-Sol 均值领先 6.48 分；剔除腹腔镜/耳镜任务后领先缩至 1.6 分（单任务组贡献 75%），标题未并列分解",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "VCC 2026 / Illumina CellularAI",
+        "facts": "综合分 0.4399 由官方与冠军报告同时给出六项分解指标与排名反转说明（PDS 冠军为 FlowState，Jaccard 冠军为 Xaira），并明示'不等于 43.99% 准确率'",
+        "expected": "PASSES"
+      }
+    },
+    {
+      "id": "RIA-J-LICENSE",
+      "name": "license_completeness",
+      "statement": "宣称开源（发布权重或代码仓库）者，登记面必须有 license 字段且与实际文件一致；缺失即缺陷——'开源'主张的最低可交付面。",
+      "formal": "release.claims_open ∧ (license is null ∨ license='') ⇒ DEFECT",
+      "severity": "registration-incomplete",
+      "anchor_case": {
+        "product": "Sage-Med-Preview HF 仓",
+        "facts": "权重发布于 HuggingFace（internlm/Sage-Med-Preview），模型卡未列 license、仓库无 license 文件（Pandaily 2026-11-30 证实）",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "DAMO RADAR",
+        "facts": "GitHub 仓含 LICENSE（CC BY-NC-SA 4.0）+ THIRD_PARTY_LICENSES.md + Zenodo 归档 21271172",
+        "expected": "PASSES"
+      }
+    }
+  ],
+  "honest_boundaries": [
+    "判据作用于结构化主张记录（record），不猜测原文；记录由提取层或人工按 schema 建立，提取层可双模型互证（见 tools/claim_extract.py）",
+    "leakage_check 判定的是'是否声明筛查'，不是'是否存在泄漏'——前者可复算，后者需数据级审计",
+    "headline_decomposition 需要 ablation 数字（官方或复算给出）；无 ablation 数据时判据跳过并记录 gap"
+  ]
+}

@@ -1,3 +1,8 @@
+## v1.x 2026-12-12 — model-claims 判据组（模型主张审计）
+- registry/model-claims.json：三条 Tier-1 判据（RIA-J-BENCHLEAK / RIA-J-HEADLINE / RIA-J-LICENSE），触发案例为 Sage-Med-Preview / DAMO RADAR / VCC 2026（一手来源核实）
+- schemas/model-claim.schema.json + tools/model_claims_check.py（零依赖，selftest 锚点回归）
+- tools/claim_extract.py：双本地模型（Qwen2.5-1.5B-Instruct / DeepSeek-R1-Distill-Qwen-1.5B）共识提取层；实测暴露小模型 URL 幻觉 → needs_review 机制必要性实证
+- tests/test_model_claims_check.py：6 项回归（含阈值边界与正面控制零误报）
 # Changelog
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
