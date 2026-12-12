@@ -1,0 +1,14 @@
+{
+  "id": "yimenglaoshi/ria-anchor-hallucination-size",
+  "title": "RIA Anchor Hallucination vs Model Size",
+  "code_file": "anchor_hallucination.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
