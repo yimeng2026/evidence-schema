@@ -54,8 +54,9 @@
     {
       "id": "N3-genetics-drug",
       "name": "基因/药物发现审计 (GCA)",
-      "repo": "待建（复用 evidence-schema 判据脊；可用 INF 药物发现套件 / medical-evidence-kit 作学科工具面）",
-      "judgment_family": "GCA-G-*（计划）",
+      "repo": "evidence-schema (tools/genetics_audit_check.py, registry/genetics-claims.json)；可用 INF 药物发现套件 / medical-evidence-kit 作学科工具面",
+      "judgment_family": "GCA-G-* (VARIANTANCHOR/PENETRANCE 已落地；REGULATORY 占位)",
+      "status": "scaffolded（确定性判据+合成夹具+正控制 selftest 通过；真实 DTC 案例待带一手证据并入 records[]）",
       "discipline_reference_该参考哪个设施纪律": [
         "胚系变异致病性：ClinGen / ACMG-AMP 五级分类（路径可信度的最低纪律）",
         "基因组数据基础设施：GA4GH（DRS/BRIS/Passel），可核验数据来源与同意链",

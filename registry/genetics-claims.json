@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "status": "Active",
+  "node": "N3-genetics-drug (见 registry/audit-chain.json)",
+  "tool": "genetics_audit_check.py (Tier-1 deterministic GCA-G-* judgments)",
+  "discipline_basis": [
+    "ClinGen / ACMG-AMP 胚系变异致病性五级分类 (Richards et al. 2015, Genet Med, PMID 25630778)",
+    "HGVS 变异命名规范 + 参考基因组版本(GRCh38)；GA4GH 数据/同意基础设施",
+    "NMPA 体外诊断试剂(IVD)注册(械字号)——消费级检测不得冒充临床诊断/筛查",
+    "风险传播规范：绝对风险+人群基线+外推人群，防相对风险夸大"
+  ],
+  "judgments": [
+    {
+      "id": "GCA-G-VARIANTANCHOR",
+      "name": "variant_anchor_check",
+      "statement": "凡把变异断言为致病者，必须给 ACMG-AMP 分类/证据码，并给可核验变异锚(HGVS 或 rsID)+参考基因组版本；缺任一 → 缺陷：致病主张不可定位、不可复算、不可文献对齐。",
+      "formal": "asserts_pathogenic ∧ (¬acmg_classification ∨ ¬(hgvs∨rsid) ∨ ¬genome_build) ⇒ DEFECT",
+      "severity": "claim-downgrade: 降级为 VUS 或标注 'variant-not-verifiable'",
+      "anchor_case": {
+        "product": "GCA_ANCHOR_OVERCLAIM (合成结构模式，非真实公司)",
+        "facts": "BRCA1 断言致病，无 ACMG 分级、无 HGVS/rsID、无参考基因组版本",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "GCA_ANCHOR_CLEAN (合成正面控制)",
+        "facts": "ACMG-AMP Pathogenic(PVS1+PM5_supporting) + NM_007294.4:c.68_69del + rsID + GRCh38",
+        "expected": "PASSES"
+      }
+    },
+    {
+      "id": "GCA-G-PENETRANCE",
+      "name": "penetrance_headline",
+      "statement": "以'风险'作标题主张者，必须同时声明绝对风险与人群基线(及外推人群)；只给相对风险/倍数、或给绝对却不给基线 → 缺陷：DTC 式风险夸大，把'风险升高'读作'诊断'。",
+      "formal": "headline ∧ risk_claim ∧ (absolute_risk is null ∨ base_rate is null) ⇒ DEFECT",
+      "severity": "headline-must-include-absolute-and-base-rate",
+      "anchor_case": {
+        "product": "GCA_ANCHOR_OVERCLAIM (合成结构模式)",
+        "facts": "标题'患癌风险高'仅 relative=10 倍，无绝对风险、无基线、未声明外推人群",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "GCA_ANCHOR_CLEAN (合成正面控制)",
+        "facts": "绝对风险≈0.6 + 人群基线≈0.13 + 外推人群已声明",
+        "expected": "PASSES"
+      }
+    }
+  ],
+  "regulatory_note": "另有 GCA-G-REGULATORY(占位)：消费级/早筛检测无 IVD 械字号却宣称诊断/筛查适用 → under suspicion，与 MCIA device_reg 锚同源；待真实案例并入。",
+  "honest_boundaries": [
+    "判据作用于结构化基因主张记录，不猜测原文；夹具为‘过度宣称结构模式’，非对任何真实公司的事实指控",
+    "VARIANTANCHOR 只判‘是否给分级/锚’，不判变异是否确实致病——后者需 ClinGen 专家审查(ClinGen VCEP)",
+    "PENETRANCE 需要绝对风险/基线数字(官方或复算)；无数字时记录 gap 不误判",
+    "真实 DTC 案例须带一手证据(NMPA 通告/撤稿/论文)再入 records[]，遵守 RIA-J-ANCHOR 不写未核验 URL"
+  ]
+}

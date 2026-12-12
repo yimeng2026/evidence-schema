@@ -652,13 +652,24 @@ def validate_schema_document(doc: Any, name: str, validator: SchemaValidator) ->
                 declared = node["type"]
                 names = declared if isinstance(declared, list) else [declared]
                 for item in names:
-                    if item not in {"object", "array", "string", "integer", "number", "boolean", "null"}:
-                        errors.append({"path": path, "keyword": "type", "message": "unknown type %r" % item})
+                    if not isinstance(item, str) or item not in {
+                            "object", "array", "string", "integer",
+                            "number", "boolean", "null"}:
+                        errors.append({
+                            "path": path, "keyword": "type",
+                            "message": "unknown type %r" % (item,)})
             for key, value in node.items():
                 if key in {"examples", "default", "const", "enum"}:
                     continue
+                sub = "%s.%s" % (path, key) if path != "$" else "$.%s" % key
+                # 子 schema 映射关键字：其键是属性名而非 schema 关键字，须逐个下钻值
+                if key in {"properties", "patternProperties", "$defs",
+                           "definitions"} and isinstance(value, dict):
+                    for pname, pschema in value.items():
+                        walk(pschema, "%s.%s" % (sub, pname))
+                    continue
                 if isinstance(value, (dict, list)):
-                    walk(value, "%s.%s" % (path, key) if path != "$" else "$.%s" % key)
+                    walk(value, sub)
         elif isinstance(node, list):
             for index, item in enumerate(node):
                 walk(item, "%s[%d]" % (path, index))
