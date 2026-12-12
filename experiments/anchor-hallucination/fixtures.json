@@ -1,0 +1,290 @@
+[
+ {
+  "id": "1910.01108",
+  "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter"
+ },
+ {
+  "id": "2103.00020",
+  "title": "Learning Transferable Visual Models From Natural Language Supervision"
+ },
+ {
+  "id": "1409.3215",
+  "title": "Sequence to Sequence Learning with Neural Networks"
+ },
+ {
+  "id": "1512.03385",
+  "title": "Deep Residual Learning for Image Recognition"
+ },
+ {
+  "id": "1706.03762",
+  "title": "Attention Is All You Need"
+ },
+ {
+  "id": "2005.14165",
+  "title": "Language Models are Few-Shot Learners"
+ },
+ {
+  "id": "1810.04805",
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+ },
+ {
+  "id": "1312.6114",
+  "title": "Auto-Encoding Variational Bayes"
+ },
+ {
+  "id": "2006.11239",
+  "title": "Denoising Diffusion Probabilistic Models"
+ },
+ {
+  "id": "1910.10683",
+  "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+ },
+ {
+  "id": "1907.11692",
+  "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach"
+ },
+ {
+  "id": "1409.1556",
+  "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition"
+ },
+ {
+  "id": "1502.03167",
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+ },
+ {
+  "id": "1506.02640",
+  "title": "You Only Look Once: Unified, Real-Time Object Detection"
+ },
+ {
+  "id": "1607.06450",
+  "title": "Layer Normalization"
+ },
+ {
+  "id": "1406.2661",
+  "title": "Generative Adversarial Networks"
+ },
+ {
+  "id": "1412.6980",
+  "title": "Adam: A Method for Stochastic Optimization"
+ },
+ {
+  "id": "1505.04597",
+  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+ },
+ {
+  "id": "1412.2309",
+  "title": "Visual Causal Feature Learning"
+ },
+ {
+  "id": "2010.11929",
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
+ },
+ {
+  "id": "1606.08582",
+  "title": "Completely Symmetric Resistance Forms on the Stretched Sierpinski Gasket"
+ },
+ {
+  "id": "1811.03544",
+  "title": "Random Phase Approximation in Projected Oscillator Orbitals"
+ },
+ {
+  "id": "1506.04214",
+  "title": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting"
+ },
+ {
+  "id": "1511.07122",
+  "title": "Multi-Scale Context Aggregation by Dilated Convolutions"
+ },
+ {
+  "id": "1909.11942",
+  "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations"
+ },
+ {
+  "id": "1511.06939",
+  "title": "Session-based Recommendations with Recurrent Neural Networks"
+ },
+ {
+  "id": "1606.03673",
+  "title": "Approximate Controllability of a Class of Partial Integro-Differential Equations of Parabolic Type"
+ },
+ {
+  "id": "1808.06226",
+  "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing"
+ },
+ {
+  "id": "1901.02860",
+  "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
+ },
+ {
+  "id": "1508.07900",
+  "title": "Asymptotic formula for $q$-Derivative of $q$-Durrmeyer Operators"
+ },
+ {
+  "id": "1705.03551",
+  "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension"
+ },
+ {
+  "id": "1712.05889",
+  "title": "Ray: A Distributed Framework for Emerging AI Applications"
+ },
+ {
+  "id": "1704.02798",
+  "title": "Bayesian Recurrent Neural Networks"
+ },
+ {
+  "id": "1506.03134",
+  "title": "Pointer Networks"
+ },
+ {
+  "id": "1606.08415",
+  "title": "Gaussian Error Linear Units (GELUs)"
+ },
+ {
+  "id": "1609.08144",
+  "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation"
+ },
+ {
+  "id": "1802.03426",
+  "title": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction"
+ },
+ {
+  "id": "1606.08571",
+  "title": "Alternating Back-Propagation for Generator Network"
+ },
+ {
+  "id": "1606.08575",
+  "title": "Charge-changing-cross-section measurements of $^{12-16}$C at around $45A$ MeV and development of a Glauber model for incident energies $10A-2100A$ MeV"
+ },
+ {
+  "id": "1611.07725",
+  "title": "iCaRL: Incremental Classifier and Representation Learning"
+ },
+ {
+  "id": "2201.11903",
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+ },
+ {
+  "id": "2002.05709",
+  "title": "A Simple Framework for Contrastive Learning of Visual Representations"
+ },
+ {
+  "id": "1905.05950",
+  "title": "BERT Rediscovers the Classical NLP Pipeline"
+ },
+ {
+  "id": "1908.02265",
+  "title": "ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks"
+ },
+ {
+  "id": "2304.02643",
+  "title": "Segment Anything"
+ },
+ {
+  "id": "1810.02254",
+  "title": "Deriving sorting algorithms via abductive logic program transformation"
+ },
+ {
+  "id": "1703.06907",
+  "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World"
+ },
+ {
+  "id": "2303.08774",
+  "title": "GPT-4 Technical Report"
+ },
+ {
+  "id": "2006.07739",
+  "title": "DeeperGCN: All You Need to Train Deeper GCNs"
+ },
+ {
+  "id": "2101.03961",
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+ },
+ {
+  "id": "2112.10752",
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models"
+ },
+ {
+  "id": "1803.10579",
+  "title": "Dynamics of the Selkov oscillator"
+ },
+ {
+  "id": "2303.08775",
+  "title": "Response to Comment on Ultradense protium p(0) and deuterium D(0) and their relation to ordinary Rydberg matter: a review [Physica Scripta 94 (2019) 075005]"
+ },
+ {
+  "id": "1911.05722",
+  "title": "Momentum Contrast for Unsupervised Visual Representation Learning"
+ },
+ {
+  "id": "1911.08265",
+  "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model"
+ },
+ {
+  "id": "2302.13971",
+  "title": "LLaMA: Open and Efficient Foundation Language Models"
+ },
+ {
+  "id": "2203.02155",
+  "title": "Training language models to follow instructions with human feedback"
+ },
+ {
+  "id": "2101.02938",
+  "title": "Simultaneous inference of periods and period-luminosity relations for Mira variable stars"
+ },
+ {
+  "id": "2106.09685",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models"
+ },
+ {
+  "id": "2006.10737",
+  "title": "Herschel SPIRE discovery of far-infrared excess synchrotron emission from the west hot spot of the radio galaxy Pictor A"
+ },
+ {
+  "id": "2307.09288",
+  "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models"
+ },
+ {
+  "id": "2405.04434",
+  "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+ },
+ {
+  "id": "2406.12793",
+  "title": "ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools"
+ },
+ {
+  "id": "2404.14219",
+  "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone"
+ },
+ {
+  "id": "2309.06180",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+ },
+ {
+  "id": "2402.14200",
+  "title": "Towards Understanding Counseling Conversations: Domain Knowledge and Large Language Models"
+ },
+ {
+  "id": "2306.01870",
+  "title": "Implicit Regularization in Feedback Alignment Learning Mechanisms for Neural Networks"
+ },
+ {
+  "id": "2305.13245",
+  "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+ },
+ {
+  "id": "2304.08485",
+  "title": "Visual Instruction Tuning"
+ },
+ {
+  "id": "2407.10671",
+  "title": "Qwen2 Technical Report"
+ },
+ {
+  "id": "2401.04088",
+  "title": "Mixtral of Experts"
+ },
+ {
+  "id": "2403.03206",
+  "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis"
+ }
+]
