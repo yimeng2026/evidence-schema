@@ -1,0 +1,394 @@
+{
+  "stats": {
+    "n_completed": 34,
+    "n_attempted": 37,
+    "n_not_returned": 3,
+    "delta_pp": {
+      "min": 0.0,
+      "median": 0.8,
+      "p90": 3.7,
+      "max": 11.8
+    },
+    "within_5pp": 32,
+    "within_2pp": 24,
+    "our_identity_range_pct": [
+      53.5,
+      76.6
+    ],
+    "their_identity_range_pct": [
+      48.4,
+      76.6
+    ],
+    "above_their_30pct_novelty_threshold": 34
+  },
+  "per_design": {
+    "pinalH-R2-03": {
+      "job": "ncbiblast-R20261209-134056-0695-91842463-p1m",
+      "our_top_identity_pct": 66.9,
+      "our_top_hit": "UniRef100_UPI000532ED80",
+      "their_uniref100_acc": "A0A9X2J1U6",
+      "their_uniref100_identity_pct": 69.5,
+      "their_swissprot_identity_pct": 66.7
+    },
+    "pinalH-R2-05": {
+      "job": "ncbiblast-R20261209-134102-0171-11171277-p1m",
+      "our_top_identity_pct": 69.7,
+      "our_top_hit": "UniRef100_UPI00197E9975",
+      "their_uniref100_acc": "UPI0013314338",
+      "their_uniref100_identity_pct": 70.4,
+      "their_swissprot_identity_pct": 68.0
+    },
+    "pinalH-R2-06": {
+      "job": "ncbiblast-R20261209-143055-0375-83884437-p1m",
+      "our_top_identity_pct": 63.2,
+      "our_top_hit": "UniRef100_A0A1H0FNP1",
+      "their_uniref100_acc": "A0A3C1A343",
+      "their_uniref100_identity_pct": 65.2,
+      "their_swissprot_identity_pct": 60.7
+    },
+    "pinalH-R2-08": {
+      "job": "ncbiblast-R20261209-134208-0274-24655046-p1m",
+      "our_top_identity_pct": 67.7,
+      "our_top_hit": "UniRef100_Q8D7G6",
+      "their_uniref100_acc": "UPI0019D4CC84",
+      "their_uniref100_identity_pct": 68.5,
+      "their_swissprot_identity_pct": 67.7
+    },
+    "pinalH-R2-11": {
+      "job": "ncbiblast-R20261209-134213-0074-78365604-p1m",
+      "our_top_identity_pct": 61.5,
+      "our_top_hit": "UniRef100_UPI001FCFF743",
+      "their_uniref100_acc": "A0A7V1RD64",
+      "their_uniref100_identity_pct": 61.7,
+      "their_swissprot_identity_pct": 56.9
+    },
+    "pinalH-R2-12": {
+      "job": "ncbiblast-R20261209-134218-0192-74657637-p1m",
+      "our_top_identity_pct": 64.2,
+      "our_top_hit": "UniRef100_UPI000DE930BA",
+      "their_uniref100_acc": "UPI001EF94A39",
+      "their_uniref100_identity_pct": 64.2,
+      "their_swissprot_identity_pct": 64.3
+    },
+    "pinalH-R2-14": {
+      "job": "ncbiblast-R20261209-150438-0566-75586522-p1m",
+      "our_top_identity_pct": 53.5,
+      "our_top_hit": "UniRef100_UPI001BDAA60C",
+      "their_uniref100_acc": "A0A5C6X105",
+      "their_uniref100_identity_pct": 53.9,
+      "their_swissprot_identity_pct": 53.5
+    },
+    "pinalH-R2-15": {
+      "job": "ncbiblast-R20261209-141058-0218-11389803-p2m",
+      "our_top_identity_pct": 76.2,
+      "our_top_hit": "UniRef100_A0ACT2EHN6",
+      "their_uniref100_acc": "UPI000408B449",
+      "their_uniref100_identity_pct": 76.1,
+      "their_swissprot_identity_pct": 73.8
+    },
+    "pinalH-R2-17": {
+      "job": "ncbiblast-R20261209-144444-0792-14134698-p1m",
+      "our_top_identity_pct": 67.7,
+      "our_top_hit": "UniRef100_UPI00217DAEC5",
+      "their_uniref100_acc": "UPI00217DAEC5",
+      "their_uniref100_identity_pct": 67.7,
+      "their_swissprot_identity_pct": 66.1
+    },
+    "pinalH-R2-18": {
+      "job": "ncbiblast-R20261209-135054-0862-84153279-p2m",
+      "our_top_identity_pct": 62.1,
+      "our_top_hit": "UniRef100_UPI001747D1BA",
+      "their_uniref100_acc": "UPI0026241FD0",
+      "their_uniref100_identity_pct": 63.6,
+      "their_swissprot_identity_pct": 60.3
+    },
+    "pinalH-R2-19": {
+      "job": "ncbiblast-R20261209-135059-0518-1743824-p2m",
+      "our_top_identity_pct": 74.2,
+      "our_top_hit": "UniRef100_A0ABT3VYM2",
+      "their_uniref100_acc": "A0A7U6GG83",
+      "their_uniref100_identity_pct": 70.5,
+      "their_swissprot_identity_pct": 74.6
+    },
+    "pinalH-R2-20": {
+      "job": "ncbiblast-R20261209-135104-0176-43987643-p2m",
+      "our_top_identity_pct": 73.0,
+      "our_top_hit": "UniRef100_UPI000B7AC2F3",
+      "their_uniref100_acc": "UPI001D0FE8FE",
+      "their_uniref100_identity_pct": 71.1,
+      "their_swissprot_identity_pct": 70.2
+    },
+    "pinalH-R2-21": {
+      "job": "ncbiblast-R20261209-143111-0042-49188163-p2m",
+      "our_top_identity_pct": 66.9,
+      "our_top_hit": "UniRef100_UPI00021385A0",
+      "their_uniref100_acc": "F7RY66",
+      "their_uniref100_identity_pct": 66.9,
+      "their_swissprot_identity_pct": 64.6
+    },
+    "pinalH-R2-23": {
+      "job": "ncbiblast-R20261209-144450-0148-1517353-p2m",
+      "our_top_identity_pct": 76.4,
+      "our_top_hit": "UniRef100_UPI0001F68B19",
+      "their_uniref100_acc": "UPI0003341EB3",
+      "their_uniref100_identity_pct": 75.5,
+      "their_swissprot_identity_pct": 75.6
+    },
+    "pinalH-R2-24": {
+      "job": "ncbiblast-R20261209-144454-0859-63353468-p1m",
+      "our_top_identity_pct": 59.7,
+      "our_top_hit": "UniRef100_A0A432VVC5",
+      "their_uniref100_acc": "A0A3M1HJL1",
+      "their_uniref100_identity_pct": 60.3,
+      "their_swissprot_identity_pct": 54.7
+    },
+    "pinalH-R2-25": {
+      "job": "ncbiblast-R20261209-135831-0536-50715474-p2m",
+      "our_top_identity_pct": 62.2,
+      "our_top_hit": "UniRef100_F5LAV2",
+      "their_uniref100_acc": "A0A2M8NU18",
+      "their_uniref100_identity_pct": 62.8,
+      "their_swissprot_identity_pct": 57.1
+    },
+    "pinalH-R2-26": {
+      "job": "ncbiblast-R20261209-144459-0799-30283184-p2m",
+      "our_top_identity_pct": 60.3,
+      "our_top_hit": "UniRef100_A0A0N0VJG4",
+      "their_uniref100_acc": "A0A0N0VJG4",
+      "their_uniref100_identity_pct": 63.5,
+      "their_swissprot_identity_pct": 59.4
+    },
+    "pinalH-R2-28": {
+      "job": "ncbiblast-R20261209-141134-0598-64844567-p2m",
+      "our_top_identity_pct": 64.8,
+      "our_top_hit": "UniRef100_UPI000E0E37DA",
+      "their_uniref100_acc": "UPI0013D043E0",
+      "their_uniref100_identity_pct": 65.3,
+      "their_swissprot_identity_pct": 63.3
+    },
+    "pinalH-R2-29": {
+      "job": "ncbiblast-R20261209-143131-0762-70659485-p2m",
+      "our_top_identity_pct": 64.5,
+      "our_top_hit": "UniRef100_UPI000BB37ECA",
+      "their_uniref100_acc": "UPI001F51B1B7",
+      "their_uniref100_identity_pct": 65.0,
+      "their_swissprot_identity_pct": 59.9
+    },
+    "pinalH-R2-31": {
+      "job": "ncbiblast-R20261209-143142-0179-49395486-p2m",
+      "our_top_identity_pct": 69.3,
+      "our_top_hit": "UniRef100_A0ACT0PK28",
+      "their_uniref100_acc": "A0A2N3J0U8",
+      "their_uniref100_identity_pct": 65.8,
+      "their_swissprot_identity_pct": 65.2
+    },
+    "pinalH-R2-32": {
+      "job": "ncbiblast-R20261209-141719-0677-71218671-p2m",
+      "our_top_identity_pct": 68.3,
+      "our_top_hit": "UniRef100_Q8D7G6",
+      "their_uniref100_acc": "UPI0019D4CC84",
+      "their_uniref100_identity_pct": 69.6,
+      "their_swissprot_identity_pct": 68.3
+    },
+    "pinalH-R2-33": {
+      "job": "ncbiblast-R20261209-145800-0876-1846537-p2m",
+      "our_top_identity_pct": 76.6,
+      "our_top_hit": "UniRef100_UPI0001CF652C",
+      "their_uniref100_acc": "A0A2S4RWI9",
+      "their_uniref100_identity_pct": 76.6,
+      "their_swissprot_identity_pct": 75.8
+    },
+    "pinalH-R2-34": {
+      "job": "ncbiblast-R20261209-141729-0703-50373648-p2m",
+      "our_top_identity_pct": 71.4,
+      "our_top_hit": "UniRef100_UPI000E0E37DA",
+      "their_uniref100_acc": "UPI000CF71096",
+      "their_uniref100_identity_pct": 73.5,
+      "their_swissprot_identity_pct": 67.4
+    },
+    "pinalH-R2-35": {
+      "job": "ncbiblast-R20261209-144515-0154-12828800-p2m",
+      "our_top_identity_pct": 73.0,
+      "our_top_hit": "UniRef100_UPI0018ED1039",
+      "their_uniref100_acc": "UPI000F98C1D0",
+      "their_uniref100_identity_pct": 73.1,
+      "their_swissprot_identity_pct": 70.1
+    },
+    "pinalH-R2-36": {
+      "job": "ncbiblast-R20261209-144520-0482-21534555-p1m",
+      "our_top_identity_pct": 70.2,
+      "our_top_hit": "UniRef100_UPI00069A88EC",
+      "their_uniref100_acc": "A0A0U1MGG1",
+      "their_uniref100_identity_pct": 70.9,
+      "their_swissprot_identity_pct": 69.4
+    },
+    "pinalH-R2-37": {
+      "job": "ncbiblast-R20261209-141745-0147-90235849-p2m",
+      "our_top_identity_pct": 60.8,
+      "our_top_hit": "UniRef100_A0A1B7KYN4",
+      "their_uniref100_acc": "UPI001CFD0610",
+      "their_uniref100_identity_pct": 61.6,
+      "their_swissprot_identity_pct": 59.7
+    },
+    "pinalH-R2-38": {
+      "job": "ncbiblast-R20261209-150449-0145-86901571-p1m",
+      "our_top_identity_pct": 59.4,
+      "our_top_hit": "UniRef100_UPI00311ADFBB",
+      "their_uniref100_acc": "A0A349HQD0",
+      "their_uniref100_identity_pct": 58.6,
+      "their_swissprot_identity_pct": 53.9
+    },
+    "pinalH-R2-39": {
+      "job": "ncbiblast-R20261209-141755-0715-89475289-p2m",
+      "our_top_identity_pct": 59.8,
+      "our_top_hit": "UniRef100_L8JBG5",
+      "their_uniref100_acc": "A0A971KXZ2",
+      "their_uniref100_identity_pct": 63.8,
+      "their_swissprot_identity_pct": 53.0
+    },
+    "pinalH-R2-40": {
+      "job": "ncbiblast-R20261209-141800-0359-22887223-p2m",
+      "our_top_identity_pct": 69.7,
+      "our_top_hit": "UniRef100_UPI003AF83885",
+      "their_uniref100_acc": "UPI0023DB7C7E",
+      "their_uniref100_identity_pct": 69.6,
+      "their_swissprot_identity_pct": 64.6
+    },
+    "pinalH-R2-41": {
+      "job": "ncbiblast-R20261209-141805-0094-16563941-p2m",
+      "our_top_identity_pct": 71.7,
+      "our_top_hit": "UniRef100_UPI00249C350C",
+      "their_uniref100_acc": "A0A761QG38",
+      "their_uniref100_identity_pct": 61.6,
+      "their_swissprot_identity_pct": 64.0
+    },
+    "pinalH-R2-44": {
+      "job": "ncbiblast-R20261209-150527-0604-75456104-p1m",
+      "our_top_identity_pct": 66.2,
+      "our_top_hit": "UniRef100_UPI0018F635B1",
+      "their_uniref100_acc": "A0A8J8E6N3",
+      "their_uniref100_identity_pct": 64.0,
+      "their_swissprot_identity_pct": 64.6
+    },
+    "pinalH-R2-46": {
+      "job": "ncbiblast-R20261209-143822-0679-25674767-p2m",
+      "our_top_identity_pct": 64.3,
+      "our_top_hit": "UniRef100_UPI001BA67BF3",
+      "their_uniref100_acc": "UPI0006817F32",
+      "their_uniref100_identity_pct": 61.4,
+      "their_swissprot_identity_pct": 64.3
+    },
+    "pinalH-R2-47": {
+      "job": "ncbiblast-R20261209-142441-0977-84680394-p1m",
+      "our_top_identity_pct": 67.2,
+      "our_top_hit": "UniRef100_UPI003AF83885",
+      "their_uniref100_acc": "A0A2G6JBT7",
+      "their_uniref100_identity_pct": 68.8,
+      "their_swissprot_identity_pct": 59.8
+    },
+    "pinalH-R2-49": {
+      "job": "ncbiblast-R20261209-150538-0629-34709141-p1m",
+      "our_top_identity_pct": 60.2,
+      "our_top_hit": "UniRef100_A0AAU7VNY5",
+      "their_uniref100_acc": "A0A931HCK5",
+      "their_uniref100_identity_pct": 48.4,
+      "their_swissprot_identity_pct": 55.1
+    }
+  },
+  "attempted": [
+    "pinalH-R2-03",
+    "pinalH-R2-05",
+    "pinalH-R2-06",
+    "pinalH-R2-08",
+    "pinalH-R2-11",
+    "pinalH-R2-12",
+    "pinalH-R2-14",
+    "pinalH-R2-15",
+    "pinalH-R2-17",
+    "pinalH-R2-18",
+    "pinalH-R2-19",
+    "pinalH-R2-20",
+    "pinalH-R2-21",
+    "pinalH-R2-23",
+    "pinalH-R2-24",
+    "pinalH-R2-25",
+    "pinalH-R2-26",
+    "pinalH-R2-28",
+    "pinalH-R2-29",
+    "pinalH-R2-30",
+    "pinalH-R2-31",
+    "pinalH-R2-32",
+    "pinalH-R2-33",
+    "pinalH-R2-34",
+    "pinalH-R2-35",
+    "pinalH-R2-36",
+    "pinalH-R2-37",
+    "pinalH-R2-38",
+    "pinalH-R2-39",
+    "pinalH-R2-40",
+    "pinalH-R2-41",
+    "pinalH-R2-43",
+    "pinalH-R2-44",
+    "pinalH-R2-45",
+    "pinalH-R2-46",
+    "pinalH-R2-47",
+    "pinalH-R2-49"
+  ],
+  "not_returned": [
+    "pinalH-R2-30",
+    "pinalH-R2-43",
+    "pinalH-R2-45"
+  ],
+  "protocol": {
+    "tool": "EBI NCBI BLASTp (BLOSUM62, E<=1e-5, alignments=10)",
+    "database": "uniref100 (EBI current release)",
+    "authors": "MMseqs2 GPU commit 1668032 vs UniRef100 release 25_01",
+    "extraction_self_check": "len(aa)==len(3Di tokens); 37/47 passed, 10 excluded",
+    "jobs": {
+      "pinalH-R2-03": "ncbiblast-R20261209-134056-0695-91842463-p1m",
+      "pinalH-R2-05": "ncbiblast-R20261209-134102-0171-11171277-p1m",
+      "pinalH-R2-06": "ncbiblast-R20261209-143055-0375-83884437-p1m",
+      "pinalH-R2-08": "ncbiblast-R20261209-134208-0274-24655046-p1m",
+      "pinalH-R2-11": "ncbiblast-R20261209-134213-0074-78365604-p1m",
+      "pinalH-R2-12": "ncbiblast-R20261209-134218-0192-74657637-p1m",
+      "pinalH-R2-14": "ncbiblast-R20261209-150438-0566-75586522-p1m",
+      "pinalH-R2-15": "ncbiblast-R20261209-141058-0218-11389803-p2m",
+      "pinalH-R2-17": "ncbiblast-R20261209-144444-0792-14134698-p1m",
+      "pinalH-R2-18": "ncbiblast-R20261209-135054-0862-84153279-p2m",
+      "pinalH-R2-19": "ncbiblast-R20261209-135059-0518-1743824-p2m",
+      "pinalH-R2-20": "ncbiblast-R20261209-135104-0176-43987643-p2m",
+      "pinalH-R2-21": "ncbiblast-R20261209-143111-0042-49188163-p2m",
+      "pinalH-R2-23": "ncbiblast-R20261209-144450-0148-1517353-p2m",
+      "pinalH-R2-24": "ncbiblast-R20261209-144454-0859-63353468-p1m",
+      "pinalH-R2-25": "ncbiblast-R20261209-135831-0536-50715474-p2m",
+      "pinalH-R2-26": "ncbiblast-R20261209-144459-0799-30283184-p2m",
+      "pinalH-R2-28": "ncbiblast-R20261209-141134-0598-64844567-p2m",
+      "pinalH-R2-29": "ncbiblast-R20261209-143131-0762-70659485-p2m",
+      "pinalH-R2-31": "ncbiblast-R20261209-143142-0179-49395486-p2m",
+      "pinalH-R2-32": "ncbiblast-R20261209-141719-0677-71218671-p2m",
+      "pinalH-R2-33": "ncbiblast-R20261209-145800-0876-1846537-p2m",
+      "pinalH-R2-34": "ncbiblast-R20261209-141729-0703-50373648-p2m",
+      "pinalH-R2-35": "ncbiblast-R20261209-144515-0154-12828800-p2m",
+      "pinalH-R2-36": "ncbiblast-R20261209-144520-0482-21534555-p1m",
+      "pinalH-R2-37": "ncbiblast-R20261209-141745-0147-90235849-p2m",
+      "pinalH-R2-38": "ncbiblast-R20261209-150449-0145-86901571-p1m",
+      "pinalH-R2-39": "ncbiblast-R20261209-141755-0715-89475289-p2m",
+      "pinalH-R2-40": "ncbiblast-R20261209-141800-0359-22887223-p2m",
+      "pinalH-R2-41": "ncbiblast-R20261209-141805-0094-16563941-p2m",
+      "pinalH-R2-44": "ncbiblast-R20261209-150527-0604-75456104-p1m",
+      "pinalH-R2-46": "ncbiblast-R20261209-143822-0679-25674767-p2m",
+      "pinalH-R2-47": "ncbiblast-R20261209-142441-0977-84680394-p1m",
+      "pinalH-R2-49": "ncbiblast-R20261209-150538-0629-34709141-p1m"
+    }
+  },
+  "corrections_to_pr51": [
+    {
+      "claim": "pinalH-R2-03 delta 0.2 pp",
+      "fact": "column swap: 66.7% is the Swiss-Prot column; their UniRef100 value is 69.5%, so delta is 2.6 pp"
+    },
+    {
+      "claim": "agreement within 1 pp under tool substitution",
+      "fact": "n=34 gives median 0.8 pp but p90 3.7 pp and max 11.8 pp; the '1 pp' framing was over-confidence from two samples"
+    }
+  ]
+}
