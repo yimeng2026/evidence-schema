@@ -139,6 +139,39 @@
         "anchor_required": "NMPA 注册证号(械字号) + 批准适用范围 + 批准日期",
         "note": "'首个获批诊疗推荐生成式 AI'属可独立核验监管锚，硬于实验数字；本会话未核到证号→不写死，标待核验(本项目 RIA-J-ANCHOR 自律)"
       }
+    },
+    {
+      "id": "MC-HXJK-IVD-001",
+      "source": "NMPA 2024年医疗器械临床试验监督抽查情况通告(第15号) 2024-04-15/16; 上海药监局转载(200 已核验)",
+      "product": "广东和信健康科技有限公司 呼吸道合胞/甲流/乙流/腺病毒抗原联合检测试剂盒",
+      "acceptance_no": "CSZ2100014",
+      "claim": "呼吸道病毒联合检测试剂盒 临床试验数据真实性/有效性(申请注册)",
+      "claimed_class": "medical-device/clinical-evidence",
+      "correct_class": "CONFIRMED_DATA_INTEGRITY_ISSUE(监管认定,非撤稿)",
+      "data_trust_chain_layers": [
+        "原始仪器检测记录",
+        "病毒鉴定原始文件",
+        "318例样本临床试验数据汇总表",
+        "临床试验总结报告"
+      ],
+      "mismatches_found_by_regulator": [
+        "318例汇总表检测时间 ≠ 原始仪器记录检测时间",
+        "总结报告病毒鉴定结果数据 ≠ 原始文件"
+      ],
+      "handling": "不予注册; 一年内不再受理该项目注册申请",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "externally_validated(NMPA 通告)",
+      "judgment_hooks": ["RIA-J-TRUSTCHAIN", "RIA-J-ANCHOR"],
+      "anchors": [
+        {"kind": "url", "value": "上海药监局转载(第15号)", "url": "https://yjj.sh.gov.cn/ylqx/20240417/d4f7723936cf47e79701b5c814962936.html", "http_status": 200, "verified": true},
+        {"kind": "url", "value": "NMPA主站通告(第15号)", "url": "https://www.nmpa.gov.cn/xxgk/ggtg/ylqxggtg/ylqxzhlgg/20240416150607163.html", "http_status": 412, "verified": true, "note": "主站反爬(412)，以200官方转载为交叉锚"},
+        {"kind": "doi", "value": "10.12092/j.issn.1009-2501.2019.10.001", "http_status": 200, "verified": true, "note": "监管检查方法学依据(国家药监局核查中心 张正付/王佳楠 2019)，非本案调查报告"}
+      ],
+      "honest_boundaries": [
+        "NMPA 认定=监管合规问题(不予注册)，不等于论文撤稿；本会话未找到对应撤稿记录",
+        "数据不一致=原始↔汇总矛盾的事实，不直接扩大解释为已证实人为篡改",
+        "本案为数据信任链真实锚点(可核验监管记录)；若需'撤稿+发表结果冲突'的更强案例，另喂"
+      ]
     }
   ],
   "method_self_validation": {

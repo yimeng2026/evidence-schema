@@ -103,6 +103,23 @@
         "facts": "终点为患者结局，或标题已并列'方案得分（非患者结局）'",
         "expected": "PASSES"
       }
+    },
+    {
+      "id": "RIA-J-TRUSTCHAIN",
+      "name": "data_trust_chain",
+      "statement": "主张临床有效性/注册者，原始记录↔汇总↔发表/报告 三层必须可核验一致；存在已声明的不一致且未给出逐例核验/调和 ⇒ 缺陷（数据信任链断裂）。跨线通用：医学AI/细胞/基因皆适用同一原始→汇总→发表链。",
+      "formal": "data_trust_chain.mismatches ≠ ∅ ∧ ¬reconciled ⇒ DEFECT",
+      "severity": "claim-downgrade: 有效性/注册主张不得成立，待原始记录核验",
+      "anchor_case": {
+        "product": "广东和信健康 IVD 呼吸道病毒联合检测试剂盒 (NMPA 2024年第15号, CSZ2100014)",
+        "facts": "318 例汇总表检测时间与原始仪器记录不一致；总结报告病毒鉴定结果与原始文件不一致；NMPA 认定临床试验真实性问题→不予注册、一年内不再受理",
+        "expected": "FIRES"
+      },
+      "positive_control": {
+        "product": "原始记录↔汇总↔报告 一致性经逐例核验/调和",
+        "facts": "声明 mismatches 为空或已 reconciled 并附原始层锚点",
+        "expected": "PASSES"
+      }
     }
   ],
   "honest_boundaries": [

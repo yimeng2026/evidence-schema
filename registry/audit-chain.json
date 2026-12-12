@@ -15,7 +15,7 @@
     "note": "跨线通用（源于 medical 线，但适用于 cell/genetics）",
     "ids": [
       "RIA-J-ANCHOR", "RIA-J-LICENSE", "RIA-J-HEADLINE",
-      "RIA-J-BENCHLEAK", "RIA-J-JUDGECONFLICT", "RIA-J-ENDPOINT"
+      "RIA-J-BENCHLEAK", "RIA-J-JUDGECONFLICT", "RIA-J-ENDPOINT", "RIA-J-TRUSTCHAIN"
     ]
   },
   "nodes": [
@@ -33,6 +33,7 @@
       ],
       "anchor_cases": [
         "MC-MEDGPT-FUTUREDOCTOR-001（裁判冲突+替代终点）",
+        "MC-HXJK-IVD-001（真实 NMPA 一手锚：原始↔汇总不一致→RIA-J-TRUSTCHAIN）",
         "model-claims: Sage-Med / RADAR / VCC"
       ]
     },

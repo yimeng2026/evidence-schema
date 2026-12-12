@@ -213,9 +213,30 @@ def endpoint_surrogate(record):
     return flags
 
 
+def trust_chain(record):
+    """RIA-J-TRUSTCHAIN：主张临床有效性/注册，但原始记录vs汇总/发表 之间存在已声明
+    的不一致且未给出可核验调和 → 缺陷（数据信任链断裂）。一手锚点：NMPA 2024 年
+    第15号 广东和信健康 IVD（318 例汇总表检测时间与原始仪器记录不一致；总结报告病毒
+    鉴定结果与原始文件不一致；不予注册）。判据作用于结构化记录声明，不猜测原始数据。"""
+    dtc = record.get("data_trust_chain")
+    if not dtc:
+        return []
+    mismatches = dtc.get("mismatches") or []
+    if mismatches and not dtc.get("reconciled", False):
+        return [{
+            "judgment": "RIA-J-TRUSTCHAIN",
+            "claim": record.get("product", ""),
+            "detail": "原始记录vs汇总/发表 不一致：%s；未声明逐例一致性核验/调和"
+                      % "、".join(mismatches),
+            "action": "提供原始仪器记录+逐例一致性核验（或第三方核查）；"
+                      "否则有效性/注册主张不得成立",
+        }]
+    return []
+
+
 JUDGMENTS = (benchmark_leakage_check, headline_decomposition,
              license_completeness, anchor_existence_check,
-             judge_conflict, endpoint_surrogate)
+             judge_conflict, endpoint_surrogate, trust_chain)
 
 
 def audit(record):
@@ -334,6 +355,42 @@ ANCHOR_CLEAN = {
 }
 
 
+ANCHOR_HXJK = {
+    "id": "ANCHOR-HXJK-2024",
+    "product": "广东和信健康 呼吸道病毒联合检测试剂盒 (CSZ2100014)",
+    "source": "NMPA 2024年医疗器械临床试验监督抽查通告(第15号) 2024-04; 上海药监局转载",
+    "release": {"claims_open": False},
+    "claims": [{"text": "呼吸道病毒联合检测 临床试验有效性/注册", "headline": True}],
+    "data_trust_chain": {
+        "layers": ["原始仪器检测记录", "病毒鉴定原始文件", "318例汇总表", "临床试验总结报告"],
+        "mismatches": [
+            "318例汇总表检测时间 ≠ 原始仪器记录检测时间",
+            "总结报告病毒鉴定结果 ≠ 原始文件",
+        ],
+        "reconciled": False,
+    },
+    "regulatory": {"ivd_device_reg": None,
+                   "handling": "不予注册, 一年内不再受理该项目",
+                   "nmpa_notice": "2024年第15号"},
+    "anchors": [
+        {"kind": "url", "value": "上海药监局转载(第15号)",
+         "url": "https://yjj.sh.gov.cn/ylqx/20240417/d4f7723936cf47e79701b5c814962936.html",
+         "verified": True, "http_status": 200},
+        {"kind": "doi", "value": "10.12092/j.issn.1009-2501.2019.10.001",
+         "verified": True, "http_status": 200},
+    ],
+}
+
+ANCHOR_TRUSTCLEAN = {
+    "id": "ANCHOR-TRUSTCLEAN",
+    "product": "hypothetical-consistent",
+    "release": {"claims_open": False},
+    "claims": [{"text": "有效性", "headline": True}],
+    "data_trust_chain": {"layers": ["原始记录", "汇总", "报告"],
+                         "mismatches": [], "reconciled": True},
+}
+
+
 def selftest():
     ok = True
     # 1) Sage-Med：三条判据必须全部触发
@@ -395,6 +452,19 @@ def selftest():
         print("FAIL escape-hatch: 声明后仍触发", got)
     else:
         print("PASS 声明裁判独立性/终点类型后正确抑制")
+    # 8) 和信健康：数据信任链断裂必须触发；正面控制零误报
+    if [x["judgment"] for x in audit(ANCHOR_HXJK)] != ["RIA-J-TRUSTCHAIN"]:
+        ok = False
+        print("FAIL hxjk: expect RIA-J-TRUSTCHAIN, got",
+              [x["judgment"] for x in audit(ANCHOR_HXJK)])
+    else:
+        print("PASS hxjk: 原始vs汇总不一致 触发 RIA-J-TRUSTCHAIN(真实NMPA锚)")
+    if audit(ANCHOR_TRUSTCLEAN):
+        ok = False
+        print("FAIL trustclean: expect none, got",
+              [x["judgment"] for x in audit(ANCHOR_TRUSTCLEAN)])
+    else:
+        print("PASS trustclean: 一致性已核验调和 不误报")
     return 0 if ok else 1
 
 

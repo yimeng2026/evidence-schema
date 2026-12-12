@@ -112,5 +112,27 @@ class AnchorRegression(unittest.TestCase):
                       [f["judgment"] for f in M.audit(base)])
 
 
+    # ---------------- RIA-J-TRUSTCHAIN ----------------
+    def test_hxjk_fires_trustchain(self):
+        got = [f["judgment"] for f in M.audit(M.ANCHOR_HXJK)]
+        self.assertEqual(got, ["RIA-J-TRUSTCHAIN"])
+
+    def test_trustchain_clean(self):
+        self.assertEqual(M.audit(M.ANCHOR_TRUSTCLEAN), [])
+
+    def test_trustchain_no_chain_key_no_fire(self):
+        rec = {"id": "x", "product": "p", "release": {"claims_open": False},
+               "claims": [{"text": "有效性", "headline": True}]}
+        self.assertNotIn("RIA-J-TRUSTCHAIN",
+                         [f["judgment"] for f in M.audit(rec)])
+
+    def test_trustchain_reconciled_suppresses(self):
+        rec = {"id": "x", "product": "p", "release": {"claims_open": False},
+               "claims": [{"text": "有效性", "headline": True}],
+               "data_trust_chain": {"mismatches": ["时间不一致"], "reconciled": True}}
+        self.assertNotIn("RIA-J-TRUSTCHAIN",
+                         [f["judgment"] for f in M.audit(rec)])
+
+
 if __name__ == "__main__":
     unittest.main()

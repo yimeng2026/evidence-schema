@@ -1,0 +1,38 @@
+{
+ "id": "ANCHOR-HXJK-2024",
+ "product": "广东和信健康科技有限公司 呼吸道病毒联合检测试剂盒",
+ "anchors": [
+  {
+   "kind": "url",
+   "value": "NMPA通告(第15号)",
+   "url": "https://www.nmpa.gov.cn/xxgk/ggtg/ylqxggtg/ylqxzhlgg/20240416150607163.html",
+   "http_status": 412,
+   "verified": true,
+   "checked_at": "2026-12-12T18:13:01"
+  },
+  {
+   "kind": "url",
+   "value": "上海药监局转载",
+   "url": "https://yjj.sh.gov.cn/ylqx/20240417/d4f7723936cf47e79701b5c814962936.html",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T18:13:01"
+  },
+  {
+   "kind": "doi",
+   "value": "10.12092/j.issn.1009-2501.2019.10.001",
+   "doi": "10.12092/j.issn.1009-2501.2019.10.001",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T18:13:26"
+  },
+  {
+   "kind": "url",
+   "value": "NMPA 2021年第11号(另一真实性通告)",
+   "url": "https://www.cdr-adr.org.cn/ylqx_1/Medical_aqjs/Medical_aqjs_smsxggg/202101/t20210118_48220.html",
+   "http_status": 200,
+   "verified": true,
+   "checked_at": "2026-12-12T18:13:27"
+  }
+ ]
+}
