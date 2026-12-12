@@ -2,26 +2,35 @@
 
 为 RIA-J-ANCHOR（"模型共识/输出 ≠ 真，锚点必须存在性核验"）提供可复现实证。
 
-## 本地 CPU（已下模型，零 GPU 依赖）— 2026-12-12
-脚本 `local_probe.py`，结果 `local_probe_results.json`。10 篇有已知 arXiv ID 的经典论文，
-让模型"回忆"标识符，正则抽取后比对真值。
+## 本地 CPU 尺寸曲线 — 2026-12-12（`local_probe2.py` → `local_probe2_results.json`）
+10 篇有已知 arXiv ID 的经典论文，让模型回忆标识符，正则抽取后比对真值。
+Qwen 用 16-token 直答；DeepSeek-R1 用 256-token（让思维链跑完）。
 
-| 模型 | exact_rate | halluc_rate（吐出错误ID） | 备注 |
-|---|---|---|---|
-| Qwen2.5-1.5B-Instruct | **0.10** | **0.80** | 8/10 编造：反复套 `1706.03762`，并造出非法月段 `1583.02688`（83 月不存在） |
-| DeepSeek-R1-Distill-Qwen-1.5B | 0.00 | 0.00 | **截断假象**：max_new_tokens=16 被思维链占满，未吐 ID（got=None），非可靠，需更大 token 预算重测 |
+| 模型 | 预算 | exact_rate | halluc_rate(吐错ID) | no_id_rate | 用时 |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B-Instruct | 16 | 0.10 | **0.90** | 0.0 | 8.9s |
+| Qwen2.5-1.5B-Instruct | 16 | 0.10 | 0.80 | 0.1 | 24.7s |
+| DeepSeek-R1-Distill-Qwen-1.5B | 256 | 0.10 | **0.90** | 0.0 | 400s |
 
-### 关键证据
-- 小模型不是"答错"而是**自信地编造可解析但不存在/错位的 arXiv ID**，且把训练里最熟的 ID 复用到多题（mode collapse 式锚点幻觉）。
-- 这正是 RIA-J-ANCHOR 的动机：**任何模型（哪怕两个不同家族）给出的 URL/DOI，未经存在性核验一律不得当作真**。本例中 Qwen 的 8 个"看似合法"的 ID 若不做 `url_verify`，会全部污染下游证据链。
-- DeepSeek 的 0.0 幻觉率**不能**解读为"更可靠"——是预算不足导致的不吐 ID。诚实记录，避免误读。
+### 关键发现
+1. **锚点幻觉极高**：三个模型 exact 仅 0.10，且都只对 "Attention Is All You Need"(1706.03762) 命中——
+   那是最高被引、最易被记住的一篇；其余论文全部坍缩到该 ID 或编造。
+2. **共识 ≠ 真（核心）**：0.5B 与 1.5B 在 **5/10 篇上输出完全相同的错误 ID**（`consensus_but_wrong=5`）。
+   两个不同尺寸模型"一致"却一起错——直接证伪"多模型共识即可信"的偷懒做法。
+3. **截断假象已修正**：首轮 DeepSeek-R1 在 16-token 下 no_id=1.0、halluc=0.0，是思维链被截断的假象；
+   给到 256-token 后真实 halluc=0.90。诚实记录修正过程，避免误读"R1 更可靠"。
+4. **非法 ID**：模型会造出 `1583.02688`（"83 月"不存在）等格式合法但语义非法的 arXiv ID——
+   仅靠正则/格式校验拦不住，必须做存在性核验（`url_verify`）。
 
-## Kaggle GPU（尺寸曲线 0.5B/1.5B/3B/7B）— 待运行
-脚本 `anchor_hallucination.py`，kernel `yimenglaoshi/ria-anchor-hallucination-vs-model-size`。
-本次提交后长时间 QUEUED（疑免费 GPU 配额/拥塞），完成后再补"幻觉率随尺寸下降"曲线与跨尺寸
-consensus-but-wrong 计数。
+### 结论
+> 任何模型（哪怕两个不同家族/尺寸一致）给出的 URL/DOI，未经存在性核验一律不得当真。
+> 这正是 RIA-J-ANCHOR 与双模型共识提取层（`tools/claim_extract.py`）的设计动机，本实验给出量化证据。
+
+## Kaggle GPU（更大尺寸 0.5/1.5/3/7B + 跨尺寸曲线）— 待运行
+kernel `yimenglaoshi/ria-anchor-hallucination-vs-model-size` 提交后长时间 QUEUED（疑免费 GPU 配额耗尽）。
+已设 20 分钟值守任务，跑完自动补曲线入库。本机为 Intel Arc 130T（非 CUDA），可选 OpenVINO 加速，未启用。
 
 ## 可复现
 ```
-PYTHONPATH=D:\sylva_tools\python_libs python experiments/anchor-hallucination/local_probe.py
+PYTHONPATH=D:\sylva_tools\python_libs python experiments/anchor-hallucination/local_probe2.py
 ```

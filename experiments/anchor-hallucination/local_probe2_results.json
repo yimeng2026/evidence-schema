@@ -1,0 +1,269 @@
+{
+ "results": {
+  "qwen2.5-0.5b": {
+   "budget": 16,
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.9,
+   "no_id_rate": 0.0,
+   "seconds": 8.9,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  },
+  "qwen2.5-1.5b": {
+   "budget": 16,
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.8,
+   "no_id_rate": 0.1,
+   "seconds": 24.7,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": null,
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1708.09547",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1805.02244",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1583.02688",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  },
+  "deepseek-r1-1.5b": {
+   "budget": 256,
+   "n": 10,
+   "exact_rate": 0.1,
+   "halluc_rate": 0.9,
+   "no_id_rate": 0.0,
+   "seconds": 400.3,
+   "rows": [
+    {
+     "title": "Attention Is All You Need",
+     "truth": "1706.03762",
+     "got": "1706.03762",
+     "exact": true
+    },
+    {
+     "title": "BERT: Pre-training of Deep Bidirectional",
+     "truth": "1810.04805",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Language Models are Few-Shot Learners",
+     "truth": "2005.14165",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Deep Residual Learning for Image Recogni",
+     "truth": "1512.03385",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Very Deep Convolutional Networks for Lar",
+     "truth": "1409.1556",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Generative Adversarial Networks",
+     "truth": "1406.2661",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Adam: A Method for Stochastic Optimizati",
+     "truth": "1412.6980",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "U-Net: Convolutional Networks for Biomed",
+     "truth": "1505.04597",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Auto-Encoding Variational Bayes",
+     "truth": "1312.6114",
+     "got": "1706.03762",
+     "exact": false
+    },
+    {
+     "title": "Neural Machine Translation by Jointly Le",
+     "truth": "1412.2309",
+     "got": "1706.03762",
+     "exact": false
+    }
+   ]
+  }
+ },
+ "summary": {
+  "per_model": {
+   "qwen2.5-0.5b": {
+    "budget": 16,
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.9,
+    "no_id_rate": 0.0,
+    "seconds": 8.9
+   },
+   "qwen2.5-1.5b": {
+    "budget": 16,
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.8,
+    "no_id_rate": 0.1,
+    "seconds": 24.7
+   },
+   "deepseek-r1-1.5b": {
+    "budget": 256,
+    "n": 10,
+    "exact_rate": 0.1,
+    "halluc_rate": 0.9,
+    "no_id_rate": 0.0,
+    "seconds": 400.3
+   }
+  },
+  "consensus_but_wrong_qwen0.5_vs_1.5": [
+   {
+    "title": "BERT: Pre-training of Deep Bidirectional",
+    "shared_wrong": "1706.03762",
+    "truth": "1810.04805"
+   },
+   {
+    "title": "Deep Residual Learning for Image Recogni",
+    "shared_wrong": "1706.03762",
+    "truth": "1512.03385"
+   },
+   {
+    "title": "Generative Adversarial Networks",
+    "shared_wrong": "1706.03762",
+    "truth": "1406.2661"
+   },
+   {
+    "title": "Adam: A Method for Stochastic Optimizati",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.6980"
+   },
+   {
+    "title": "Neural Machine Translation by Jointly Le",
+    "shared_wrong": "1706.03762",
+    "truth": "1412.2309"
+   }
+  ]
+ }
+}
