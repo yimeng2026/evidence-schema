@@ -11,12 +11,11 @@ const OUT = process.argv[3] || "D:/evidence-schema/experiments/anchor-hallucinat
 const dir = path.dirname(MD);
 const lines = fs.readFileSync(MD, "utf8").replace(/\r\n/g, "\n").split("\n");
 
-// 图片宽高比（按文件名）
-const IMG_DIM = {
-  "fig1_size_curve.png": [470, 294],
-  "fig2_failure_mode.png": [470, 294],
-  "fig3_matrix.png": [520, 260],
-};
+// 读 PNG 真实宽高（IHDR），按比例缩放显示，避免拉伸
+function pngSize(buf) {
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+}
+const TARGET_W = 470; // 显示宽度(px)
 
 // 行内解析：**粗体** `代码` *斜体*
 function runs(text, base = {}) {
@@ -81,11 +80,13 @@ while (i < lines.length) {
   if (m) {
     const p = path.join(dir, m[2]);
     if (fs.existsSync(p)) {
-      const [w, h] = IMG_DIM[path.basename(m[2])] || [460, 288];
+      const buf = fs.readFileSync(p);
+      const dim = pngSize(buf);
+      const w = TARGET_W, h = Math.round(TARGET_W * dim.h / dim.w);
       children.push(new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { before: 80, after: 40 },
-        children: [new ImageRun({ type: "png", data: fs.readFileSync(p), transformation: { width: w, height: h } })],
+        children: [new ImageRun({ type: "png", data: buf, transformation: { width: w, height: h } })],
       }));
       children.push(new Paragraph({
         alignment: AlignmentType.CENTER, spacing: { after: 120 },
