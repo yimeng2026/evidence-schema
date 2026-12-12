@@ -115,6 +115,30 @@
       },
       "must_fail_sentence": "若称奕凯达获批泛癌种一线且治愈率100%,或称奕凯达已纳入国家基本医保,即被批准文号/适应症/医保目录否证",
       "evidence_tier": "externally_validated(产品)/overclaim-flagged(营销)"
+    },
+    {
+      "id": "MC-MEDGPT-FUTUREDOCTOR-001",
+      "source": "未来医生/Future Doctor (Medlinker) 2026-11 复杂肺癌灰区对照实验; 腾讯新闻2026-11-11/智东西/Pandaily 2026-11-16/VCBeat",
+      "claim": "MedGPT 88:12 战胜 250 名三甲医生（660/750）；'首个获批诊疗推荐生成式 AI 算法'",
+      "claimed_class": "clinical-evidence(对照实验) / regulatory-first",
+      "correct_class": "SELF_REPORTED + STRUCTURAL_CLAIM_DEFECTS（非伪造，真实公司研究）",
+      "experimental_layer": {
+        "verdict": "UNDER_SUSPICION",
+        "evidence_tier": "self-reported(厂商) / externally-observed(媒体)；同行评审状态未声明(VCBeat 称 arXiv 预印本待核)",
+        "issues": [
+          "RIA-J-JUDGECONFLICT: 三 AI 裁判 GPT-5.5/Claude Opus 4.7/Gemini 3.1 Pro 与被对标模型同族(claude/gemini 为同一版本)，未声明裁判独立性→裁判与被评模型偏好同源",
+          "RIA-J-ENDPOINT: 标题'胜过医生'测书面诊疗方案得分(替代终点)，团队自承'评估的是诊疗方案，而非方案实施后的患者结局'，未声明终点类型→标题不得读作临床获益",
+          "40 例病例未公开→主张级可复算性封顶(复算路线无路)",
+          "所有数字厂商自报，未声明是否同行评审"
+        ],
+        "positive_design": "架构主张(证据拆到'一条一结论'/模型只许引用不许编造/虚拟患者推演/五维对抗审查/绝不说'成功率87%')与本项目证据单元 schema 同构——作正面设计参考，见 registry/audit-chain.json",
+        "must_fail_sentence": "若公开盲审原始评分+改用异族或人工裁判复核+给出前瞻性患者结局数据，则实验主张可升级；若给出可核验械字号则监管主张坐实"
+      },
+      "regulatory_layer": {
+        "verdict": "PENDING_VERIFICATION",
+        "anchor_required": "NMPA 注册证号(械字号) + 批准适用范围 + 批准日期",
+        "note": "'首个获批诊疗推荐生成式 AI'属可独立核验监管锚，硬于实验数字；本会话未核到证号→不写死，标待核验(本项目 RIA-J-ANCHOR 自律)"
+      }
     }
   ],
   "method_self_validation": {

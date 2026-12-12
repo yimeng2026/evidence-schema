@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "status": "Active",
+  "purpose": "把 医学AI主张 / 细胞 / 基因 三条审计线打成一片、连成一条可闭环的圈：共享同一判据脊，任一条线坐实的缺陷沉淀为确定性判据，回灌中心 registry 去审下一条线。",
+  "spine_repo": "evidence-schema (单一事实源=各 registry/*.json 判据；ria-instruments 为可移植复算镜像)",
+  "loop_rule": [
+    "1. 任一线发现缺陷 → 抽象为 Tier-1 确定性判据（可复算、零网络、锚点回归）",
+    "2. 判据入中心 registry（evidence-schema），镜像同步 ria-instruments",
+    "3. 中心判据回灌其余线作正/负控制（如 judge_conflict 同样适用细胞/基因的 LLM 评审）",
+    "4. 每条主张统一走证据阶梯：self-reported < externally-observed < machine_checked < externally_validated < patient_outcome",
+    "5. 可核验监管/产品锚（械字号/批号/开放许可）与自报实验数字分层登记，绝不互相冒充"
+  ],
+  "shared_cross_cutting_judgments": {
+    "note": "跨线通用（源于 medical 线，但适用于 cell/genetics）",
+    "ids": [
+      "RIA-J-ANCHOR", "RIA-J-LICENSE", "RIA-J-HEADLINE",
+      "RIA-J-BENCHLEAK", "RIA-J-JUDGECONFLICT", "RIA-J-ENDPOINT"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "N1-medical-ai",
+      "name": "医学AI主张审计 (MCIA/RIA)",
+      "repo": "evidence-schema (registry/medical-claims.json, registry/model-claims.json)",
+      "mirror": "ria-instruments",
+      "judgment_family": "RIA-J-*",
+      "discipline_reference": [
+        "NMPA 二类/三类 SaMD 注册（械字号+适用范围+批准日期）— 监管锚可核验",
+        "CONSORT-AI / DECIDE-AI / TRIPOD+AI — 临床AI报告规范（终点须为患者结局或显式声明替代终点）",
+        "LLM-as-a-judge 偏好/自我偏好偏差 综述 arXiv 2411.15594 — 支撑 RIA-J-JUDGECONFLICT",
+        "CONSORT-EHR（真实病历数据研究）— 支撑前瞻 vs 回顾轴"
+      ],
+      "anchor_cases": [
+        "MC-MEDGPT-FUTUREDOCTOR-001（裁判冲突+替代终点）",
+        "model-claims: Sage-Med / RADAR / VCC"
+      ]
+    },
+    {
+      "id": "N2-cell-biology",
+      "name": "细胞/单细胞评测审计 (VCIA)",
+      "repo": "flora-vcell-audit (celleval_vcc_audit.py, data/celleval-vcc-anchors.json)",
+      "judgment_family": "VCIA-C-*",
+      "discipline_reference": [
+        "Arc Institute Cell-Eval / Virtual Cell Challenge（盲审+固定规则+官方免责=RIA-J-JUDGECONFLICT/HEADLINE 正面控制）",
+        "scRNA-seq 报告规范：MIxS/FAIR、单细胞元数据标准；批次/背景一致性（跨背景同预测为已知失效）",
+        "差异表达过报=替代终点风险，映射 RIA-J-ENDPOINT（生成表达谱≠细胞功能结局）"
+      ],
+      "anchor_cases": [
+        "VCC 2026 Illumina CellularAI 0.4399（官方六项分解+排名反转，正面控制）",
+        "DE 过报 / 跨背景坍缩（负控制）"
+      ]
+    },
+    {
+      "id": "N3-genetics-drug",
+      "name": "基因/药物发现审计 (GCA)",
+      "repo": "待建（复用 evidence-schema 判据脊；可用 INF 药物发现套件 / medical-evidence-kit 作学科工具面）",
+      "judgment_family": "GCA-G-*（计划）",
+      "discipline_reference_该参考哪个设施纪律": [
+        "胚系变异致病性：ClinGen / ACMG-AMP 五级分类（路径可信度的最低纪律）",
+        "基因组数据基础设施：GA4GH（DRS/BRIS/Passel），可核验数据来源与同意链",
+        "-组学可复现：MAQC/MIAME、READ-ITS；测序 QC（duprate/覆盖度）",
+        "临床遗传报告：版本化参考基因组(GRCh38)+rsID/HGVS 规范，防锚点漂移",
+        "计算药物发现：docking/binding 预测须声明湿实验验证，否则按替代终点封顶(RIA-J-ENDPOINT 移植)"
+      ],
+      "loop_into_chain": "基因→医学AI：遗传证据单元是临床AI知识底座；变异锚失效会经检索污染AI主张，故 N3 锚点核验回灌 N1。医学AI→细胞：细胞模型是机制桥。细胞→基因：单细胞读数回到变异/表达调控。三线经共享判据脊闭合成圈。"
+    }
+  ],
+  "medgpt_variant_registry": {
+    "note": "MedGPT 一名多物；访问/许可/用途状态作可核验锚，喂 RIA-J-LICENSE/ANCHOR。核实 2026-12-12。",
+    "variants": [
+      {
+        "name": "未来医生 MedGPT (Future Doctor / Medlinker)",
+        "hf": "huggingface.co/Medlinker/Medgpt",
+        "base": "LLaMA-13B 多任务 SFT",
+        "access": "GATED（需登录并同意条款）",
+        "license": "卡面：学术研究之用/严禁商用；未给明确 SPDX",
+        "download_for_audit": "否——主张级审计无需跑 gated-13B；且本机 CPU-only 与既定'只出判据不跑测量'原则",
+        "status": "本圈 N1 的 RIA-J-JUDGECONFLICT/ENDPOINT 锚点主体"
+      },
+      {
+        "name": "MedGPT-oss (UF Health NLP + Lehigh, 2026)",
+        "arxiv": "2603.00842",
+        "hf": "huggingface.co/UFNLP/MedGPT-oss",
+        "params": "20B 通用生物医学 VLM",
+        "access": "OPEN weights",
+        "license": "CC BY-NC 4.0 + research-only + 禁临床决策；Python 源码 MIT（衍生 InternVL）",
+        "download_for_audit": "可选——20B 对 CPU-only 不实用；其价值是作 RIA-J-LICENSE 正面控制（许可/访问/用途三齐，与 DAMO RADAR 同类纪律）",
+        "role": "正面样板：开放权重同时清晰声明研究限定"
+      },
+      {
+        "name": "西湖大学 MedGPT 10B (2023, 'AI Hospital'/'superhuman' 自评基准)",
+        "weights": "UNAVAILABLE（本会话一手核实：原始权重不可直接下载）",
+        "note": "旧'超越人类医生'自评争议；细节待一手核实后并入，不写死",
+        "download_for_audit": "否"
+      },
+      {
+        "name": "Stanford MedGPT (NEJM AI 2025, 检索增强临床LLM)",
+        "code_repo": "待一手核实（RIA-J-ANCHOR 自律：不写未核验 URL）",
+        "note": "脱敏真实病历检索式；另 stanfordmlgroup/MedAgentBench、StanfordMIMI/MedVAL 为一手确认的邻近基准设施",
+        "download_for_audit": "否（属另一检索式系统，非本审计主体）"
+      },
+      {
+        "name": "tenperformer/MediGPT (375MB, MIT)",
+        "note": "玩具级，与上述严肃医疗模型无关，登记以防撞名误引",
+        "kind": "name-collision-guard"
+      }
+    ]
+  },
+  "honest_boundaries": [
+    "本清单连接既有仓库并固化纪律，不新建未验证事实；Stanford/西湖/未来医生证号均标'待一手核实'，不作为已核验锚",
+    "'下载'结论=不拉大权重：主张级审计 + CPU-only + 用户'无实验条件只出判据/协议/软件'原则一致；如另需本地跑通做复现实验，属独立项目，候选仅 tenperformer 玩具或 MedGPT-oss(需 GPU)",
+    "基因节点(N3)为纪律与挂接框架，实体评测件待建——需要用户指定首个可证伪的基因审计目标后落地，避免空转"
+  ]
+}
