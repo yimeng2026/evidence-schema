@@ -43,9 +43,8 @@ Qwen 用 16-token 直答；DeepSeek-R1 用 256-token（让思维链跑完）。
 3. **共识 ≠ 真**：跨四尺寸两两比对，**22 处两个模型输出同一错误 ID**（`consensus_but_wrong_pairs=22`，较三尺寸的 13 处继续上升）。即便 7B 命中更多，小模型仍把同一个错误 ID"一致地"复制下来，多模型共识依旧不可信。
 4. 7B 已就绪并补入；Kaggle GPU 侧另有 0.5/1.5/3/7B 曲线（值守接管）。
 
-## Kaggle GPU（更大尺寸 0.5/1.5/3/7B + 跨尺寸曲线）— 待运行
-kernel `yimenglaoshi/ria-anchor-hallucination-vs-model-size` 提交后长时间 QUEUED（疑免费 GPU 配额耗尽）。
-已设 20 分钟值守任务，跑完自动补曲线入库。本机为 Intel Arc 130T（非 CUDA），可选 OpenVINO 加速，未启用。
+## Kaggle GPU（0.5/1.5/3/7B 对照曲线）— 排队中
+kernel `yimenglaoshi/ria-anchor-hallucination-vs-model-size` 已提交，长时间 QUEUED（Kaggle 免费 GPU 配额充足，30h 仅用极少，纯排队拥塞，非限额）。已设 20 分钟值守，跑完自动拉取入库对照。本机曲线已由 **Intel Arc 130T（OpenVINO int8）** 跑通，见上。
 
 ## 可复现
 ```
