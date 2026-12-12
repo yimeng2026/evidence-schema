@@ -4,6 +4,12 @@
   "status": "Active",
   "tool": "model_claims_check.py (Tier-1 deterministic claim-record judgments)",
   "origin": "音乐线判据方法论迁移：每个审计发现固化为可回归的判据（score-universal-ir quality.py 同构）；触发案例为 2026-11/12 三个公开模型事件",
+  "disambiguation": [
+    {"name": "MedGPT", "kind": "product-collision",
+     "note": "一名多物：①未来医生 MedGPT（Future Doctor / Medlinker，2026-11 复杂肺癌实验，本 registry RIA-J-JUDGECONFLICT/ENDPOINT 锚点，多源一手已核实）；②Stanford MedGPT（2025 NEJM AI，检索式临床 LLM，待一手核实后再并）；③西湖大学 MedGPT（2023，10B，自设基准争议，待一手核实后再并）。登记/引用时须带机构前缀消歧。"},
+    {"name": "MedGPT (HIVMedQA)", "kind": "metric-name-collision",
+     "note": "ETH 苏黎世 HIVMedQA 语境中的 'MedGPT' 是评分指标/模型名，非上述产品——引用前核所指。"}
+  ],
   "judgments": [
     {
       "id": "RIA-J-BENCHLEAK",
