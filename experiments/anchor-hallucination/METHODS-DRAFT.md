@@ -63,6 +63,10 @@
 - **曲线在 7B 处上扬**：0.5→3B 恒 0.10，7B 升至 0.30（额外命中 ResNet `1512.03385`、VAE `1312.6114`）。故"更大≠更准"在小尺寸区间成立，跨到 7B 锚点记忆确有改善，但**远未可靠**（仍 7/10 幻觉）。
 - **失败模式迁移**：小模型坍缩到单一被记住 ID；中大模型自信编造格式合法的多样假 ID（如 `1910.10683`、`1706.03897`），更难被格式校验识破。
 
+![图1 锚点幻觉的尺寸依赖](figures/fig1_size_curve.png)
+
+![图2 失败模式随尺寸迁移](figures/fig2_failure_mode.png)
+
 ### 3.2 共识 ≠ 真
 - 跨四尺寸两两比对：**22 处**两模型输出同一错误 ID（较三尺寸的 13 处继续上升）。
 - CPU 复算：0.5B 与 1.5B 在 **5/10** 篇吐同一错 ID。
@@ -75,6 +79,8 @@ DeepSeek-R1-Distill-1.5B 在 16-token 预算下 `no_id=1.0`、`halluc=0.0`，是
 - **CSEDB**：命中 `RIA-J-JUDGECONFLICT`（裁判与被评模型同族）与 `RIA-J-BENCHLEAK`（泄漏筛查未声明）；`ANCHOR/LICENSE/HEADLINE/ENDPOINT` 四项正确放行。表明判据对**已发表开放基准**同样有判别力，非针对单一厂商。
 - **未来医生 MedGPT**：命中 `RIA-J-JUDGECONFLICT`（Claude/Gemini 裁判与被测同版本）与 `RIA-J-ENDPOINT`（测书面方案得分而非患者结局）。
 - **广东和信健康 IVD**：NMPA 通告认定 318 例汇总表检测时间与原始仪器记录不一致、报告鉴定结果与原始文件不一致，触发 `RIA-J-TRUSTCHAIN`（监管 `externally_validated` 锚，anchors 经 url_verify：官方转载 200、DOI 200、主站 412 反爬以转载交叉锚）。
+
+![图3 确定性判据对公开基准与真实案例的一致判别力](figures/fig3_matrix.png)
 
 ## 4. 讨论
 1. **为何必须存在性核验**：模型会造出 `1583.02688`（"83 月"非法）等格式合法但语义非法的 ID，仅靠格式校验拦不住；`url_verify` 的 HEAD→GET + 状态约定是最低防线。
